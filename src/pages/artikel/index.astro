@@ -1,8 +1,14 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
 
 const articles = [
+  {
+    kategori: "AGENDA & KEGIATAN",
+    judul: "Persiapan UKT XVII Januari 2027: Perguruan Pencak Silat di Medan Keris Pusaka Institute Bentuk Panitia",
+    deskripsi: "Perguruan pencak silat di Medan dan Sumut, Keris Pusaka Institute, menggelar rapat pembentukan panitia UKT XVII pada 29 November 2026 untuk persiapan ujian sabuk dan sparing skor digital tanggal 23–24 Januari 2027.",
+    gambar: "/images/artikel/rapat-panitia-ukt-xvii-pencak-silat-medan-sumut.webp",
+    link: "/artikel/persiapan-ukt-xvii-pencak-silat-medan-sumut/"
+  },
   {
     kategori: "KEGIATAN",
     judul: "Penampilan Pencak Silat Keris Pusaka Institute di Hari Guru Nasional 2026",
@@ -38,25 +44,23 @@ const articles = [
       <p>Informasi dan dokumentasi kegiatan Keris Pusaka Institute.</p>
     </section>
 
-    
-<section class="artikel-grid">
-  {articles.map((article) => (
-    <article class="artikel-card">
-      <img
-        src={article.gambar}
-        alt={article.judul}
-      />
+    <section class="artikel-grid">
+      {articles.map((article) => (
+        <article class="artikel-card">
+          <img
+            src={article.gambar}
+            alt={article.judul}
+          />
 
-      <div class="artikel-content">
-        <span class="kategori">{article.kategori}</span>
-        <h2>{article.judul}</h2>
-        <p>{article.deskripsi}</p>
-        <a href={article.link}>Baca Selengkapnya →</a>
-      </div>
-    </article>
-  ))}
-</section>
-
+          <div class="artikel-content">
+            <span class="kategori">{article.kategori}</span>
+            <h2>{article.judul}</h2>
+            <p>{article.deskripsi}</p>
+            <a href={article.link}>Baca Selengkapnya →</a>
+          </div>
+        </article>
+      ))}
+    </section>
   </main>
 </Layout>
 
