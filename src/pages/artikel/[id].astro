@@ -18,12 +18,38 @@ const tanggalFormat = article.data.tanggal.toLocaleDateString("id-ID", {
   month: "long",
   year: "numeric",
 });
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "NewsArticle",
+  "headline": article.data.judul,
+  "description": article.data.deskripsi,
+  "image": [new URL(article.data.gambar, "https://kerispusakainstitute.com").href],
+  "datePublished": article.data.tanggal.toISOString(),
+  "author": {
+    "@type": "Organization",
+    "name": "Keris Pusaka Institute",
+    "url": "https://kerispusakainstitute.com/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Keris Pusaka Institute",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://kerispusakainstitute.com/images/logo-keris-pusaka.webp"
+    }
+  }
+};
 ---
 
 <Layout
-  title={article.data.judul}
+  title={`${article.data.judul} | Keris Pusaka Institute`}
   description={article.data.deskripsi}
+  image={article.data.gambar}
+  type="article"
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+
   <article class="artikel-detail">
     <header class="artikel-header">
       <span class="kategori">{article.data.kategori}</span>
@@ -294,6 +320,7 @@ const tanggalFormat = article.data.tanggal.toLocaleDateString("id-ID", {
       padding: 10px 18px;
     }
   }
+
   /* Grid Galeri 3 Foto di Dalam Artikel */
   .artikel-body :global(.artikel-galeri) {
     display: grid;

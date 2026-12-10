@@ -1,13 +1,16 @@
-
 ---
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 const {
   title = "Pencak Silat Keris Pusaka Institute",
-  description = "Website resmi Keris Pusaka Institute, perguruan pencak silat yang melestarikan budaya, disiplin, dan prestasi."
+  description = "Website resmi Keris Pusaka Institute, perguruan pencak silat yang melestarikan budaya, disiplin, dan prestasi.",
+  image = "/images/logo-keris-pusaka.webp",
+  type = "website",
 } = Astro.props;
 
+const siteUrl = Astro.site ?? new URL("https://kerispusakainstitute.com");
+const ogImageUrl = new URL(image, siteUrl).href;
 ---
 
 <!doctype html>
@@ -18,8 +21,14 @@ const {
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta property="og:image" content={ogImageUrl} />
     <meta property="og:locale" content="id_ID" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
       "@type": "Organization",
@@ -32,15 +41,16 @@ const {
         "https://www.tiktok.com/@kerispusakacimacan"
       ]
     })} />
+    <slot name="head" />
     <link rel="canonical" href={Astro.url.href} />
     <link rel="icon" type="image/webp" href="/images/logo-keris-pusaka.webp" />
     <title>{title}</title>
   </head>
   <body>
-	<Header />
-	<slot />
-	<Footer />
- </body>
+    <Header />
+    <slot />
+    <Footer />
+  </body>
 </html>
 
 <style>
