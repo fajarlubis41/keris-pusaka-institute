@@ -1,0 +1,312 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+
+export async function getStaticPaths() {
+  const semuaArtikel = await getCollection("artikel");
+  return semuaArtikel.map((article) => ({
+    params: { id: article.id },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props;
+const { Content } = await render(article);
+
+const tanggalFormat = article.data.tanggal.toLocaleDateString("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+});
+---
+
+<Layout
+  title={article.data.judul}
+  description={article.data.deskripsi}
+>
+  <article class="artikel-detail">
+    <header class="artikel-header">
+      <span class="kategori">{article.data.kategori}</span>
+      <h1>{article.data.judul}</h1>
+      <p class="tanggal">{tanggalFormat}</p>
+    </header>
+
+    <img
+      class="artikel-cover"
+      src={article.data.gambar}
+      alt={article.data.judul}
+    />
+
+    <div class="artikel-body">
+      <!-- Seluruh teks, tabel, dan HTML dari file .md dirender di sini -->
+      <Content />
+
+      <a href="/artikel/" class="back-button">← Kembali ke Artikel</a>
+
+      <!-- Kolom Komentar Otomatis untuk Semua Artikel -->
+      <section class="komentar-artikel">
+        <h2>Komentar</h2>
+        <div class="commentbox"></div>
+        <script is:inline src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+        <script is:inline>
+          commentBox("5713170857459712-proj");
+        </script>
+      </section>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .artikel-detail {
+    background: #f8fafc;
+    padding: 70px 24px;
+  }
+
+  .artikel-header {
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+  }
+
+  .kategori {
+    color: #15803d;
+    font-weight: bold;
+    letter-spacing: 2px;
+    font-size: 13px;
+  }
+
+  .artikel-header h1 {
+    font-size: 36px;
+    font-weight: bold;
+    color: #14532d;
+    margin: 18px 0;
+    line-height: 1.3;
+  }
+
+  .tanggal {
+    color: #64748b;
+  }
+
+  .artikel-cover {
+    display: block;
+    width: 100%;
+    max-width: 900px;
+    max-height: 500px;
+    object-fit: cover;
+    margin: 35px auto;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  }
+
+  .artikel-body {
+    max-width: 800px;
+    margin: auto;
+    color: #334155;
+    line-height: 1.8;
+    font-size: 17px;
+  }
+
+  .artikel-body :global(p) {
+    margin-bottom: 18px;
+  }
+
+  .artikel-body :global(a) {
+    color: #15803d;
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  .artikel-body :global(h2) {
+    color: #14532d;
+    font-size: 25px;
+    font-weight: bold;
+    margin: 38px 0 15px;
+  }
+
+  .artikel-body :global(h3) {
+    color: #166534;
+    font-size: 20px;
+    font-weight: bold;
+    margin: 26px 0 10px;
+  }
+
+  .artikel-body :global(ul),
+  .artikel-body :global(ol) {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 20px 24px 20px 42px;
+    margin: 20px 0 24px;
+  }
+
+  .artikel-body :global(li) {
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+
+  .artikel-body :global(blockquote) {
+    border-left: 4px solid #166534;
+    background: #ffffff;
+    padding: 18px 24px;
+    margin: 24px 0;
+    border-radius: 0 12px 12px 0;
+    font-style: italic;
+    color: #334155;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Styling Otomatis untuk Tabel Standar Markdown (| ... |) */
+  .artikel-body :global(table) {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 24px 0;
+    box-shadow: 0 4px 15px rgba(20, 83, 45, 0.06);
+  }
+
+  .artikel-body :global(thead th) {
+    background: #14532d;
+    color: #ffffff;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .artikel-body :global(tbody td),
+  .artikel-body :global(tbody th) {
+    padding: 13px 20px;
+    text-align: left;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 16px;
+    color: #1e293b;
+  }
+
+  .artikel-body :global(tbody tr:nth-child(even)) {
+    background: #f8fafc;
+  }
+
+  /* Class Khusus Jika Pakai HTML di Dalam .md */
+  .artikel-body :global(.tabel-panitia-wrapper) {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 28px 0;
+    box-shadow: 0 4px 15px rgba(20, 83, 45, 0.06);
+  }
+
+  .artikel-body :global(.tabel-panitia-header) {
+    background: #14532d;
+    color: #ffffff;
+    padding: 16px 22px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .artikel-body :global(.tabel-panitia-header h3) {
+    color: #ffffff;
+    font-size: 17px;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .artikel-body :global(.tabel-panitia-header span) {
+    background: rgba(255, 255, 255, 0.16);
+    color: #dcfce7;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .artikel-body :global(.tabel-panitia th) {
+    width: 42%;
+    color: #166534;
+    font-weight: 700;
+    background: #f8fafc;
+  }
+
+  .artikel-body :global(.catatan-panitia) {
+    margin: 0 !important;
+    padding: 12px 22px;
+    background: #f0fdf4;
+    color: #166534;
+    font-size: 13px;
+    font-style: italic;
+  }
+
+  .artikel-body :global(.box-rapat) {
+    background: #f0fdf4;
+    border-left: 5px solid #15803d;
+    border-radius: 0 14px 14px 0;
+    padding: 22px 26px;
+    margin: 28px 0;
+  }
+
+  .artikel-body :global(.box-rapat ul) {
+    background: transparent;
+    border: none;
+    padding: 0 0 0 20px;
+    margin: 0;
+  }
+
+  .back-button {
+    display: inline-block;
+    margin-top: 30px;
+    color: #15803d !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+  }
+
+  .komentar-artikel {
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .komentar-artikel h2 {
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+
+  @media (max-width: 600px) {
+    .artikel-header h1 {
+      font-size: 28px;
+    }
+
+    .artikel-detail {
+      padding: 45px 18px;
+    }
+
+    .artikel-body :global(table th),
+    .artikel-body :global(table td) {
+      display: block;
+      width: 100%;
+      padding: 10px 18px;
+    }
+  }
+  /* Grid Galeri 3 Foto di Dalam Artikel */
+  .artikel-body :global(.artikel-galeri) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0 30px;
+  }
+
+  .artikel-body :global(.artikel-galeri img) {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin: 0;
+  }
+</style>

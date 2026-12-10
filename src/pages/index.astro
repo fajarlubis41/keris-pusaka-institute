@@ -1,31 +1,19 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 
+const semuaArtikel = await getCollection("artikel");
 
-const articles = [
-  {
-    kategori: "AGENDA & KEGIATAN",
-    judul: "Persiapan UKT XVII Januari 2027: Perguruan Pencak Silat di Medan Keris Pusaka Institute Bentuk Panitia",
-    deskripsi: "Perguruan pencak silat di Medan dan Sumut, Keris Pusaka Institute, menggelar rapat pembentukan panitia UKT XVII pada 29 November 2026 untuk persiapan ujian sabuk dan sparing skor digital tanggal 23–24 Januari 2027.",
-    gambar: "/images/artikel/rapat-panitia-ukt-xvii-pencak-silat-medan-sumut.webp",
-    link: "/artikel/persiapan-ukt-xvii-pencak-silat-medan-sumut/"
-  },
-  {
-    kategori: "KEGIATAN",
-    judul: "Penampilan Pencak Silat Keris Pusaka Institute di Hari Guru Nasional 2026",
-    deskripsi: "Anggota Keris Pusaka Institute memeriahkan peringatan Hari Guru Nasional 25 November 2026 melalui peragaan jurus pencak silat di SMP N 28 Medan, SMP N 23 Medan, dan SMP N 5 Percut Sei Tuan.",
-    gambar: "/images/artikel/hari-guru-nasional-2026.webp",
-    link: "/artikel/hari-guru-nasional-2026/"
-  },
-  {
-    kategori: "KEGIATAN",
-    judul: "Try Out Pencak Silat Keris Pusaka Institute 18 Oktober 2026",
-    deskripsi: "Lebih dari 50 peserta mengikuti Try Out pencak silat Keris Pusaka Institute pada 18 Oktober 2026. Kegiatan turut dihadiri orang tua murid dan menggunakan aplikasi skor pencak silat digital.",
-    gambar: "/images/galeri/try-out-18-10-2026/foto-01.webp",
-    link: "/artikel/try-out-18-oktober-2026/"
-  }
-];
-
+const articles = semuaArtikel
+  .sort((a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf())
+  .slice(0, 3)
+  .map((post) => ({
+    kategori: post.data.kategori,
+    judul: post.data.judul,
+    deskripsi: post.data.deskripsi,
+    gambar: post.data.gambar,
+    link: `/artikel/${post.id}/`,
+  }));
 ---
 
 <Layout>
