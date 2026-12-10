@@ -31,11 +31,24 @@ const ogImageUrl = new URL(image, siteUrl).href;
     <meta name="twitter:image" content={ogImageUrl} />
     <script type="application/ld+json" set:html={JSON.stringify({
       "@context": "https://schema.org",
-      "@type": "Organization",
+      "@type": "SportsOrganization",
       "name": "Keris Pusaka Institute",
+      "alternateName": "Perguruan Pencak Silat Keris Pusaka",
+      "sport": "Pencak Silat",
       "url": "https://kerispusakainstitute.com/",
       "logo": "https://kerispusakainstitute.com/images/logo-keris-pusaka.webp",
-      "description": "Perguruan pencak silat Keris Pusaka Institute yang melestarikan budaya, disiplin, dan prestasi.",
+      "description": "Perguruan pencak silat aliran Cimacan di Medan dan Sumatera Utara yang melestarikan budaya, disiplin, dan prestasi.",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Medan",
+        "addressRegion": "Sumatera Utara",
+        "addressCountry": "ID"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Medan" },
+        { "@type": "AdministrativeArea", "name": "Deli Serdang" },
+        { "@type": "AdministrativeArea", "name": "Sumatera Utara" }
+      ],
       "sameAs": [
         "https://www.instagram.com/kerispusakainstitute/",
         "https://www.tiktok.com/@kerispusakacimacan"

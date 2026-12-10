@@ -19,27 +19,56 @@ const tanggalFormat = article.data.tanggal.toLocaleDateString("id-ID", {
   year: "numeric",
 });
 
-const articleSchema = {
-  "@context": "https://schema.org",
-  "@type": "NewsArticle",
-  "headline": article.data.judul,
-  "description": article.data.deskripsi,
-  "image": [new URL(article.data.gambar, "https://kerispusakainstitute.com").href],
-  "datePublished": article.data.tanggal.toISOString(),
-  "author": {
-    "@type": "Organization",
-    "name": "Keris Pusaka Institute",
-    "url": "https://kerispusakainstitute.com/"
-  },
-  "publisher": {
-    "@type": "Organization",
-    "name": "Keris Pusaka Institute",
-    "logo": {
-      "@type": "ImageObject",
-      "url": "https://kerispusakainstitute.com/images/logo-keris-pusaka.webp"
+const articleUrl = new URL(`/artikel/${article.id}/`, "https://kerispusakainstitute.com").href;
+const imageUrl = new URL(article.data.gambar, "https://kerispusakainstitute.com").href;
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "NewsArticle",
+    "headline": article.data.judul,
+    "description": article.data.deskripsi,
+    "image": [imageUrl],
+    "datePublished": article.data.tanggal.toISOString(),
+    "author": {
+      "@type": "Organization",
+      "name": "Keris Pusaka Institute",
+      "url": "https://kerispusakainstitute.com/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Keris Pusaka Institute",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://kerispusakainstitute.com/images/logo-keris-pusaka.webp"
+      }
     }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Beranda",
+        "item": "https://kerispusakainstitute.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Artikel",
+        "item": "https://kerispusakainstitute.com/artikel/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": article.data.judul,
+        "item": articleUrl
+      }
+    ]
   }
-};
+];
 ---
 
 <Layout
@@ -48,7 +77,7 @@ const articleSchema = {
   image={article.data.gambar}
   type="article"
 >
-  <script slot="head" type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <article class="artikel-detail">
     <header class="artikel-header">
