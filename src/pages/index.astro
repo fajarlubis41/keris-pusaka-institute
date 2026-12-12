@@ -125,7 +125,25 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
           </p>
         </div>
 
-        <div class="sejarah-singkat">
+        <div class="pimpinan-sejarah-card">
+        <!-- Kolom Kiri: Foto Ketua Umum -->
+        <div class="ketua-box">
+          <div class="ketua-foto-frame">
+            <img
+              src="/images/ketua-umum.webp"
+              alt="Ketua Umum Keris Pusaka Institute"
+              loading="lazy"
+            />
+          </div>
+          <div class="ketua-info">
+            <span class="ketua-jabatan">KETUA UMUM</span>
+            <h3>AMRUL FAISAL HASIBUAN</h3>
+            <p>Keris Pusaka Institute</p>
+          </div>
+        </div>
+
+        <!-- Kolom Kanan: Sejarah Singkat Perguruan -->
+        <div class="sejarah-content">
           <div class="sejarah-badge">SEJARAH SINGKAT PERGURUAN</div>
           <p>
             Perguruan Pencak Silat Keris Pusaka didirikan oleh{" "}
@@ -144,6 +162,7 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
             <a href="/profil/" class="link-arrow">Kenali Sejarah &amp; Profil Lengkap →</a>
           </div>
         </div>
+      </div>
 
         <div class="profil-grid">
           <article class="profil-card">
@@ -646,13 +665,74 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
     line-height: 1.8;
   }
 
-  .sejarah-singkat {
-    max-width: 860px;
-    margin: 0 auto 36px;
-    padding: 30px 32px;
+  .pimpinan-sejarah-card {
+    max-width: 980px;
+    margin: 0 auto 40px;
+    padding: 32px;
     background: #f8fafc;
     border: 1.5px solid #bbf7d0;
-    border-radius: 20px;
+    border-radius: 24px;
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    gap: 32px;
+    align-items: center;
+  }
+
+  .ketua-box {
+    background: #ffffff;
+    border: 1.5px solid #86efac;
+    border-radius: 18px;
+    padding: 14px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(20, 83, 45, 0.07);
+  }
+
+  .ketua-foto-frame {
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    background: #14532d;
+  }
+
+  .ketua-foto-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .ketua-info {
+    padding-top: 14px;
+  }
+
+  .ketua-jabatan {
+    display: inline-block;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .ketua-info h3 {
+    color: #14532d;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    line-height: 1.3;
+  }
+
+  .ketua-info p {
+    color: #64748b;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0;
   }
 
   .sejarah-badge {
@@ -667,7 +747,7 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
     margin-bottom: 14px;
   }
 
-  .sejarah-singkat p {
+  .sejarah-content p {
     color: #334155;
     line-height: 1.85;
     margin: 0 0 14px;
@@ -676,6 +756,20 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
 
   .sejarah-cta {
     margin-top: 16px;
+  }
+
+  @media (max-width: 768px) {
+    .pimpinan-sejarah-card {
+      grid-template-columns: 1fr;
+      padding: 22px 20px;
+      gap: 24px;
+    }
+
+    .ketua-box {
+      max-width: 320px;
+      margin: 0 auto;
+      width: 100%;
+    }
   }
 
   .link-arrow {
