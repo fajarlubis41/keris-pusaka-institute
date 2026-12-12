@@ -113,7 +113,7 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
       </div>
     </section>
 
-    <!-- TENTANG & SEJARAH SINGKAT PERGURUAN -->
+    <!-- TENTANG, TOKOH & SEJARAH SINGKAT PERGURUAN -->
     <section class="profil">
       <div class="profil-container">
         <div class="profil-heading">
@@ -126,43 +126,60 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
         </div>
 
         <div class="pimpinan-sejarah-card">
-        <!-- Kolom Kiri: Foto Ketua Umum -->
-        <div class="ketua-box">
-          <div class="ketua-foto-frame">
-            <img
-              src="/images/ketua-umum.webp"
-              alt="Ketua Umum Keris Pusaka Institute"
-              loading="lazy"
-            />
-          </div>
-          <div class="ketua-info">
-            <span class="ketua-jabatan">KETUA UMUM</span>
-            <h3>AMRUL FAISAL HASIBUAN</h3>
-            <p>Keris Pusaka Institute</p>
-          </div>
-        </div>
+          <!-- Kolom Kiri: Pendiri & Ketua Umum -->
+          <div class="tokoh-dual-grid">
+            <div class="tokoh-mini-card">
+              <div class="pendiri-foto-frame">
+                <img
+                  src="/images/pendiri.webp"
+                  alt="Kiyai Muhammad Yahya Wijaya Kesuma - Pendiri PPS Keris Pusaka"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ketua-info">
+                <span class="ketua-jabatan">PENDIRI PERGURUAN</span>
+                <h3>Kiyai Muhammad Yahya Wijaya Kesuma</h3>
+                <p>Pendiri (6 Juli 1988)</p>
+              </div>
+            </div>
 
-        <!-- Kolom Kanan: Sejarah Singkat Perguruan -->
-        <div class="sejarah-content">
-          <div class="sejarah-badge">SEJARAH SINGKAT PERGURUAN</div>
-          <p>
-            Perguruan Pencak Silat Keris Pusaka didirikan oleh{" "}
-            <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
-            berasal dari Banten. Perguruan ini diresmikan pada
-            <strong>6 Juli 1988</strong> di Desa Bakaran Batu, Kecamatan Batang Kuis,
-            Kabupaten Deli Serdang, Provinsi Sumatera Utara.
-          </p>
-          <p>
-            Sejak berdiri, Keris Pusaka berkomitmen mengembangkan
-            dan melestarikan pencak silat sebagai seni budaya bangsa,
-            sekaligus membina generasi yang terampil, disiplin,
-            berakhlak luhur, dan berjiwa satria.
-          </p>
-          <div class="sejarah-cta">
-            <a href="/profil/" class="link-arrow">Kenali Sejarah &amp; Profil Lengkap →</a>
+            <div class="tokoh-mini-card">
+              <div class="ketua-foto-frame">
+                <img
+                  src="/images/ketua-umum.webp"
+                  alt="Amrul Faisal Hasibuan - Ketua Umum Keris Pusaka Institute"
+                  loading="lazy"
+                />
+              </div>
+              <div class="ketua-info">
+                <span class="ketua-jabatan">KETUA UMUM</span>
+                <h3>AMRUL FAISAL HASIBUAN</h3>
+                <p>Keris Pusaka Institute</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Sejarah Singkat Perguruan -->
+          <div class="sejarah-content">
+            <div class="sejarah-badge">SEJARAH SINGKAT PERGURUAN</div>
+            <p>
+              Perguruan Pencak Silat Keris Pusaka didirikan oleh{" "}
+              <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
+              berasal dari Banten. Perguruan ini diresmikan pada
+              <strong>6 Juli 1988</strong> di Desa Bakaran Batu, Kecamatan Batang Kuis,
+              Kabupaten Deli Serdang, Provinsi Sumatera Utara.
+            </p>
+            <p>
+              Sejak berdiri, Keris Pusaka berkomitmen mengembangkan
+              dan melestarikan pencak silat sebagai seni budaya bangsa,
+              sekaligus membina generasi yang terampil, disiplin,
+              berakhlak luhur, dan berjiwa satria.
+            </p>
+            <div class="sejarah-cta">
+              <a href="/profil/" class="link-arrow">Kenali Sejarah &amp; Profil Lengkap →</a>
+            </div>
           </div>
         </div>
-      </div>
 
         <div class="profil-grid">
           <article class="profil-card">
@@ -637,7 +654,7 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
     margin-top: 4px;
   }
 
-  /* PROFIL & SEJARAH SINGKAT */
+  /* PROFIL, TOKOH & SEJARAH SINGKAT */
   .profil {
     padding: 72px 24px;
     background: #ffffff;
@@ -666,33 +683,67 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
   }
 
   .pimpinan-sejarah-card {
-    max-width: 980px;
+    max-width: 1100px;
     margin: 0 auto 40px;
     padding: 32px;
     background: #f8fafc;
     border: 1.5px solid #bbf7d0;
     border-radius: 24px;
     display: grid;
-    grid-template-columns: 280px 1fr;
+    grid-template-columns: 450px 1fr;
     gap: 32px;
     align-items: center;
   }
 
-  .ketua-box {
+  .tokoh-dual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .tokoh-mini-card {
     background: #ffffff;
     border: 1.5px solid #86efac;
     border-radius: 18px;
-    padding: 14px;
+    padding: 18px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     text-align: center;
     box-shadow: 0 10px 25px rgba(20, 83, 45, 0.07);
   }
 
+  .pendiri-foto-frame {
+    width: 116px;
+    height: 116px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 2.5px solid #f59e0b;
+    outline: 2.5px solid #14532d;
+    background: #fefce8;
+    margin: 0 auto 12px;
+    flex-shrink: 0;
+  }
+
+  .pendiri-foto-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-5%, -7%) scale(1.34);
+    display: block;
+  }
+
   .ketua-foto-frame {
-    aspect-ratio: 4 / 3;
+    width: 154px;
+    height: 116px;
     border-radius: 12px;
     overflow: hidden;
-    border: 2px solid #f59e0b;
+    border: 2.5px solid #f59e0b;
+    outline: 2.5px solid #14532d;
     background: #14532d;
+    margin: 0 auto 12px;
+    flex-shrink: 0;
   }
 
   .ketua-foto-frame img {
@@ -704,7 +755,7 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
   }
 
   .ketua-info {
-    padding-top: 14px;
+    padding-top: 2px;
   }
 
   .ketua-jabatan {
@@ -712,25 +763,25 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
     background: #14532d;
     color: #fef3c7;
     border: 1px solid #f59e0b;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 800;
-    letter-spacing: 1.2px;
-    padding: 4px 12px;
+    letter-spacing: 1px;
+    padding: 4px 10px;
     border-radius: 999px;
     margin-bottom: 8px;
   }
 
   .ketua-info h3 {
     color: #14532d;
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
     margin: 0 0 4px;
-    line-height: 1.3;
+    line-height: 1.35;
   }
 
   .ketua-info p {
     color: #64748b;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
     margin: 0;
   }
@@ -756,20 +807,6 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
 
   .sejarah-cta {
     margin-top: 16px;
-  }
-
-  @media (max-width: 768px) {
-    .pimpinan-sejarah-card {
-      grid-template-columns: 1fr;
-      padding: 22px 20px;
-      gap: 24px;
-    }
-
-    .ketua-box {
-      max-width: 320px;
-      margin: 0 auto;
-      width: 100%;
-    }
   }
 
   .link-arrow {
@@ -1310,9 +1347,15 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
   }
 
   /* RESPONSIVE */
-  @media (max-width: 900px) {
-    .hero-grid {
+  @media (max-width: 960px) {
+    .hero-grid,
+    .pimpinan-sejarah-card {
       grid-template-columns: 1fr;
+    }
+
+    .pimpinan-sejarah-card {
+      padding: 24px 20px;
+      gap: 24px;
     }
 
     .stats-bar {
@@ -1345,10 +1388,6 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
       padding: 56px 20px;
     }
 
-    .sejarah-singkat {
-      padding: 22px 20px;
-    }
-
     .profil-grid,
     .program-grid,
     .atlet-grid,
@@ -1360,6 +1399,15 @@ const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
 
     .kontak-card {
       padding: 24px;
+    }
+  }
+
+  @media (max-width: 540px) {
+    .tokoh-dual-grid {
+      grid-template-columns: 1fr;
+      max-width: 320px;
+      margin: 0 auto;
+      width: 100%;
     }
   }
 </style>
