@@ -1,123 +1,197 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://kerispusakainstitute.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Profil Perguruan",
+      "item": "https://kerispusakainstitute.com/profil/"
+    }
+  ]
+};
 ---
 
-<Layout title="Profil Perguruan | Keris Pusaka Institute">
+<Layout
+  title="Profil & Sejarah Perguruan | Keris Pusaka Institute"
+  description="Sejarah pendirian, identitas aliran Cimacan, tujuan, dan nilai luhur Perguruan Pencak Silat Keris Pusaka Institute yang diresmikan pada 6 Juli 1988 di Deli Serdang."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
   <section class="profil-hero">
     <p class="eyebrow">PROFIL PERGURUAN</p>
     <h1>Mengenal Keris Pusaka Institute</h1>
     <p>
-      Mengenal perjalanan, nilai, dan semangat pelestarian
-      pencak silat bersama Keris Pusaka Institute.
+      Mengenal perjalanan sejarah, identitas keilmuan aliran Cimacan, tujuan,
+      dan nilai luhur pelestarian pencak silat bersama Keris Pusaka Institute.
     </p>
   </section>
 
   <section class="profil-section">
-    
-<div class="profil-container">
-  <div class="profil-card">
-    <h2>Sejarah dan Pendiri</h2>
+    <!-- Sejarah & Identitas -->
+    <div class="profil-container">
+      <div class="profil-card">
+        <span class="card-tag">ASAL-USUL &amp; PENDIRI</span>
+        <h2>Sejarah dan Pendiri</h2>
 
-    <p>
-      Keris Pusaka Institute merupakan Perguruan Pencak Silat
-      Keris Pusaka Aliran Cimacan yang didirikan oleh
-      <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
-      berasal dari Banten.
-    </p>
+        <p>
+          Keris Pusaka Institute merupakan Perguruan Pencak Silat
+          Keris Pusaka Aliran Cimacan yang didirikan oleh{" "}
+          <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
+          berasal dari Banten.
+        </p>
 
-    <p>
-      Keris Pusaka Institute diresmikan pada 6 Juli 1988
-      di Desa Bakaran Batu, Kecamatan Batang Kuis,
-      Kabupaten Deli Serdang, Provinsi Sumatera Utara.
-    </p>
+        <p>
+          Keris Pusaka Institute diresmikan pada <strong>6 Juli 1988</strong>
+          di Desa Bakaran Batu, Kecamatan Batang Kuis,
+          Kabupaten Deli Serdang, Provinsi Sumatera Utara.
+        </p>
 
-    <p>
-      Peresmian perguruan ini menetapkan keberadaannya
-      untuk jangka waktu dan tempat yang tidak ditentukan.
-    </p>
-  </div>
+        <p>
+          Peresmian perguruan ini menetapkan keberadaannya
+          untuk jangka waktu dan tempat yang tidak ditentukan.
+        </p>
+      </div>
 
-  
-<div class="profil-card">
-  <h2>Identitas Perguruan</h2>
+      <div class="profil-card">
+        <span class="card-tag">LANDASAN ORGANISASI</span>
+        <h2>Identitas Perguruan</h2>
 
-  <p>
-    Organisasi ini bernama Perguruan Pencak Silat Keris
-    Pusaka dan disingkat dengan PPS Keris Pusaka
-    atau Keris Pusaka.
-  </p>
+        <p>
+          Organisasi ini bernama <strong>Perguruan Pencak Silat Keris
+          Pusaka</strong> dan disingkat dengan <strong>PPS Keris Pusaka</strong>
+          atau <strong>Keris Pusaka</strong>.
+        </p>
 
-  <p>
-    PPS Keris Pusaka berdasarkan Pancasila dan UUD 1945.
-  </p>
+        <p>
+          PPS Keris Pusaka berdasarkan <strong>Pancasila dan UUD 1945</strong>.
+        </p>
 
-  <p>
-    PPS Keris Pusaka berazaskan budi pengerti,
-    kekeluargaan dan gotong royong.
-  </p>
-</div>
+        <p>
+          PPS Keris Pusaka berasaskan <strong>budi pekerti,
+          kekeluargaan, dan gotong royong</strong>.
+        </p>
+      </div>
+    </div>
 
-</div>
+    <!-- Banner Tanggal Peresmian -->
+    <div class="tanggal-peresmian">
+      <p>TANGGAL PERESMIAN PERGURUAN</p>
+      <h2>6 JULI 1988</h2>
+      <span>Desa Bakaran Batu &bull; Kecamatan Batang Kuis &bull; Kabupaten Deli Serdang &bull; Sumatera Utara</span>
+    </div>
 
-<div class="tanggal-peresmian">
-  <p>TANGGAL PERESMIAN PERGURUAN</p>
-  <h2>6 JULI 1988</h2>
-  <span>Desa Bakaran Batu · Batang Kuis · Deli Serdang · Sumatera Utara</span>
-</div>
+    <!-- Kartu Ketua Umum -->
+    <div class="pimpinan-card">
+      <div class="pimpinan-foto">
+        <img
+          src="/images/ketua-umum.webp"
+          alt="Ketua Umum Keris Pusaka Institute"
+          loading="lazy"
+        />
+      </div>
+      <div class="pimpinan-info">
+        <span class="pimpinan-badge">PIMPINAN PERGURUAN</span>
+        <h2>[Nama Lengkap Ketua Umum]</h2>
+        <p class="pimpinan-role">Ketua Umum Keris Pusaka Institute</p>
+        <p class="pimpinan-desc">
+          Melanjutkan amanah keilmuan dan pembinaan generasi penerus Perguruan Pencak Silat
+          Keris Pusaka Aliran Cimacan agar tetap berakar pada tradisi, berprestasi, dan
+          berakhlak mulia.
+        </p>
+      </div>
+    </div>
 
-<div class="profil-card tujuan-card">
-  <h2>Tujuan Perguruan</h2>
+    <!-- Tujuan Perguruan -->
+    <div class="tujuan-card">
+      <div class="tujuan-heading">
+        <span class="card-tag">VISI &amp; ARAH PEMBINAAN</span>
+        <h2>Tujuan Perguruan</h2>
+      </div>
 
-  <ol>
-    <li>
-      PPS Keris Pusaka bertujuan mengembangkan pencak silat
-      sebagai seni budaya Bangsa Indonesia yang harus
-      dilestarikan terus menerus.
-    </li>
-    <li>
-      PPS Keris Pusaka bertujuan membina bangsa berakhlak
-      dan berbudi luhur.
-    </li>
-    <li>
-      PPS Keris Pusaka bertujuan membina bangsa menjadi
-      terampil, disiplin, berani membela yang benar dan
-      berjiwa satria.
-    </li>
-    <li>
-      PPS Keris Pusaka berperan serta mengembangkan
-      Pencak Silat sebagai bentuk Ketahanan Nasional
-      dan Bela Negara.
-    </li>
-  </ol>
-</div>
-
+      <ol class="tujuan-list">
+        <li>
+          <span class="tujuan-num">1</span>
+          <p>
+            PPS Keris Pusaka bertujuan mengembangkan pencak silat
+            sebagai seni budaya Bangsa Indonesia yang harus
+            dilestarikan terus-menerus.
+          </p>
+        </li>
+        <li>
+          <span class="tujuan-num">2</span>
+          <p>
+            PPS Keris Pusaka bertujuan membina bangsa berakhlak
+            dan berbudi luhur.
+          </p>
+        </li>
+        <li>
+          <span class="tujuan-num">3</span>
+          <p>
+            PPS Keris Pusaka bertujuan membina bangsa menjadi
+            terampil, disiplin, berani membela yang benar, dan
+            berjiwa satria.
+          </p>
+        </li>
+        <li>
+          <span class="tujuan-num">4</span>
+          <p>
+            PPS Keris Pusaka berperan serta mengembangkan
+            Pencak Silat sebagai bentuk Ketahanan Nasional
+            dan Bela Negara.
+          </p>
+        </li>
+      </ol>
+    </div>
   </section>
 
+  <!-- Nilai dan Filosofi -->
   <section class="nilai-section">
     <div class="nilai-container">
-      <h2>Nilai dan Filosofi Perguruan</h2>
+      <div class="nilai-heading">
+        <span class="eyebrow">FILOSOFI LATIHAN</span>
+        <h2>Nilai dan Filosofi Perguruan</h2>
+      </div>
 
       <div class="nilai-grid">
         <article class="nilai-card">
+          <div class="nilai-icon">🥋</div>
           <h3>Disiplin</h3>
-          <p>Membentuk pribadi yang bertanggung jawab dan konsisten.</p>
+          <p>Membentuk pribadi yang bertanggung jawab, tepat waktu, dan konsisten berlatih.</p>
         </article>
 
         <article class="nilai-card">
+          <div class="nilai-icon">🤝</div>
           <h3>Persaudaraan</h3>
-          <p>Menumbuhkan kebersamaan dan saling menghormati.</p>
+          <p>Menumbuhkan kebersamaan, kekeluargaan, dan saling menghormati antaranggota.</p>
         </article>
 
         <article class="nilai-card">
+          <div class="nilai-icon">🙏</div>
           <h3>Penghormatan</h3>
-          <p>Menghargai pelatih, sesama anggota, dan masyarakat.</p>
+          <p>Menghargai guru, pelatih, sesama pesilat, orang tua, dan masyarakat luas.</p>
         </article>
 
         <article class="nilai-card">
+          <div class="nilai-icon">🏛️</div>
           <h3>Pelestarian Budaya</h3>
-          <p>Menjaga pencak silat sebagai warisan budaya bangsa.</p>
+          <p>Menjaga pencak silat aliran Cimacan sebagai warisan budaya luhur bangsa.</p>
         </article>
+      </div>
+
+      <!-- Navigasi Lanjutan -->
+      <div class="profil-cta">
+        <a href="/unit-latihan/" class="btn-primary">Lihat Jadwal &amp; Lokasi Latihan</a>
+        <a href="/prestasi/" class="btn-secondary">Lihat Prestasi Atlet</a>
       </div>
     </div>
   </section>
@@ -126,32 +200,35 @@ import Layout from "../../layouts/Layout.astro";
 <style>
   .profil-hero {
     text-align: center;
-    padding: 70px 24px;
-    background: #f8fafc;
+    padding: 75px 24px 60px;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
   }
 
   .eyebrow {
     color: #15803d;
-    font-weight: bold;
-    letter-spacing: 2px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 13px;
   }
 
   .profil-hero h1 {
     color: #14532d;
-    font-size: clamp(28px, 5vw, 42px);
-    margin: 20px 0;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 16px 0;
   }
 
-  .profil-hero p {
-    color: #64748b;
+  .profil-hero p:last-child {
+    color: #475569;
     line-height: 1.8;
-    max-width: 700px;
+    max-width: 680px;
     margin: auto;
   }
 
-  .profil-section,
-  .nilai-section {
-    padding: 50px 24px;
+  .profil-section {
+    padding: 60px 24px;
+    background: #ffffff;
   }
 
   .profil-container,
@@ -170,27 +247,207 @@ import Layout from "../../layouts/Layout.astro";
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
     border-radius: 20px;
-    padding: 30px;
+    padding: 32px;
+  }
+
+  .card-tag {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    margin-bottom: 12px;
   }
 
   .profil-card h2 {
-    color: #166534;
-    margin-top: 0;
+    color: #14532d;
+    margin: 0 0 16px;
+    font-size: 24px;
   }
 
   .profil-card p {
-    color: #475569;
+    color: #334155;
     line-height: 1.8;
+    margin: 0 0 14px;
   }
 
-  .nilai-section {
-    background: #f8fafc;
+  .profil-card p:last-child {
+    margin-bottom: 0;
   }
 
-  .nilai-container > h2 {
+  /* Banner Tanggal Peresmian */
+  .tanggal-peresmian {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding: 38px 24px;
     text-align: center;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 22px;
+    box-shadow: 0 14px 32px rgba(20, 83, 45, 0.12);
+  }
+
+  .tanggal-peresmian p {
+    color: #fde68a;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    font-size: 13px;
+    margin: 0;
+  }
+
+  .tanggal-peresmian h2 {
+    color: #ffffff;
+    font-size: clamp(32px, 5vw, 50px);
+    font-weight: 900;
+    letter-spacing: 1px;
+    margin: 12px 0;
+  }
+
+  .tanggal-peresmian span {
+    color: #dcfce7;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.7;
+  }
+
+  /* Kartu Ketua Umum */
+  .pimpinan-card {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    padding: 28px 32px;
+    background: #f8fafc;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 22px;
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+
+  .pimpinan-foto {
+    aspect-ratio: 4 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid #f59e0b;
+    background: #14532d;
+  }
+
+  .pimpinan-foto img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .pimpinan-badge {
+    display: inline-block;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .pimpinan-info h2 {
     color: #14532d;
-    margin-bottom: 35px;
+    font-size: 24px;
+    margin: 0 0 4px;
+  }
+
+  .pimpinan-role {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14.5px;
+    margin: 0 0 12px;
+  }
+
+  .pimpinan-desc {
+    color: #475569;
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  /* Tujuan Perguruan */
+  .tujuan-card {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 22px;
+    padding: 32px;
+  }
+
+  .tujuan-heading h2 {
+    color: #14532d;
+    font-size: 24px;
+    margin: 0 0 20px;
+  }
+
+  .tujuan-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+
+  .tujuan-list li {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 14px;
+    padding: 18px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .tujuan-num {
+    width: 30px;
+    height: 30px;
+    border-radius: 999px;
+    background: #15803d;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .tujuan-list p {
+    color: #334155;
+    line-height: 1.7;
+    margin: 0;
+    font-size: 15px;
+  }
+
+  /* Nilai Section */
+  .nilai-section {
+    padding: 65px 24px 80px;
+    background: #f8fafc;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .nilai-heading {
+    text-align: center;
+    margin-bottom: 36px;
+  }
+
+  .nilai-heading h2 {
+    color: #14532d;
+    font-size: clamp(26px, 4vw, 36px);
+    margin: 12px 0 0;
   }
 
   .nilai-grid {
@@ -200,25 +457,81 @@ import Layout from "../../layouts/Layout.astro";
   }
 
   .nilai-card {
-    background: white;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 24px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .nilai-card:hover {
+    transform: translateY(-4px);
+    border-color: #86efac;
+  }
+
+  .nilai-icon {
+    font-size: 26px;
+    margin-bottom: 12px;
   }
 
   .nilai-card h3 {
     color: #15803d;
+    margin: 0 0 8px;
   }
 
   .nilai-card p {
     color: #64748b;
     line-height: 1.7;
     font-size: 14px;
+    margin: 0;
+  }
+
+  .profil-cta {
+    margin-top: 44px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    display: inline-block;
+    padding: 13px 22px;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 14.5px;
+    text-decoration: none;
+  }
+
+  .btn-primary {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: #166534;
+  }
+
+  .btn-secondary {
+    background: #ffffff;
+    color: #15803d;
+    border: 1.5px solid #86efac;
+  }
+
+  .btn-secondary:hover {
+    background: #dcfce7;
   }
 
   @media (max-width: 768px) {
-    .profil-container {
+    .profil-container,
+    .pimpinan-card,
+    .tujuan-list {
       grid-template-columns: 1fr;
+    }
+
+    .pimpinan-foto {
+      max-width: 300px;
     }
 
     .nilai-grid {
@@ -231,48 +544,4 @@ import Layout from "../../layouts/Layout.astro";
       grid-template-columns: 1fr;
     }
   }
-
-.tanggal-peresmian {
-  max-width: 1100px;
-  margin: 35px auto 0;
-  padding: 35px 24px;
-  text-align: center;
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 20px;
-}
-
-.tanggal-peresmian p {
-  color: #15803d;
-  font-weight: bold;
-  letter-spacing: 2px;
-  font-size: 14px;
-}
-
-.tanggal-peresmian h2 {
-  color: #14532d;
-  font-size: clamp(30px, 5vw, 48px);
-  margin: 15px 0;
-}
-
-.tanggal-peresmian span {
-  color: #475569;
-  line-height: 1.8;
-}
-
-.tujuan-card {
-  max-width: 1100px;
-  margin: 35px auto 0;
-}
-
-.tujuan-card ol {
-  padding-left: 25px;
-}
-
-.tujuan-card li {
-  color: #475569;
-  line-height: 1.8;
-  margin-bottom: 15px;
-}
-
 </style>
