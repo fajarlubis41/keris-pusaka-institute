@@ -90,26 +90,49 @@ const breadcrumbSchema = {
       <span>Desa Bakaran Batu &bull; Kecamatan Batang Kuis &bull; Kabupaten Deli Serdang &bull; Sumatera Utara</span>
     </div>
 
-    <!-- Kartu Ketua Umum -->
-    <div class="pimpinan-card">
-      <div class="pimpinan-foto">
-        <img
-          src="/images/ketua-umum.webp"
-          alt="Ketua Umum Keris Pusaka Institute"
-          loading="lazy"
-        />
-      </div>
-      <div class="pimpinan-info">
-        <span class="pimpinan-badge">PIMPINAN PERGURUAN</span>
-        <h2>AMRUL FAISAL HASIBUAN</h2>
-        <p class="pimpinan-role">Ketua Umum Keris Pusaka Institute</p>
-        <p class="pimpinan-desc">
-          Melanjutkan amanah keilmuan dan pembinaan generasi penerus Perguruan Pencak Silat
-          Keris Pusaka Aliran Cimacan agar tetap berakar pada tradisi, berprestasi, dan
-          berakhlak mulia.
-        </p>
-      </div>
+    <!-- Jajaran Pendiri & Pimpinan Perguruan -->
+<div class="tokoh-grid">
+  <!-- Kartu 1: Pendiri Perguruan -->
+  <div class="tokoh-card">
+    <div class="tokoh-foto-bulat">
+      <img
+        src="/images/pendiri.webp"
+        alt="Kiyai Muhammad Yahya Wijaya Kesuma - Pendiri PPS Keris Pusaka"
+        loading="lazy"
+      />
     </div>
+    <div class="tokoh-info">
+      <span class="tokoh-badge">PENDIRI PERGURUAN</span>
+      <h2>Kiyai Muhammad Yahya Wijaya Kesuma</h2>
+      <p class="tokoh-role">Pendiri PPS Keris Pusaka (6 Juli 1988)</p>
+      <p class="tokoh-desc">
+        Guru besar dan pendiri asal Banten yang merintis serta meresmikan Perguruan
+        Pencak Silat Keris Pusaka Aliran Cimacan di Desa Bakaran Batu, Batang Kuis,
+        Deli Serdang.
+      </p>
+    </div>
+  </div>
+
+  <!-- Kartu 2: Ketua Umum -->
+  <div class="tokoh-card">
+    <div class="tokoh-foto-kotak">
+      <img
+        src="/images/ketua-umum.webp"
+        alt="Ketua Umum Keris Pusaka Institute"
+        loading="lazy"
+      />
+    </div>
+    <div class="tokoh-info">
+      <span class="tokoh-badge">KETUA UMUM</span>
+      <h2>[Nama Lengkap Ketua Umum]</h2>
+      <p class="tokoh-role">Ketua Umum Keris Pusaka Institute</p>
+      <p class="tokoh-desc">
+        Melanjutkan amanah keilmuan dan pembinaan generasi penerus Perguruan Pencak Silat
+        Keris Pusaka Aliran Cimacan agar tetap berakar pada tradisi dan berprestasi.
+      </p>
+    </div>
+  </div>
+</div>
 
     <!-- Tujuan Perguruan -->
     <div class="tujuan-card">
@@ -314,66 +337,114 @@ const breadcrumbSchema = {
   }
 
   /* Kartu Ketua Umum */
-  .pimpinan-card {
-    max-width: 1100px;
-    margin: 32px auto 0;
-    padding: 28px 32px;
-    background: #f8fafc;
-    border: 1.5px solid #bbf7d0;
-    border-radius: 22px;
-    display: grid;
-    grid-template-columns: 240px 1fr;
-    gap: 28px;
-    align-items: center;
+  /* Jajaran Pendiri & Pimpinan Perguruan */
+.tokoh-grid {
+  max-width: 1100px;
+  margin: 32px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.tokoh-card {
+  padding: 28px 26px;
+  background: #f8fafc;
+  border: 1.5px solid #bbf7d0;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.tokoh-foto-bulat {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid #f59e0b;
+  outline: 3px solid #14532d;
+  background: #fefce8;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
+}
+
+.tokoh-foto-bulat img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 54% 55%;
+  transform: scale(1.12);
+  display: block;
+}
+
+.tokoh-foto-kotak {
+  width: 196px;
+  height: 148px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 3px solid #f59e0b;
+  outline: 3px solid #14532d;
+  background: #14532d;
+  margin-bottom: 18px;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
+}
+
+.tokoh-foto-kotak img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.tokoh-badge {
+  display: inline-block;
+  background: #14532d;
+  color: #fef3c7;
+  border: 1px solid #f59e0b;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.tokoh-info h2 {
+  color: #14532d;
+  font-size: 21px;
+  margin: 0 0 4px;
+  line-height: 1.3;
+}
+
+.tokoh-role {
+  color: #15803d;
+  font-weight: 700;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+
+.tokoh-desc {
+  color: #475569;
+  line-height: 1.75;
+  font-size: 14.5px;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .profil-container,
+  .tokoh-grid,
+  .tujuan-list {
+    grid-template-columns: 1fr;
   }
 
-  .pimpinan-foto {
-    aspect-ratio: 4 / 3;
-    border-radius: 16px;
-    overflow: hidden;
-    border: 2px solid #f59e0b;
-    background: #14532d;
+  .nilai-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .pimpinan-foto img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    display: block;
-  }
-
-  .pimpinan-badge {
-    display: inline-block;
-    background: #14532d;
-    color: #fef3c7;
-    border: 1px solid #f59e0b;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.2px;
-    padding: 4px 12px;
-    border-radius: 999px;
-    margin-bottom: 10px;
-  }
-
-  .pimpinan-info h2 {
-    color: #14532d;
-    font-size: 24px;
-    margin: 0 0 4px;
-  }
-
-  .pimpinan-role {
-    color: #15803d;
-    font-weight: 700;
-    font-size: 14.5px;
-    margin: 0 0 12px;
-  }
-
-  .pimpinan-desc {
-    color: #475569;
-    line-height: 1.75;
-    margin: 0;
-  }
+}
 
   /* Tujuan Perguruan */
   .tujuan-card {
