@@ -2,7 +2,7 @@
 nama: "Sri Wahyuni Harahap"
 asal: "Umum"
 foto: "/images/prestasi/atlet-19.webp"
-urutan: 4
+urutan: 6
 prestasi:
   - medali: "Emas"
     kategori: "Tunggal Putri (Remaja)"

@@ -2,7 +2,7 @@
 nama: "Adriano Boy P Pakpahan"
 asal: "Umum"
 foto: "/images/prestasi/atlet-03.webp"
-urutan: 6
+urutan: 5
 prestasi:
   - medali: "Emas"
     kategori: "Tunggal Putra (Remaja)"

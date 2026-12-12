@@ -2,7 +2,7 @@
 nama: "Zahira Syakira Lubis"
 asal: "Umum"
 foto: "/images/prestasi/atlet-04.webp"
-urutan: 2
+urutan: 1
 prestasi:
   - medali: "Emas"
     kategori: "Tunggal Putri (Pra-Remaja)"

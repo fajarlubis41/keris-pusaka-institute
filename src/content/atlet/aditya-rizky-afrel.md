@@ -2,7 +2,7 @@
 nama: "Aditya Rizky Afrel"
 asal: "Umum"
 foto: "/images/prestasi/atlet-16.webp"
-urutan: 1
+urutan: 3
 prestasi:
   - medali: "Emas"
     kategori: "Tanding E Putra (Remaja)"

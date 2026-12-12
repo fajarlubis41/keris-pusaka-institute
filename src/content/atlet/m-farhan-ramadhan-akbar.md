@@ -2,7 +2,7 @@
 nama: "M. Farhan Ramadhan Akbar"
 asal: "SMP Negeri 28 Medan"
 foto: "/images/prestasi/atlet-15.webp"
-urutan: 5
+urutan: 7
 prestasi:
   - medali: "Perunggu"
     kategori: "Tanding D Putra (Pra-Remaja)"

@@ -2,7 +2,7 @@
 nama: "Raffa Niaro Zega"
 asal: "SMP Negeri 28 Medan"
 foto: "/images/prestasi/atlet-09.webp"
-urutan: 3
+urutan: 2
 prestasi:
   - medali: "Emas"
     kategori: "Tunggal Putra (Remaja)"
