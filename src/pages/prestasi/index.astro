@@ -1,249 +1,37 @@
 ---
+import { getCollection } from "astro:content";
 import Layout from "../../layouts/Layout.astro";
 
-const daftarPrestasi = [
-  {
-    nama: "Aditya Rizky Afrel",
-    medali: "Emas",
-    kategori: "Tanding E Putra (Remaja)",
-    kejuaraan: "Sumut Open Tournament 2026",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-16.webp",
-  },
-  {
-    nama: "Aditya Rizky Afrel",
-    medali: "Emas",
-    kategori: "Tanding E Putra (Remaja)",
-    kejuaraan: "Piala Dinas Pendidikan Kab. Deli Serdang Sumatera Utara",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-14.webp",
-  },
-  {
-    nama: "Zahira Syakira Lubis",
-    medali: "Emas",
-    kategori: "Tunggal Putri (Pra-Remaja)",
-    kejuaraan: "Sumut Open Tournament 2026",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-04.webp",
-  },
-  {
-    nama: "Zahira Syakira Lubis",
-    medali: "Emas",
-    kategori: "Tunggal Putri (Remaja)",
-    kejuaraan: "Piala Dinas Pendidikan Kab. Deli Serdang Sumatera Utara",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-05.webp",
-  },
-  {
-    nama: "Raffa Niaro Zega",
-    medali: "Emas",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "Pekan Olahraga Pelajar Kota (POPKOT) Medan Tahun 2026",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-09.webp",
-  },
-  {
-    nama: "Raffa Niaro Zega",
-    medali: "Emas",
-    kategori: "Tunggal Putra (Pra-Remaja)",
-    kejuaraan: "IPSI Kota Medan Open Tournament",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-11.webp",
-  },
-  {
-    nama: "Raffa Niaro Zega",
-    medali: "Emas",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "Piala Dinas Pendidikan Kab. Deli Serdang Sumatera Utara",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-13.webp",
-  },
-  {
-    nama: "Sri Wahyuni Harahap",
-    medali: "Emas",
-    kategori: "Tunggal Putri (Remaja)",
-    kejuaraan: "Sumut Open Tournament 2026",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-19.webp",
-  },
-  {
-    nama: "Sri Wahyuni Harahap",
-    medali: "Emas",
-    kategori: "Tunggal Putri (Remaja)",
-    kejuaraan: "IPSI Kota Medan Open Tournament",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-20.webp",
-  },
-  {
-    nama: "Zahira Syakira Lubis",
-    medali: "Perak",
-    kategori: "Tunggal Putri (Pra-Remaja)",
-    kejuaraan: "IPSI Kota Medan Open Tournament",
-    tahun: "2026",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-06.webp",
-  },
-  {
-    nama: "Raffa Niaro Zega",
-    medali: "Perak",
-    kategori: "Tunggal Putra (Pra-Remaja)",
-    kejuaraan: "O2SN SMP 2026",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-10.webp",
-  },
-  {
-    nama: "Raffa Niaro Zega",
-    medali: "Perak",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "Sumut Open Tournament 2026",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-12.webp",
-  },
-  {
-    nama: "M. Farhan Ramadhan Akbar",
-    medali: "Perunggu",
-    kategori: "Tanding D Putra (Pra-Remaja)",
-    kejuaraan: "Piala Dinas Pendidikan Kab. Deli Serdang Sumatera Utara",
-    tahun: "2026",
-    asal: "SMP Negeri 28 Medan",
-    foto: "/images/prestasi/atlet-15.webp",
-  },
-  {
-    nama: "Adriano Boy P Pakpahan",
-    medali: "Emas",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "O2SN Provinsi Sumatera Utara 2025",
-    tahun: "2025",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-03.webp",
-  },
-  {
-    nama: "Zahira Syakira Lubis",
-    medali: "Emas",
-    kategori: "Tanding B Putri (Remaja)",
-    kejuaraan: "Pekan Olahraga Pelajar Kota (POPKOT) Medan Tahun 2025",
-    tahun: "2025",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-07.webp",
-  },
-  {
-    nama: "Adriano Boy P Pakpahan",
-    medali: "Perunggu",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "3rd International Indonesian Pencak Silat 2025",
-    tahun: "2025",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-01.webp",
-  },
-  {
-    nama: "Aditya Rizky Afrel",
-    medali: "Emas",
-    kategori: "Ganda Putra (Dewasa)",
-    kejuaraan: "Pekan Olahraga Kota (PORKOT) Medan Tahun 2024",
-    tahun: "2024",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-17.webp",
-  },
-  {
-    nama: "Zahira Syakira Lubis",
-    medali: "Emas",
-    kategori: "Berpasangan",
-    kejuaraan: "Festival Silat Tradisi Nusantara 2024",
-    tahun: "2024",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-08.webp",
-  },
-  {
-    nama: "Adriano Boy P Pakpahan",
-    medali: "Perak",
-    kategori: "Tunggal Putra (Remaja)",
-    kejuaraan: "O2SN Provinsi Sumatera Utara 2024",
-    tahun: "2024",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-02.webp",
-  },
-  {
-    nama: "Aditya Rizky Afrel",
-    medali: "Perunggu",
-    kategori: "Tanding E Putra (Remaja)",
-    kejuaraan: "Deli Serdang Open Tournament 2023",
-    tahun: "2023",
-    asal: "Umum",
-    foto: "/images/prestasi/atlet-18.webp",
-  },
-];
+const semuaAtletRaw = await getCollection("atlet");
 
-// Hitung rekap total medali perguruan
-const totalEmas = daftarPrestasi.filter((item) => item.medali === "Emas").length;
-const totalPerak = daftarPrestasi.filter((item) => item.medali === "Perak").length;
-const totalPerunggu = daftarPrestasi.filter((item) => item.medali === "Perunggu").length;
-const totalSemua = daftarPrestasi.length;
-
-// Ambil daftar kejuaraan unik untuk dropdown filter
-const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan))];
-
-// Kelompokkan prestasi per atlet (foto diambil dari data paling atas/terbaru)
-interface ItemPrestasi {
-  medali: string;
-  kategori: string;
-  kejuaraan: string;
-  tahun: string;
-}
-
-interface ProfilAtlet {
-  nama: string;
-  asal: string;
-  foto: string;
-  prestasi: ItemPrestasi[];
-  emas: number;
-  perak: number;
-  perunggu: number;
-}
-
-const atletMap = new Map<string, ProfilAtlet>();
-
-for (const item of daftarPrestasi) {
-  const key = item.nama.trim().toLowerCase();
-  if (!atletMap.has(key)) {
-    atletMap.set(key, {
-      nama: item.nama.trim(),
-      asal: item.asal,
-      foto: item.foto,
-      prestasi: [],
-      emas: 0,
-      perak: 0,
-      perunggu: 0,
-    });
-  }
-
-  const atlet = atletMap.get(key)!;
-  atlet.prestasi.push({
-    medali: item.medali,
-    kategori: item.kategori,
-    kejuaraan: item.kejuaraan,
-    tahun: item.tahun,
+const daftarAtlet = semuaAtletRaw
+  .sort((a, b) => (a.data.urutan ?? 99) - (b.data.urutan ?? 99))
+  .map((entry) => {
+    const slug = (entry as any).slug ?? entry.id.replace(/\.md$/, "");
+    const prestasiUrut = [...entry.data.prestasi].sort(
+      (a, b) => Number(b.tahun) - Number(a.tahun)
+    );
+    return {
+      slug,
+      nama: entry.data.nama,
+      asal: entry.data.asal,
+      foto: entry.data.foto,
+      prestasi: prestasiUrut,
+      emas: prestasiUrut.filter((p) => p.medali === "Emas").length,
+      perak: prestasiUrut.filter((p) => p.medali === "Perak").length,
+      perunggu: prestasiUrut.filter((p) => p.medali === "Perunggu").length,
+    };
   });
 
-  if (item.medali === "Emas") atlet.emas++;
-  else if (item.medali === "Perak") atlet.perak++;
-  else if (item.medali === "Perunggu") atlet.perunggu++;
-}
+// Rekap medali otomatis dari seluruh file .md atlet
+const semuaPrestasi = daftarAtlet.flatMap((a) => a.prestasi);
+const totalEmas = semuaPrestasi.filter((item) => item.medali === "Emas").length;
+const totalPerak = semuaPrestasi.filter((item) => item.medali === "Perak").length;
+const totalPerunggu = semuaPrestasi.filter((item) => item.medali === "Perunggu").length;
+const totalSemua = semuaPrestasi.length;
 
-const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
-  ...atlet,
-  prestasi: [...atlet.prestasi].sort((a, b) => Number(b.tahun) - Number(a.tahun)),
-}));
+// Daftar kejuaraan unik untuk dropdown filter
+const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))];
 ---
 
 <Layout
@@ -301,11 +89,11 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
       </select>
     </div>
 
-    <!-- Grid Kartu Atlet (1 Atlet = 1 Kartu dengan Foto Terbaru) -->
+    <!-- Grid Kartu Atlet -->
     <div class="juara-grid" id="juara-grid">
       {daftarAtlet.map((atlet) => (
         <article class="juara-card">
-          <div class="juara-foto-wrap">
+          <a href={`/prestasi/${atlet.slug}/`} class="juara-foto-wrap" aria-label={`Lihat profil ${atlet.nama}`}>
             <img
               src={atlet.foto}
               alt={`Foto terbaru ${atlet.nama} - Atlet Keris Pusaka Institute`}
@@ -320,11 +108,15 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
               {atlet.perak > 0 && <span>🥈 {atlet.perak}</span>}
               {atlet.perunggu > 0 && <span>🥉 {atlet.perunggu}</span>}
             </div>
-          </div>
+          </a>
 
           <div class="juara-body">
             <span class="juara-asal">🏫 {atlet.asal}</span>
-            <h2>{atlet.nama}</h2>
+            <h2>
+              <a href={`/prestasi/${atlet.slug}/`} class="atlet-link">
+                {atlet.nama}
+              </a>
+            </h2>
 
             <div class="riwayat-header">KEJUARAAN YANG DIJUARAI</div>
 
@@ -360,6 +152,10 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
                 );
               })}
             </ul>
+
+            <a href={`/prestasi/${atlet.slug}/`} class="btn-detail-atlet">
+              Lihat Profil &amp; Galeri Foto →
+            </a>
           </div>
         </article>
       ))}
@@ -577,6 +373,7 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
   }
 
   .juara-foto-wrap {
+    display: block;
     position: relative;
     aspect-ratio: 4 / 3;
     background: #f0fdf4;
@@ -589,6 +386,11 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
     object-fit: cover;
     object-position: top center;
     display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .juara-card:hover .juara-foto-wrap img {
+    transform: scale(1.03);
   }
 
   .juara-foto-wrap img.fallback-logo {
@@ -649,10 +451,19 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
   }
 
   .juara-body h2 {
-    color: #14532d;
     font-size: 21px;
     font-weight: 800;
     margin: 0 0 14px;
+  }
+
+  .atlet-link {
+    color: #14532d;
+    text-decoration: none;
+  }
+
+  .atlet-link:hover {
+    color: #15803d;
+    text-decoration: underline;
   }
 
   .riwayat-header {
@@ -738,6 +549,26 @@ const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
     font-size: 12.5px;
     color: #64748b;
     line-height: 1.4;
+  }
+
+  .btn-detail-atlet {
+    display: block;
+    text-align: center;
+    margin-top: 14px;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .btn-detail-atlet:hover {
+    background: #15803d;
+    color: #ffffff;
   }
 
   .empty-state {
