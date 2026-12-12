@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import Layout from "../layouts/Layout.astro";
 
 const semuaArtikel = await getCollection("artikel");
+const semuaAtletRaw = await getCollection("atlet");
 
 const articles = semuaArtikel
   .sort((a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf())
@@ -14,425 +15,737 @@ const articles = semuaArtikel
     gambar: post.data.gambar,
     link: `/artikel/${post.id}/`,
   }));
+
+const semuaAtlet = semuaAtletRaw
+  .sort((a, b) => (a.data.urutan ?? 99) - (b.data.urutan ?? 99))
+  .map((entry) => {
+    const slug = (entry as any).slug ?? entry.id.replace(/\.md$/, "");
+    const prestasi = entry.data.prestasi;
+    return {
+      slug,
+      nama: entry.data.nama,
+      asal: entry.data.asal,
+      foto: entry.data.foto,
+      totalMedali: prestasi.length,
+      emas: prestasi.filter((p) => p.medali === "Emas").length,
+      perak: prestasi.filter((p) => p.medali === "Perak").length,
+      perunggu: prestasi.filter((p) => p.medali === "Perunggu").length,
+    };
+  });
+
+const topAtlet = semuaAtlet.slice(0, 3);
+
+// Hitung rekap medali otomatis untuk bar statistik beranda
+const semuaPrestasi = semuaAtletRaw.flatMap((a) => a.data.prestasi);
+const totalMedali = semuaPrestasi.length;
+const totalEmas = semuaPrestasi.filter((p) => p.medali === "Emas").length;
 ---
 
 <Layout>
   <main>
-    <section class="hero">
-      <p class="eyebrow">Keris Pusaka Institute</p>
+    <!-- HERO SECTION 2 KOLOM -->
+    <section class="hero-wrapper">
+      <div class="hero-card">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <span class="hero-pill">ALIRAN CIMACAN &bull; EST. 1988</span>
 
-      <h1>
-        Melestarikan Budaya,<br />
-        Membentuk Generasi Berkarakter
-      </h1>
+            <h1>
+              Melestarikan Budaya,
+              <span>Membentuk Generasi Berkarakter</span>
+            </h1>
 
-      <p class="description">
-        Mengenal seni bela diri tradisional, membangun disiplin,
-        karakter, dan semangat persaudaraan melalui Pencak Silat.
-      </p>
+            <p class="description">
+              Mengenal seni bela diri tradisional, membangun disiplin,
+              karakter, dan semangat persaudaraan melalui Pencak Silat
+              bersama Keris Pusaka Institute.
+            </p>
 
-      
-      <div class="sejarah-singkat">
-        <h2>Sejarah Singkat Perguruan</h2>
+            <div class="hero-actions">
+              <a href="/unit-latihan/" class="btn-primary">
+                Jadwal &amp; Lokasi Latihan
+              </a>
+              <a href="/prestasi/" class="btn-secondary">
+                Lihat Prestasi Atlet
+              </a>
+            </div>
+          </div>
 
-        <p>
-          Perguruan Pencak Silat Keris Pusaka didirikan oleh
-          <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
-          berasal dari Banten. Perguruan ini diresmikan pada
-          6 Juli 1988 di Desa Bakaran Batu, Kecamatan Batang Kuis,
-          Kabupaten Deli Serdang, Provinsi Sumatera Utara.
-        </p>
+          <div class="hero-visual">
+            <div class="hero-photo-frame">
+              <img
+                src="/images/galeri/hari-guru-2026-smpn-28-medan/foto-01.webp"
+                alt="Penampilan Pencak Silat Keris Pusaka Institute"
+                class="hero-main-img"
+              />
+              <div class="hero-badge-top">
+                <img src="/images/logo-keris-pusaka.webp" alt="Logo Keris Pusaka" />
+                <img src="/images/logo-cimacan.webp" alt="Logo Cimacan" />
+                <span>Perguruan Resmi IPSI</span>
+              </div>
+              <div class="hero-badge-bottom">
+                <strong>🏆 {totalMedali}+ Prestasi Kejuaraan</strong>
+                <span>Medan &amp; Deli Serdang</span>
+              </div>
+            </div>
+          </div>
+        </div>
 
-        <p>
-          Sejak berdiri, Keris Pusaka berkomitmen mengembangkan
-          dan melestarikan pencak silat sebagai seni budaya bangsa,
-          sekaligus membina generasi yang terampil, disiplin,
-          berakhlak luhur, dan berjiwa satria.
-        </p>
+        <!-- BAR STATISTIK OTOMATIS -->
+        <div class="stats-bar">
+          <div class="stat-item">
+            <strong>{totalMedali}</strong>
+            <span>Total Medali Atlet</span>
+          </div>
+          <div class="stat-item">
+            <strong>{totalEmas}</strong>
+            <span>Medali Emas</span>
+          </div>
+          <div class="stat-item">
+            <strong>7+</strong>
+            <span>Unit &amp; Ekskul Sekolah</span>
+          </div>
+          <div class="stat-item">
+            <strong>1988</strong>
+            <span>Tahun Berdiri</span>
+          </div>
+        </div>
       </div>
-
-      <a href="/profil/" class="button">Kenali Perguruan</a>
-
     </section>
-</main>
-	<section class="profil">
-	<div class="profil-container">
-		<div class="profil-heading">
-		<span class="label">Tentang Perguruan</span>
-		<h2>Mengenal Keris Pusaka Institute</h2>
-		<p>
-			Wadah pembelajaran seni bela diri tradisional yang
-			mengembangkan keterampilan, karakter, dan persaudaraan.
-		</p>
-		</div>
 
-		<div class="profil-grid">
-		<article class="profil-card">
-			<img
-			src="/images/logo-keris-pusaka.webp"
-			alt="Logo Keris Pusaka Institute"
-			/>
-			<h3>Keris Pusaka Institute</h3>
-			<p>
-			Perguruan pencak silat yang menjadi wadah pembinaan
-			generasi melalui latihan, kedisiplinan, dan nilai luhur.
-			</p>
-		</article>
+    <!-- TENTANG & SEJARAH SINGKAT PERGURUAN -->
+    <section class="profil">
+      <div class="profil-container">
+        <div class="profil-heading">
+          <span class="label">TENTANG PERGURUAN</span>
+          <h2>Mengenal Keris Pusaka Institute</h2>
+          <p>
+            Wadah pembelajaran seni bela diri tradisional yang
+            mengembangkan keterampilan, karakter, dan persaudaraan.
+          </p>
+        </div>
 
-		<article class="profil-card">
-			<img
-			src="/images/logo-cimacan.webp"
-			alt="Logo Seni Bela Diri Aliran Cimacan"
-			/>
-			<h3>Seni Bela Diri Aliran Cimacan</h3>
-			<p>
-			Identitas aliran seni bela diri yang menjadi bagian
-			dari pengenalan dan pembelajaran keilmuan perguruan.
-			</p>
-		</article>
-		</div>
+        <div class="sejarah-singkat">
+          <div class="sejarah-badge">SEJARAH SINGKAT PERGURUAN</div>
+          <p>
+            Perguruan Pencak Silat Keris Pusaka didirikan oleh{" "}
+            <strong>Kiyai Muhammad Yahya Wijaya Kesuma</strong>,
+            berasal dari Banten. Perguruan ini diresmikan pada
+            <strong>6 Juli 1988</strong> di Desa Bakaran Batu, Kecamatan Batang Kuis,
+            Kabupaten Deli Serdang, Provinsi Sumatera Utara.
+          </p>
+          <p>
+            Sejak berdiri, Keris Pusaka berkomitmen mengembangkan
+            dan melestarikan pencak silat sebagai seni budaya bangsa,
+            sekaligus membina generasi yang terampil, disiplin,
+            berakhlak luhur, dan berjiwa satria.
+          </p>
+          <div class="sejarah-cta">
+            <a href="/profil/" class="link-arrow">Kenali Sejarah &amp; Profil Lengkap →</a>
+          </div>
+        </div>
 
-		<div class="nilai">
-		<h3>Nilai yang Kami Junjung</h3>
-		<div class="nilai-list">
-			<span>Disiplin</span>
-			<span>Persaudaraan</span>
-			<span>Penghormatan</span>
-			<span>Pelestarian Budaya</span>
-		</div>
-		</div>
-	</div>
-	</section>
-	
-	<section class="program">
-	  <div class="program-container">
-		  <div class="program-heading">
-		    <span class="label">PROGRAM PERGURUAN</span>
-		      <h2>Program Latihan Keris Pusaka</h2>
-		<p>
-			Mengembangkan kemampuan, prestasi, dan karakter
-			melalui pembelajaran pencak silat.
-		</p>
-		</div>
-    <div class="program-grid">
+        <div class="profil-grid">
+          <article class="profil-card">
+            <img
+              src="/images/logo-keris-pusaka.webp"
+              alt="Logo Keris Pusaka Institute"
+            />
+            <h3>Keris Pusaka Institute</h3>
+            <p>
+              Perguruan pencak silat yang menjadi wadah pembinaan
+              generasi melalui latihan, kedisiplinan, dan nilai luhur.
+            </p>
+          </article>
 
-      <article class="program-card">
+          <article class="profil-card">
+            <img
+              src="/images/logo-cimacan.webp"
+              alt="Logo Seni Bela Diri Aliran Cimacan"
+            />
+            <h3>Seni Bela Diri Aliran Cimacan</h3>
+            <p>
+              Identitas aliran seni bela diri yang menjadi bagian
+              dari pengenalan dan pembelajaran keilmuan perguruan.
+            </p>
+          </article>
+        </div>
 
-      <h3>Latihan Reguler</h3>
+        <div class="nilai">
+          <h3>Nilai yang Kami Junjung</h3>
+          <div class="nilai-list">
+            <span>Disiplin</span>
+            <span>Persaudaraan</span>
+            <span>Penghormatan</span>
+            <span>Pelestarian Budaya</span>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <p>
+    <!-- PROGRAM PERGURUAN -->
+    <section class="program">
+      <div class="program-container">
+        <div class="program-heading">
+          <span class="label">PROGRAM PERGURUAN</span>
+          <h2>Program Latihan Keris Pusaka</h2>
+          <p>
+            Mengembangkan kemampuan, prestasi, dan karakter
+            melalui pembelajaran pencak silat.
+          </p>
+        </div>
 
-Pembelajaran pencak silat dari dasar hingga tingkat
+        <div class="program-grid">
+          <article class="program-card">
+            <div class="program-icon">🥋</div>
+            <h3>Latihan Reguler</h3>
+            <p>
+              Pembelajaran pencak silat dari dasar hingga tingkat
+              lanjutan dengan pembinaan disiplin dan karakter.
+            </p>
+          </article>
 
-lanjutan dengan pembinaan disiplin dan karakter.
+          <article class="program-card">
+            <div class="program-icon">🏆</div>
+            <h3>Pembinaan Prestasi</h3>
+            <p>
+              Pembinaan atlet untuk mengembangkan kemampuan
+              teknik, fisik, dan mental dalam pertandingan.
+            </p>
+          </article>
 
-</p>
+          <article class="program-card">
+            <div class="program-icon">🎭</div>
+            <h3>Seni dan Budaya</h3>
+            <p>
+              Mengenal jurus, seni pencak silat, serta melestarikan
+              nilai budaya dan tradisi perguruan.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-</article>
+    <!-- ETALASE ATLET BERPRESTASI (OTOMATIS DARI KOLEKSI ATLET) -->
+    {topAtlet.length > 0 && (
+      <section class="prestasi-preview">
+        <div class="prestasi-container">
+          <div class="prestasi-heading">
+            <span class="label">HALL OF FAME</span>
+            <h2>Atlet Berprestasi Keris Pusaka</h2>
+            <p>
+              Murid-murid binaan yang mengharumkan nama perguruan dan sekolah
+              di berbagai kejuaraan pencak silat.
+            </p>
+          </div>
 
+          <div class="atlet-grid">
+            {topAtlet.map((atlet) => (
+              <article class="atlet-card">
+                <a href={`/prestasi/${atlet.slug}/`} class="atlet-foto-wrap">
+                  <img
+                    src={atlet.foto}
+                    alt={`Foto ${atlet.nama} - Atlet Keris Pusaka Institute`}
+                    loading="lazy"
+                  />
+                  <span class="atlet-medal-pill">🏆 {atlet.totalMedali} Medali</span>
+                  <div class="atlet-mini-rekap">
+                    {atlet.emas > 0 && <span>🥇 {atlet.emas}</span>}
+                    {atlet.perak > 0 && <span>🥈 {atlet.perak}</span>}
+                    {atlet.perunggu > 0 && <span>🥉 {atlet.perunggu}</span>}
+                  </div>
+                </a>
 
+                <div class="atlet-body">
+                  <span class="atlet-asal">🏫 {atlet.asal}</span>
+                  <h3>
+                    <a href={`/prestasi/${atlet.slug}/`}>{atlet.nama}</a>
+                  </h3>
+                  <a href={`/prestasi/${atlet.slug}/`} class="atlet-btn">
+                    Lihat Riwayat Prestasi →
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
 
-<article class="program-card">
+          <div class="section-cta">
+            <a href="/prestasi/" class="btn-primary">
+              Lihat Semua Atlet &amp; Rekap Medali
+            </a>
+          </div>
+        </div>
+      </section>
+    )}
 
-<h3>Pembinaan Prestasi</h3>
+    <!-- GALERI KEGIATAN -->
+    <section class="galeri">
+      <div class="galeri-container">
+        <div class="galeri-heading">
+          <span class="label">DOKUMENTASI</span>
+          <h2>Galeri Kegiatan</h2>
+          <p>
+            Mengabadikan perjalanan, kebersamaan, dan semangat
+            keluarga besar Keris Pusaka Institute.
+          </p>
+        </div>
 
-<p>
+        <div class="galeri-grid">
+          <a href="/galeri/" class="galeri-item">
+            <img
+              src="/images/galeri/hari-guru-2026-smpn-5-ps-tuan/foto-01.webp"
+              alt="Penampilan Hari Guru Nasional di SMP N 5 PS. Tuan"
+              loading="lazy"
+            />
+            <span>Penampilan Hari Guru Nasional 2026 - SMP N 5 PS. Tuan</span>
+          </a>
+          <a href="/galeri/" class="galeri-item">
+            <img
+              src="/images/galeri/hari-guru-2026-smpn-23-medan/foto-01.webp"
+              alt="Penampilan Hari Guru Nasional di SMP N 23 Medan"
+              loading="lazy"
+            />
+            <span>Penampilan Hari Guru Nasional 2026 - SMP N 23 Medan</span>
+          </a>
+          <a href="/galeri/" class="galeri-item">
+            <img
+              src="/images/galeri/hari-guru-2026-smpn-28-medan/foto-01.webp"
+              alt="Penampilan Hari Guru Nasional di SMP N 28 Medan"
+              loading="lazy"
+            />
+            <span>Penampilan Hari Guru Nasional 2026 - SMP N 28 Medan</span>
+          </a>
+        </div>
 
-Pembinaan atlet untuk mengembangkan kemampuan
+        <div class="section-cta">
+          <a href="/galeri/" class="btn-primary">
+            Lihat Semua Galeri
+          </a>
+        </div>
+      </div>
+    </section>
 
-teknik, fisik, dan mental dalam pertandingan.
+    <!-- ARTIKEL & BERITA -->
+    <section class="artikel">
+      <div class="artikel-container">
+        <div class="artikel-heading">
+          <span class="label">INFORMASI PERGURUAN</span>
+          <h2>Artikel &amp; Berita</h2>
+          <p>
+            Informasi, kegiatan, dan wawasan seputar
+            pencak silat Keris Pusaka Institute.
+          </p>
+        </div>
 
-</p>
+        <div class="artikel-grid">
+          {articles.map((article) => (
+            <article class="artikel-card">
+              <img
+                src={article.gambar}
+                alt={article.judul}
+                class="artikel-thumbnail"
+                loading="lazy"
+              />
+              <span class="artikel-kategori">{article.kategori}</span>
+              <h3>{article.judul}</h3>
+              <p>{article.deskripsi}</p>
+              <a href={article.link}>Baca Selengkapnya →</a>
+            </article>
+          ))}
+        </div>
 
-</article>
+        <div class="section-cta">
+          <a href="/artikel/" class="btn-primary">
+            Lihat Semua Artikel
+          </a>
+        </div>
+      </div>
+    </section>
 
-<article class="program-card">
+    <!-- KONTAK & AJAKAN BERGABUNG -->
+    <section class="kontak">
+      <div class="kontak-container">
+        <div class="kontak-heading">
+          <span class="label">HUBUNGI KAMI</span>
+          <h2>Bergabung Bersama Keris Pusaka</h2>
+          <p>
+            Mari belajar, berlatih, dan melestarikan pencak silat
+            bersama keluarga besar Keris Pusaka Institute.
+          </p>
+        </div>
 
-<h3>Seni dan Budaya</h3>
+        <div class="kontak-card">
+          <div class="kontak-info">
+            <h3>Informasi Perguruan</h3>
+            <p><strong>Nama:</strong> Keris Pusaka Institute</p>
+            <p><strong>Aliran:</strong> Seni Bela Diri Aliran Cimacan</p>
+            <p><strong>Wilayah Latihan:</strong> Medan &amp; Deli Serdang</p>
 
-<p>
+            <div class="program-link">
+              <a href="/unit-latihan/" class="program-button">
+                Lihat Jadwal &amp; Lokasi Unit Latihan
+              </a>
+            </div>
+          </div>
 
-Mengenal jurus, seni pencak silat, serta melestarikan
-
-nilai budaya dan tradisi perguruan.
-
-</p>
-
-</article>
-
-</div>
-
-</div>
-
-</section>
-
-	<section class="galeri">
-	<div class="galeri-container">
-		<div class="galeri-heading">
-		<span class="label">DOKUMENTASI</span>
-		<h2>Galeri Kegiatan</h2>
-		<p>
-			Mengabadikan perjalanan, kebersamaan, dan semangat
-			keluarga besar Keris Pusaka Institute.
-		</p>
-		</div>
-    <div class="galeri-grid">
-			<a href="/galeri/" class="galeri-item">
-				<img src="/images/galeri/hari-guru-2026-smpn-5-ps-tuan/foto-01.webp" alt="Penampilan Hari Guru Nasional di SMP N 5 PS. Tuan" />
-				<span>Penampilan Hari Guru Nasional 2026 - SMP N 5 PS. Tuan</span>
-			</a>
-			<a href="/galeri/" class="galeri-item">
-				<img src="/images/galeri/hari-guru-2026-smpn-23-medan/foto-01.webp" alt="Penampilan Hari Guru Nasional di SMP N 23 Medan" />
-				<span>Penampilan Hari Guru Nasional 2026 - SMP N 23 Medan</span>
-			</a>
-			<a href="/galeri/" class="galeri-item">
-				<img src="/images/galeri/hari-guru-2026-smpn-28-medan/foto-01.webp" alt="Penampilan Hari Guru Nasional di SMP N 28 Medan" />
-				<span>Penampilan Hari Guru Nasional 2026 - SMP N 28 Medan</span>
-			</a>
-		</div>
-
-		<div style="text-align: center; margin-top: 32px;">
-			<a href="/galeri/" class="button">
-				Lihat Semua Galeri
-			</a>
-		</div>
-	</div>
-	</section>
-
-	<section class="artikel">
-	<div class="artikel-container">
-		<div class="artikel-heading">
-		<span class="label">INFORMASI PERGURUAN</span>
-		<h2>Artikel & Berita</h2>
-		<p>
-			Informasi, kegiatan, dan wawasan seputar
-			pencak silat Keris Pusaka Institute.
-		</p>
-		</div>
-
-		<div class="artikel-grid">
-		
-{articles.map((article) => (
-  <article class="artikel-card">
-    <img
-      src={article.gambar}
-      alt={article.judul}
-      class="artikel-thumbnail"
-    />
-
-    <span class="artikel-kategori">{article.kategori}</span>
-
-    <h3>{article.judul}</h3>
-
-    <p>{article.deskripsi}</p>
-
-    <a href={article.link}>Baca Selengkapnya →</a>
-  </article>
-))}
-
-		</div>
-
-		<div style="text-align: center; margin-top: 32px;">
-			<a href="/artikel/" class="button">
-				Lihat Semua Artikel
-			</a>
-		</div>
-	</div>
-	</section>
-
-	<section class="kontak">
-	<div class="kontak-container">
-		<div class="kontak-heading">
-		<span class="label">HUBUNGI KAMI</span>
-		<h2>Bergabung Bersama Keris Pusaka</h2>
-		<p>
-			Mari belajar, berlatih, dan melestarikan pencak silat
-			bersama keluarga besar Keris Pusaka Institute.
-		</p>
-		</div>
-
-		<div class="kontak-card">
-		<div class="kontak-info">
-			<h3>Informasi Perguruan</h3>
-			<p><strong>Nama:</strong> Keris Pusaka Institute</p>
-			<p><strong>Aliran:</strong> Seni Bela Diri Aliran Cimacan</p>
-			
-		<div class="program-link">
-		<a href="/unit-latihan/" class="program-button">
-			Lihat Jadwal & Lokasi Unit Latihan
-		</a>
-		</div>
-
-		</div>
-
-		<div class="kontak-action">
-			<h3>Ingin Bergabung?</h3>
-			<p>Hubungi pengurus untuk informasi latihan dan pendaftaran anggota.</p>
-			<a
-			href="https://wa.me/6281265077222"
-			class="button"
-			target="_blank"
-			rel="noopener noreferrer"
-			>
-			Hubungi WhatsApp
-			</a>
-		</div>
-		</div>
-	</div>
-	</section>
-
-	<style>
-	.profil {
-		padding: 80px 24px;
-		background: white;
-	}
-
-	.profil-container {
-		max-width: 1100px;
-		margin: auto;
-	}
-
-	.profil-heading {
-		max-width: 700px;
-		margin: 0 auto 48px;
-		text-align: center;
-	}
-
-	.label {
-		color: #15803d;
-		font-weight: bold;
-		letter-spacing: 2px;
-		text-transform: uppercase;
-		font-size: 13px;
-	}
-
-	.profil-heading h2 {
-		color: #14532d;
-		font-size: clamp(28px, 4vw, 40px);
-		margin: 16px 0;
-	}
-
-	.profil-heading p {
-		color: #64748b;
-		line-height: 1.8;
-	}
-
-	.profil-grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 24px;
-	}
-
-	.profil-card {
-		padding: 32px;
-		background: #f0fdf4;
-		border: 1px solid #dcfce7;
-		border-radius: 20px;
-		text-align: center;
-	}
-
-	.profil-card img {
-		width: 90px;
-		height: 90px;
-		object-fit: contain;
-	}
-
-	.profil-card h3 {
-		color: #166534;
-		margin: 20px 0 12px;
-	}
-
-	.profil-card p {
-		color: #475569;
-		line-height: 1.8;
-	}
-
-	.nilai {
-		margin-top: 56px;
-		text-align: center;
-	}
-
-	.nilai h3 {
-		color: #14532d;
-		margin-bottom: 24px;
-	}
-
-	.nilai-list {
-		display: flex;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: 12px;
-	}
-
-	.nilai-list span {
-		padding: 12px 20px;
-		background: #dcfce7;
-		color: #166534;
-		border-radius: 50px;
-		font-weight: 600;
-	}
-
-	@media (max-width: 650px) {
-		.profil {
-		padding: 56px 20px;
-		}
-
-		.profil-grid {
-		grid-template-columns: 1fr;
-		}
-	}
-	</style>
-
+          <div class="kontak-action">
+            <h3>Ingin Bergabung atau Buka Ekskul?</h3>
+            <p>
+              Hubungi pengurus untuk informasi pendaftaran murid baru
+              maupun kerja sama ekstrakurikuler sekolah.
+            </p>
+            <a
+              href="https://wa.me/6281265077222?text=Halo%20pengurus%20Keris%20Pusaka%20Institute,%20saya%20ingin%20bertanya%20seputar%20latihan%20dan%20pendaftaran."
+              class="btn-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Hubungi WhatsApp Pengurus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
 
 <style>
-  main {
-    padding: 24px;
-  }
-
-  .hero {
-    max-width: 1000px;
-    margin: 60px auto;
-    padding: 80px 24px;
-    text-align: center;
-    background: #f0fdf4;
-    border-radius: 24px;
-  }
-
-  .eyebrow {
+  .label {
     color: #15803d;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 2px;
     text-transform: uppercase;
+    font-size: 13px;
   }
 
-  h1 {
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #15803d;
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.2s, transform 0.2s;
+  }
+
+  .btn-primary:hover {
+    background: #166534;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary {
+    display: inline-block;
+    padding: 14px 24px;
+    background: #ffffff;
     color: #14532d;
-    font-size: clamp(32px, 5vw, 56px);
-    line-height: 1.2;
+    border: 1.5px solid #86efac;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 15px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .btn-secondary:hover {
+    background: #dcfce7;
+    border-color: #15803d;
+  }
+
+  .section-cta {
+    text-align: center;
+    margin-top: 36px;
+  }
+
+  /* HERO SECTION */
+  .hero-wrapper {
+    padding: 32px 24px 48px;
+    background: #ffffff;
+  }
+
+  .hero-card {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 48px 44px 36px;
+    background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 55%, #fefce8 100%);
+    border: 1px solid #bbf7d0;
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(20, 83, 45, 0.06);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .hero-pill {
+    display: inline-block;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 18px;
+  }
+
+  .hero-content h1 {
+    color: #14532d;
+    font-size: clamp(30px, 4.2vw, 48px);
+    font-weight: 900;
+    line-height: 1.18;
+    margin: 0;
+  }
+
+  .hero-content h1 span {
+    display: block;
+    color: #15803d;
+    margin-top: 4px;
   }
 
   .description {
-    max-width: 650px;
-    margin: 24px auto;
+    margin: 20px 0 28px;
+    color: #334155;
+    font-size: 16.5px;
+    line-height: 1.75;
+    max-width: 560px;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-photo-frame {
+    position: relative;
+    border-radius: 22px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 3px solid #ffffff;
+    box-shadow: 0 16px 36px rgba(20, 83, 45, 0.16);
+    background: #14532d;
+  }
+
+  .hero-main-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .hero-badge-top {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(255, 255, 255, 0.95);
+    padding: 6px 12px;
+    border-radius: 999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  }
+
+  .hero-badge-top img {
+    width: 22px;
+    height: 22px;
+    object-fit: contain;
+  }
+
+  .hero-badge-top span {
+    font-size: 11.5px;
+    font-weight: 800;
+    color: #14532d;
+  }
+
+  .hero-badge-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    background: rgba(20, 83, 45, 0.92);
+    border: 1px solid #f59e0b;
+    color: #ffffff;
+    padding: 10px 14px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+  }
+
+  .hero-badge-bottom strong {
+    color: #fef3c7;
+  }
+
+  .stats-bar {
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid rgba(21, 128, 61, 0.18);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+
+  .stat-item {
+    background: rgba(255, 255, 255, 0.85);
+    border: 1px solid #bbf7d0;
+    border-radius: 16px;
+    padding: 16px 14px;
+    text-align: center;
+  }
+
+  .stat-item strong {
+    display: block;
+    font-size: 28px;
+    font-weight: 900;
+    color: #14532d;
+    line-height: 1.1;
+  }
+
+  .stat-item span {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: #475569;
+    margin-top: 4px;
+  }
+
+  /* PROFIL & SEJARAH SINGKAT */
+  .profil {
+    padding: 72px 24px;
+    background: #ffffff;
+  }
+
+  .profil-container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .profil-heading {
+    max-width: 700px;
+    margin: 0 auto 40px;
+    text-align: center;
+  }
+
+  .profil-heading h2 {
+    color: #14532d;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 14px 0;
+  }
+
+  .profil-heading p {
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .sejarah-singkat {
+    max-width: 860px;
+    margin: 0 auto 36px;
+    padding: 30px 32px;
+    background: #f8fafc;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 20px;
+  }
+
+  .sejarah-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #166534;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .sejarah-singkat p {
+    color: #334155;
+    line-height: 1.85;
+    margin: 0 0 14px;
+    font-size: 15.5px;
+  }
+
+  .sejarah-cta {
+    margin-top: 16px;
+  }
+
+  .link-arrow {
+    color: #15803d;
+    font-weight: 800;
+    text-decoration: none;
+    font-size: 14.5px;
+  }
+
+  .link-arrow:hover {
+    text-decoration: underline;
+  }
+
+  .profil-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .profil-card {
+    padding: 32px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 20px;
+    text-align: center;
+  }
+
+  .profil-card img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+  }
+
+  .profil-card h3 {
+    color: #166534;
+    margin: 20px 0 12px;
+  }
+
+  .profil-card p {
     color: #475569;
     line-height: 1.8;
   }
 
-  .button {
-    display: inline-block;
-    padding: 14px 24px;
-    background: #15803d;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-weight: bold;
+  .nilai {
+    margin-top: 48px;
+    text-align: center;
   }
 
-  .button:hover {
-    background: #166534;
+  .nilai h3 {
+    color: #14532d;
+    margin-bottom: 20px;
   }
 
+  .nilai-list {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .nilai-list span {
+    padding: 11px 20px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  /* PROGRAM */
   .program {
     padding: 80px 24px;
     background: #f8fafc;
@@ -452,7 +765,7 @@ nilai budaya dan tradisi perguruan.
   .program-heading h2 {
     color: #14532d;
     font-size: clamp(28px, 4vw, 40px);
-    margin: 16px 0;
+    margin: 14px 0;
   }
 
   .program-heading p {
@@ -468,40 +781,200 @@ nilai budaya dan tradisi perguruan.
 
   .program-card {
     padding: 32px;
-    background: white;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 20px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
   }
 
   .program-card:hover {
     transform: translateY(-5px);
     box-shadow: 0 12px 30px rgb(0 0 0 / 8%);
+    border-color: #86efac;
+  }
+
+  .program-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    margin-bottom: 18px;
   }
 
   .program-card h3 {
     color: #166534;
-    margin-top: 0;
+    margin: 0 0 12px;
   }
 
   .program-card p {
     color: #475569;
     line-height: 1.8;
+    margin: 0;
   }
 
-  @media (max-width: 800px) {
-    .program-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .program {
-      padding: 56px 20px;
-    }
+  /* PRESTASI PREVIEW */
+  .prestasi-preview {
+    padding: 80px 24px;
+    background: #ffffff;
   }
 
+  .prestasi-container {
+    max-width: 1100px;
+    margin: auto;
+  }
+
+  .prestasi-heading {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 48px;
+  }
+
+  .prestasi-heading h2 {
+    color: #14532d;
+    font-size: clamp(28px, 4vw, 40px);
+    margin: 14px 0;
+  }
+
+  .prestasi-heading p {
+    color: #64748b;
+    line-height: 1.8;
+  }
+
+  .atlet-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+
+  .atlet-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+  }
+
+  .atlet-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    border-color: #86efac;
+  }
+
+  .atlet-foto-wrap {
+    display: block;
+    position: relative;
+    aspect-ratio: 4 / 3;
+    background: #f0fdf4;
+    overflow: hidden;
+  }
+
+  .atlet-foto-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .atlet-card:hover .atlet-foto-wrap img {
+    transform: scale(1.03);
+  }
+
+  .atlet-medal-pill {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+  }
+
+  .atlet-mini-rekap {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #dcfce7;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    color: #1e293b;
+  }
+
+  .atlet-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .atlet-asal {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    align-self: flex-start;
+  }
+
+  .atlet-body h3 {
+    font-size: 19px;
+    margin: 0 0 16px;
+  }
+
+  .atlet-body h3 a {
+    color: #14532d;
+    text-decoration: none;
+  }
+
+  .atlet-body h3 a:hover {
+    color: #15803d;
+    text-decoration: underline;
+  }
+
+  .atlet-btn {
+    display: block;
+    text-align: center;
+    margin-top: auto;
+    padding: 10px 14px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+
+  .atlet-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  /* GALERI */
   .galeri {
     padding: 80px 24px;
-    background: white;
+    background: #f8fafc;
   }
 
   .galeri-container {
@@ -518,7 +991,7 @@ nilai budaya dan tradisi perguruan.
   .galeri-heading h2 {
     color: #14532d;
     font-size: clamp(28px, 4vw, 40px);
-    margin: 16px 0;
+    margin: 14px 0;
   }
 
   .galeri-heading p {
@@ -558,24 +1031,16 @@ nilai budaya dan tradisi perguruan.
     left: 0;
     right: 0;
     padding: 20px;
-    color: white;
-    font-weight: bold;
-    background: linear-gradient(transparent, rgb(0 0 0 / 75%));
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 14px;
+    background: linear-gradient(transparent, rgb(0 0 0 / 78%));
   }
 
-  @media (max-width: 800px) {
-    .galeri-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .galeri {
-      padding: 56px 20px;
-    }
-  }
-
+  /* ARTIKEL */
   .artikel {
     padding: 80px 24px;
-    background: #f8fafc;
+    background: #ffffff;
   }
 
   .artikel-container {
@@ -592,7 +1057,7 @@ nilai budaya dan tradisi perguruan.
   .artikel-heading h2 {
     color: #14532d;
     font-size: clamp(28px, 4vw, 40px);
-    margin: 16px 0;
+    margin: 14px 0;
   }
 
   .artikel-heading p {
@@ -607,58 +1072,68 @@ nilai budaya dan tradisi perguruan.
   }
 
   .artikel-card {
-    padding: 32px;
-    background: white;
+    padding: 24px;
+    background: #ffffff;
     border: 1px solid #e2e8f0;
     border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .artikel-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+  }
+
+  .artikel-thumbnail {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
   }
 
   .artikel-kategori {
     color: #15803d;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 1px;
   }
 
   .artikel-card h3 {
     color: #14532d;
-    margin: 16px 0;
+    margin: 12px 0;
+    line-height: 1.4;
   }
 
   .artikel-card p {
     color: #475569;
-    line-height: 1.8;
+    line-height: 1.75;
+    margin: 0 0 18px;
   }
 
   .artikel-card a {
     display: inline-block;
-    margin-top: 16px;
+    margin-top: auto;
     color: #15803d;
-    font-weight: bold;
+    font-weight: 700;
     text-decoration: none;
   }
 
   .artikel-card a:hover {
     color: #166534;
+    text-decoration: underline;
   }
 
-  @media (max-width: 800px) {
-    .artikel-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .artikel {
-      padding: 56px 20px;
-    }
-  }
-
+  /* KONTAK */
   .kontak {
     padding: 80px 24px;
-    background: white;
+    background: #f8fafc;
   }
 
   .kontak-container {
-    max-width: 1000px;
+    max-width: 1040px;
     margin: auto;
   }
 
@@ -671,7 +1146,7 @@ nilai budaya dan tradisi perguruan.
   .kontak-heading h2 {
     color: #14532d;
     font-size: clamp(28px, 4vw, 40px);
-    margin: 16px 0;
+    margin: 14px 0;
   }
 
   .kontak-heading p {
@@ -684,106 +1159,113 @@ nilai budaya dan tradisi perguruan.
     grid-template-columns: 1fr 1fr;
     gap: 32px;
     padding: 40px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border: 2px solid #f59e0b;
     border-radius: 24px;
+    color: #ffffff;
   }
 
-  .kontak-card h3 {
-    color: #166534;
+  .kontak-info h3 {
+    color: #fef3c7;
     margin-top: 0;
+    font-size: 22px;
   }
 
-  .kontak-info p,
-  .kontak-action p {
-    color: #475569;
+  .kontak-info p {
+    color: #e2e8f0;
     line-height: 1.8;
+    margin: 8px 0;
+  }
+
+  .program-link {
+    margin-top: 24px;
+  }
+
+  .program-button {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    padding: 13px 20px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 14px;
+  }
+
+  .program-button:hover {
+    background: rgba(255, 255, 255, 0.22);
   }
 
   .kontak-action {
-    padding: 24px;
-    background: white;
-    border-radius: 16px;
+    padding: 28px;
+    background: #ffffff;
+    border-radius: 18px;
+    color: #0f172a;
   }
 
-  .kontak-action .button {
-    display: inline-block;
-    margin-top: 16px;
-    padding: 14px 24px;
-    background: #15803d;
-    color: white;
-    border-radius: 10px;
-    font-weight: bold;
-    text-decoration: none;
+  .kontak-action h3 {
+    color: #14532d;
+    margin-top: 0;
   }
 
-  .kontak-action .button:hover {
-    background: #166534;
+  .kontak-action p {
+    color: #475569;
+    line-height: 1.75;
+    margin-bottom: 20px;
   }
 
-  @media (max-width: 700px) {
-    .kontak-card {
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-grid {
       grid-template-columns: 1fr;
-      padding: 24px;
     }
 
+    .stats-bar {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .program-grid,
+    .atlet-grid,
+    .galeri-grid,
+    .artikel-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 650px) {
+    .hero-wrapper {
+      padding: 20px 16px 36px;
+    }
+
+    .hero-card {
+      padding: 28px 20px;
+    }
+
+    .profil,
+    .program,
+    .prestasi-preview,
+    .galeri,
+    .artikel,
     .kontak {
       padding: 56px 20px;
     }
+
+    .sejarah-singkat {
+      padding: 22px 20px;
+    }
+
+    .profil-grid,
+    .program-grid,
+    .atlet-grid,
+    .galeri-grid,
+    .artikel-grid,
+    .kontak-card {
+      grid-template-columns: 1fr;
+    }
+
+    .kontak-card {
+      padding: 24px;
+    }
   }
-
-.program-link {
-  text-align: center;
-  margin-top: 32px;
-}
-
-.program-button {
-  display: inline-block;
-  background: #15803d;
-  color: white;
-  padding: 14px 24px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: bold;
-}
-
-.program-button:hover {
-  background: #166534;
-}
-
-.artikel-thumbnail {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  border-radius: 12px;
-  margin-bottom: 20px;
-}
-
-.sejarah-singkat {
-  max-width: 750px;
-  margin: 40px auto 30px;
-  padding: 25px;
-  background: white;
-  border: 1px solid #bbf7d0;
-  border-radius: 16px;
-  text-align: left;
-}
-
-.sejarah-singkat h2 {
-  color: #14532d;
-  text-align: center;
-  margin-top: 0;
-  margin-bottom: 20px;
-}
-
-.sejarah-singkat p {
-  color: #475569;
-  line-height: 1.8;
-  margin-bottom: 15px;
-}
-
-.sejarah-singkat p:last-child {
-  margin-bottom: 0;
-}
-
 </style>
