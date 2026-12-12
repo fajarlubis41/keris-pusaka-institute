@@ -139,7 +139,7 @@ const daftarPrestasi = [
   },
   {
     nama: "Adriano Boy P Pakpahan",
-    medali: "Perunggu", // Pilihan: "Emas", "Perak", atau "Perunggu"
+    medali: "Perunggu",
     kategori: "Tunggal Putra (Remaja)",
     kejuaraan: "3rd International Indonesian Pencak Silat 2025",
     tahun: "2025",
@@ -174,7 +174,7 @@ const daftarPrestasi = [
     foto: "/images/prestasi/atlet-02.webp",
   },
   {
-    nama: "Adity Rizky Afrel",
+    nama: "Aditya Rizky Afrel",
     medali: "Perunggu",
     kategori: "Tanding E Putra (Remaja)",
     kejuaraan: "Deli Serdang Open Tournament 2023",
@@ -184,7 +184,7 @@ const daftarPrestasi = [
   },
 ];
 
-// Hitung rekap medali otomatis dari daftarPrestasi
+// Hitung rekap total medali perguruan
 const totalEmas = daftarPrestasi.filter((item) => item.medali === "Emas").length;
 const totalPerak = daftarPrestasi.filter((item) => item.medali === "Perak").length;
 const totalPerunggu = daftarPrestasi.filter((item) => item.medali === "Perunggu").length;
@@ -192,6 +192,58 @@ const totalSemua = daftarPrestasi.length;
 
 // Ambil daftar kejuaraan unik untuk dropdown filter
 const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan))];
+
+// Kelompokkan prestasi per atlet (foto diambil dari data paling atas/terbaru)
+interface ItemPrestasi {
+  medali: string;
+  kategori: string;
+  kejuaraan: string;
+  tahun: string;
+}
+
+interface ProfilAtlet {
+  nama: string;
+  asal: string;
+  foto: string;
+  prestasi: ItemPrestasi[];
+  emas: number;
+  perak: number;
+  perunggu: number;
+}
+
+const atletMap = new Map<string, ProfilAtlet>();
+
+for (const item of daftarPrestasi) {
+  const key = item.nama.trim().toLowerCase();
+  if (!atletMap.has(key)) {
+    atletMap.set(key, {
+      nama: item.nama.trim(),
+      asal: item.asal,
+      foto: item.foto,
+      prestasi: [],
+      emas: 0,
+      perak: 0,
+      perunggu: 0,
+    });
+  }
+
+  const atlet = atletMap.get(key)!;
+  atlet.prestasi.push({
+    medali: item.medali,
+    kategori: item.kategori,
+    kejuaraan: item.kejuaraan,
+    tahun: item.tahun,
+  });
+
+  if (item.medali === "Emas") atlet.emas++;
+  else if (item.medali === "Perak") atlet.perak++;
+  else if (item.medali === "Perunggu") atlet.perunggu++;
+}
+
+const daftarAtlet = Array.from(atletMap.values()).map((atlet) => ({
+  ...atlet,
+  prestasi: [...atlet.prestasi].sort((a, b) => Number(b.tahun) - Number(a.tahun)),
+}));
 ---
 
 <Layout
@@ -199,7 +251,7 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
   description="Daftar prestasi kejuaraan dan rekap perolehan medali atlet pencak silat Keris Pusaka Institute dari berbagai unit latihan dan ekstrakurikuler sekolah."
 >
   <section class="prestasi-hero">
-    <p class="eyebrow">HALL OF FAME & PRESTASI</p>
+    <p class="eyebrow">HALL OF FAME &amp; PRESTASI</p>
     <h1>Etalase Prestasi Atlet</h1>
     <p>
       Bukti nyata pembinaan teknik, fisik, dan mental juara murid-murid
@@ -249,51 +301,68 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
       </select>
     </div>
 
-    <!-- Grid Daftar Juara -->
+    <!-- Grid Kartu Atlet (1 Atlet = 1 Kartu dengan Foto Terbaru) -->
     <div class="juara-grid" id="juara-grid">
-      {daftarPrestasi.map((item) => {
-        const badgeClass =
-          item.medali === "Emas"
-            ? "badge-emas"
-            : item.medali === "Perak"
-            ? "badge-perak"
-            : "badge-perunggu";
-
-        const badgeText =
-          item.medali === "Emas"
-            ? "🥇 JUARA 1 • EMAS"
-            : item.medali === "Perak"
-            ? "🥈 JUARA 2 • PERAK"
-            : "🥉 JUARA 3 • PERUNGGU";
-
-        return (
-          <article
-            class="juara-card"
-            data-medali={item.medali}
-            data-kejuaraan={item.kejuaraan}
-          >
-            <div class="juara-foto-wrap">
-              <img
-                src={item.foto}
-                alt={`${item.nama} - ${item.medali} ${item.kejuaraan}`}
-                loading="lazy"
-                onerror="this.onerror=null; this.src='/images/logo-keris-pusaka.webp'; this.classList.add('fallback-logo');"
-              />
-              <span class={`medali-badge ${badgeClass}`}>{badgeText}</span>
+      {daftarAtlet.map((atlet) => (
+        <article class="juara-card">
+          <div class="juara-foto-wrap">
+            <img
+              src={atlet.foto}
+              alt={`Foto terbaru ${atlet.nama} - Atlet Keris Pusaka Institute`}
+              loading="lazy"
+              onerror="this.onerror=null; this.src='/images/logo-keris-pusaka.webp'; this.classList.add('fallback-logo');"
+            />
+            <span class="total-medali-badge">
+              🏆 {atlet.prestasi.length} Medali
+            </span>
+            <div class="mini-rekap-pill">
+              {atlet.emas > 0 && <span>🥇 {atlet.emas}</span>}
+              {atlet.perak > 0 && <span>🥈 {atlet.perak}</span>}
+              {atlet.perunggu > 0 && <span>🥉 {atlet.perunggu}</span>}
             </div>
+          </div>
 
-            <div class="juara-body">
-              <span class="juara-asal">🏫 {item.asal}</span>
-              <h2>{item.nama}</h2>
-              <p class="juara-kategori">{item.kategori}</p>
-              <div class="juara-event">
-                <span>{item.kejuaraan}</span>
-                <span class="tahun-tag">{item.tahun}</span>
-              </div>
-            </div>
-          </article>
-        );
-      })}
+          <div class="juara-body">
+            <span class="juara-asal">🏫 {atlet.asal}</span>
+            <h2>{atlet.nama}</h2>
+
+            <div class="riwayat-header">KEJUARAAN YANG DIJUARAI</div>
+
+            <ul class="prestasi-list">
+              {atlet.prestasi.map((p) => {
+                const pillClass =
+                  p.medali === "Emas"
+                    ? "medal-tag-emas"
+                    : p.medali === "Perak"
+                    ? "medal-tag-perak"
+                    : "medal-tag-perunggu";
+
+                const medalLabel =
+                  p.medali === "Emas"
+                    ? "🥇 Juara 1 • Emas"
+                    : p.medali === "Perak"
+                    ? "🥈 Juara 2 • Perak"
+                    : "🥉 Juara 3 • Perunggu";
+
+                return (
+                  <li
+                    class="prestasi-item"
+                    data-medali={p.medali}
+                    data-kejuaraan={p.kejuaraan}
+                  >
+                    <div class="prestasi-item-top">
+                      <span class={`medal-tag ${pillClass}`}>{medalLabel}</span>
+                      <span class="tahun-tag">{p.tahun}</span>
+                    </div>
+                    <strong class="prestasi-kejuaraan">{p.kejuaraan}</strong>
+                    <span class="prestasi-kategori">{p.kategori}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </div>
+        </article>
+      ))}
     </div>
 
     <p id="empty-state" class="empty-state" style="display: none;">
@@ -303,7 +372,7 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
     <!-- Ajakan Kerja Sama Ekskul & Pendaftaran Murid -->
     <div class="cta-box">
       <div class="cta-text">
-        <span class="cta-eyebrow">KERJA SAMA & PEMBINAAN</span>
+        <span class="cta-eyebrow">KERJA SAMA &amp; PEMBINAAN</span>
         <h2>Ingin Membuka Ekskul Pencak Silat di Sekolah atau Mendaftarkan Putra-Putri Anda?</h2>
         <p>
           Keris Pusaka Institute siap bermitra dengan pihak sekolah maupun membina generasi muda
@@ -488,6 +557,7 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
+    align-items: start;
   }
 
   .juara-card {
@@ -517,6 +587,7 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: top center;
     display: block;
   }
 
@@ -526,34 +597,35 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
     background: #f0fdf4;
   }
 
-  .medali-badge {
+  .total-medali-badge {
     position: absolute;
     top: 12px;
     left: 12px;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
     padding: 6px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 800;
-    letter-spacing: 0.4px;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
   }
 
-  .badge-emas {
-    background: #fef3c7;
-    color: #92400e;
-    border: 1px solid #f59e0b;
-  }
-
-  .badge-perak {
-    background: #f1f5f9;
+  .mini-rekap-pill {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid #dcfce7;
+    padding: 4px 10px;
+    border-radius: 999px;
+    display: flex;
+    gap: 8px;
+    font-size: 12px;
+    font-weight: 800;
     color: #1e293b;
-    border: 1px solid #94a3b8;
-  }
-
-  .badge-perunggu {
-    background: #ffedd5;
-    color: #9a3412;
-    border: 1px solid #fb923c;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   }
 
   .juara-body {
@@ -578,38 +650,94 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
 
   .juara-body h2 {
     color: #14532d;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 800;
-    margin: 0 0 6px;
+    margin: 0 0 14px;
   }
 
-  .juara-kategori {
-    color: #475569;
-    font-size: 14.5px;
-    line-height: 1.6;
-    margin: 0 0 16px;
+  .riwayat-header {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #64748b;
+    padding-bottom: 8px;
+    margin-bottom: 10px;
+    border-bottom: 1px solid #e2e8f0;
   }
 
-  .juara-event {
-    margin-top: auto;
-    padding-top: 12px;
-    border-top: 1px dashed #cbd5e1;
+  .prestasi-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .prestasi-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 11px 13px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .prestasi-item-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 10px;
-    font-size: 13px;
-    font-weight: 700;
-    color: #334155;
+    gap: 8px;
+    margin-bottom: 2px;
+  }
+
+  .medal-tag {
+    font-size: 11.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .medal-tag-emas {
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+  }
+
+  .medal-tag-perak {
+    background: #f1f5f9;
+    color: #1e293b;
+    border: 1px solid #94a3b8;
+  }
+
+  .medal-tag-perunggu {
+    background: #ffedd5;
+    color: #9a3412;
+    border: 1px solid #fb923c;
   }
 
   .tahun-tag {
     background: #14532d;
     color: #ffffff;
-    padding: 3px 9px;
+    padding: 2px 8px;
     border-radius: 6px;
-    font-size: 12px;
+    font-size: 11.5px;
+    font-weight: 700;
     flex-shrink: 0;
+  }
+
+  .prestasi-kejuaraan {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #1e293b;
+    line-height: 1.4;
+  }
+
+  .prestasi-kategori {
+    font-size: 12.5px;
+    color: #64748b;
+    line-height: 1.4;
   }
 
   .empty-state {
@@ -735,25 +863,37 @@ const daftarKejuaraan = [...new Set(daftarPrestasi.map((item) => item.kejuaraan)
   let selectedKejuaraan = "semua";
 
   function filterPrestasi() {
-    let visibleCount = 0;
+    let visibleCards = 0;
 
     juaraCards.forEach((card) => {
-      const cardMedali = card.dataset.medali || "";
-      const cardKejuaraan = card.dataset.kejuaraan || "";
+      const items = card.querySelectorAll<HTMLElement>(".prestasi-item");
+      let matchedItemsCount = 0;
 
-      const matchMedali = selectedMedali === "semua" || cardMedali === selectedMedali;
-      const matchKejuaraan = selectedKejuaraan === "semua" || cardKejuaraan === selectedKejuaraan;
+      items.forEach((item) => {
+        const itemMedali = item.dataset.medali || "";
+        const itemKejuaraan = item.dataset.kejuaraan || "";
 
-      if (matchMedali && matchKejuaraan) {
+        const matchMedali = selectedMedali === "semua" || itemMedali === selectedMedali;
+        const matchKejuaraan = selectedKejuaraan === "semua" || itemKejuaraan === selectedKejuaraan;
+
+        if (matchMedali && matchKejuaraan) {
+          item.style.display = "flex";
+          matchedItemsCount++;
+        } else {
+          item.style.display = "none";
+        }
+      });
+
+      if (matchedItemsCount > 0) {
         card.style.display = "flex";
-        visibleCount++;
+        visibleCards++;
       } else {
         card.style.display = "none";
       }
     });
 
     if (emptyState) {
-      emptyState.style.display = visibleCount === 0 ? "block" : "none";
+      emptyState.style.display = visibleCards === 0 ? "block" : "none";
     }
   }
 
