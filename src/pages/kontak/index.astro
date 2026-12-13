@@ -1,25 +1,27 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
 
 const whatsapp = "6281265077222";
+const whatsappDisplay = "0812-6507-7222";
+const emailResmi = "info@kerispusakainstitute.com"; // Ganti jika memakai alamat email lain
+
 const whatsappUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent("Assalamu'alaikum, saya ingin mendapatkan informasi Keris Pusaka Institute.")}`;
 
 const units = [
   {
     nama: "Unit Bantan",
-    lokasi: "Bantan",
-    deskripsi: "Informasi latihan dan kegiatan anggota.",
+    lokasi: "Bantan, Medan",
+    deskripsi: "Informasi jadwal latihan rutin, pendaftaran anggota baru, dan kegiatan pembinaan.",
   },
   {
     nama: "Unit Sidorejo Hilir",
-    lokasi: "Sidorejo Hilir",
-    deskripsi: "Informasi latihan dan kegiatan anggota.",
+    lokasi: "Sidorejo Hilir, Medan",
+    deskripsi: "Informasi jadwal latihan rutin, pendaftaran anggota baru, dan kegiatan pembinaan.",
   },
   {
     nama: "GOR Dispora Pancing",
-    lokasi: "GOR Dispora Pancing",
-    deskripsi: "Informasi latihan dan kegiatan anggota.",
+    lokasi: "GOR Dispora Pancing, Medan",
+    deskripsi: "Informasi jadwal latihan terpusat, persiapan kejuaraan, dan kegiatan anggota.",
   },
 ];
 
@@ -27,305 +29,662 @@ const sosialMedia = [
   {
     nama: "Instagram",
     username: "@kerispusakainstitute",
+    keterangan: "Dokumentasi kejuaraan, foto atlet, dan pengumuman kegiatan",
     url: "https://www.instagram.com/kerispusakainstitute/",
+    badge: "IG",
   },
   {
     nama: "TikTok",
     username: "@kerispusakacimacan",
+    keterangan: "Video latihan jurus, cuplikan pertandingan, dan tradisi Cimacan",
     url: "https://www.tiktok.com/@kerispusakacimacan",
+    badge: "TT",
   },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Beranda",
+        "item": "https://kerispusakainstitute.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Kontak",
+        "item": "https://kerispusakainstitute.com/kontak/"
+      }
+    ]
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    "name": "Pencak Silat Keris Pusaka Institute",
+    "url": "https://kerispusakainstitute.com/",
+    "telephone": "+62-812-6507-7222",
+    "email": emailResmi,
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Jalan M. Yakub Gang Iyem No. 2",
+      "addressLocality": "Medan Perjuangan",
+      "addressRegion": "Sumatera Utara",
+      "addressCountry": "ID"
+    },
+    "sameAs": [
+      "https://www.instagram.com/kerispusakainstitute/",
+      "https://www.tiktok.com/@kerispusakacimacan"
+    ]
+  }
 ];
 ---
 
 <Layout
-  title="Kontak | Keris Pusaka Institute"
-  description="Hubungi Keris Pusaka Institute melalui WhatsApp, Instagram, TikTok, atau kunjungi sekretariat perguruan di Medan."
+  title="Kontak & Sekretariat | Keris Pusaka Institute"
+  description="Hubungi Keris Pusaka Institute melalui WhatsApp resmi (0812-6507-7222), email, Instagram, TikTok, atau kunjungi sekretariat perguruan di Medan Perjuangan."
 >
-  <main class="contact-page">
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
+  <main class="contact-page">
     <!-- HERO -->
     <section class="contact-hero">
-      <p class="eyebrow">HUBUNGI KAMI</p>
-      <h1>Kontak <span>Keris Pusaka Institute</span></h1>
-      <p>
-        Kami siap membantu memberikan informasi mengenai perguruan,
-        kegiatan, program latihan, dan pencak silat Keris Pusaka.
-      </p>
-    </section>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Kontak</span>
+        </nav>
 
-    <!-- WHATSAPP -->
-    <section class="contact-card whatsapp-card">
-      <div class="contact-icon">✆</div>
-      <div class="contact-content">
-        <span class="label">WHATSAPP RESMI</span>
-        <h2>Hubungi Perguruan</h2>
-        <p>0812-6507-7222</p>
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-whatsapp"
-        >
-          Hubungi via WhatsApp ↗
-        </a>
-      </div>
-    </section>
-
-    <!-- SEKRETARIAT -->
-    <section class="contact-card">
-      <div class="contact-icon">⌖</div>
-      <div class="contact-content">
-        <span class="label">ALAMAT SEKRETARIAT</span>
-        <h2>Kunjungi Sekretariat</h2>
-        <p>
-          Jalan M. Yakub Gang Iyem No. 2,<br />
-          Kecamatan Medan Perjuangan,<br />
-          Kota Medan, Sumatera Utara.
+        <p class="eyebrow">HUBUNGI KAMI</p>
+        <h1>Kontak <span>Keris Pusaka Institute</span></h1>
+        <p class="hero-desc">
+          Kami siap membantu memberikan informasi mengenai pendaftaran murid baru,
+          kerja sama ekstrakurikuler sekolah, jadwal latihan, maupun kegiatan perguruan.
         </p>
-        <a
-          href="https://www.google.com/maps/search/?api=1&query=Jalan+M.+Yakub+Gang+Iyem+No.2+Medan+Perjuangan+Medan"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-outline"
-        >
-          Buka Google Maps ↗
-        </a>
       </div>
     </section>
 
-    <!-- UNIT LATIHAN -->
-    <section class="units-section">
-      <div class="section-heading">
-        <p class="eyebrow">JARINGAN PERGURUAN</p>
-        <h2>Unit Latihan</h2>
-        <p>Temukan unit latihan Keris Pusaka Institute.</p>
-      </div>
-
-      <div class="units-grid">
-        {units.map((unit) => (
-          <article class="unit-card">
-            <div class="contact-icon">⚔</div>
-            <h3>{unit.nama}</h3>
-            <p class="unit-location">📍 {unit.lokasi}</p>
-            <p class="unit-description">{unit.deskripsi}</p>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- MEDIA SOSIAL -->
-    <section class="social-section">
-      <div class="section-heading">
-        <p class="eyebrow">IKUTI KAMI</p>
-        <h2>Media Sosial Resmi</h2>
-        <p>Ikuti dokumentasi kegiatan dan informasi perguruan.</p>
-      </div>
-
-      <div class="social-grid">
-        {sosialMedia.map((media) => (
+    <div class="contact-container">
+      <!-- KARTU KONTAK UTAMA (WHATSAPP & EMAIL) -->
+      <section class="primary-grid" aria-label="Saluran Komunikasi Utama">
+        <article class="contact-card highlight-card">
+          <div class="card-top">
+            <div class="contact-icon-box">💬</div>
+            <span class="label">WHATSAPP RESMI</span>
+          </div>
+          <h2>Hubungi Pengurus</h2>
+          <p class="contact-value">{whatsappDisplay}</p>
+          <p class="contact-note">
+            Respon cepat untuk pertanyaan pendaftaran anggota, jadwal unit latihan, dan kerja sama sekolah.
+          </p>
           <a
-            href={media.url}
+            href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            class="social-card"
+            class="btn-primary"
           >
-            <div>
-              <h3>{media.nama}</h3>
-              <p>{media.username}</p>
-            </div>
-            <span>↗</span>
+            Chat via WhatsApp ↗
           </a>
-        ))}
-      </div>
-    </section>
+        </article>
 
+        <article class="contact-card">
+          <div class="card-top">
+            <div class="contact-icon-box">✉️</div>
+            <span class="label">EMAIL RESMI</span>
+          </div>
+          <h2>Surat &amp; Administrasi</h2>
+          <p class="contact-value">{emailResmi}</p>
+          <p class="contact-note">
+            Untuk pengiriman surat undangan kejuaraan, proposal kerja sama ekstrakurikuler, maupun informasi resmi.
+          </p>
+          <a href={`mailto:${emailResmi}`} class="btn-outline">
+            Kirim Email ↗
+          </a>
+        </article>
+      </section>
+
+      <!-- ALAMAT SEKRETARIAT & PETA -->
+      <section class="sekretariat-card" aria-label="Alamat Sekretariat">
+        <div class="sekretariat-info">
+          <div class="card-top">
+            <div class="contact-icon-box">📍</div>
+            <span class="label">ALAMAT SEKRETARIAT</span>
+          </div>
+          <h2>Kunjungi Sekretariat Perguruan</h2>
+          <p class="alamat-text">
+            Jalan M. Yakub Gang Iyem No. 2,<br />
+            Kecamatan Medan Perjuangan,<br />
+            Kota Medan, Sumatera Utara.
+          </p>
+          <div class="sekretariat-actions">
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jalan+M.+Yakub+Gang+Iyem+No.2+Medan+Perjuangan+Medan"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Buka di Google Maps ↗
+            </a>
+            <a href="/unit-latihan/" class="btn-outline">
+              Lihat Semua Unit Latihan
+            </a>
+          </div>
+        </div>
+
+        <div class="sekretariat-map">
+          <iframe
+            title="Peta Lokasi Sekretariat Keris Pusaka Institute Medan"
+            src="https://maps.google.com/maps?q=Jalan%20M.%20Yakub%20Medan%20Perjuangan%20Medan&t=&z=15&ie=UTF8&iwloc=&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </section>
+
+      <!-- UNIT LATIHAN -->
+      <section class="units-section">
+        <div class="section-heading">
+          <p class="eyebrow">JARINGAN PERGURUAN</p>
+          <h2>Unit Latihan Aktif</h2>
+          <p>Pilih lokasi latihan terdekat untuk menanyakan jadwal dan pendaftaran anggota.</p>
+        </div>
+
+        <div class="units-grid">
+          {units.map((unit) => {
+            const unitWaUrl = `https://wa.me/${whatsapp}?text=${encodeURIComponent(`Assalamu'alaikum, saya ingin bertanya informasi latihan di ${unit.nama} Keris Pusaka Institute.`)}`;
+            return (
+              <article class="unit-card">
+                <div class="unit-head">
+                  <span class="unit-badge">🥋 UNIT LATIHAN</span>
+                  <h3>{unit.nama}</h3>
+                  <p class="unit-location">📍 {unit.lokasi}</p>
+                </div>
+                <p class="unit-description">{unit.deskripsi}</p>
+                <a
+                  href={unitWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="unit-link"
+                >
+                  Tanya Jadwal {unit.nama} →
+                </a>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <!-- MEDIA SOSIAL -->
+      <section class="social-section">
+        <div class="section-heading">
+          <p class="eyebrow">IKUTI KAMI</p>
+          <h2>Media Sosial Resmi</h2>
+          <p>Ikuti dokumentasi latihan, liputan kejuaraan, dan informasi terbaru perguruan.</p>
+        </div>
+
+        <div class="social-grid">
+          {sosialMedia.map((media) => (
+            <a
+              href={media.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-card"
+            >
+              <div class="social-left">
+                <span class="social-badge">{media.badge}</span>
+                <div>
+                  <h3>{media.nama}</h3>
+                  <p class="social-user">{media.username}</p>
+                  <p class="social-desc">{media.keterangan}</p>
+                </div>
+              </div>
+              <span class="social-arrow">↗</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
   </main>
 </Layout>
 
 <style>
   .contact-page {
-    background: #020617;
-    color: #f8fafc;
-    padding: 60px 24px 90px;
-    min-height: 100vh;
+    background: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 85px;
   }
 
-  .contact-page section {
-    max-width: 1024px;
-    margin: 0 auto 28px;
-  }
-
+  /* HERO */
   .contact-hero {
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
+    padding: 40px 24px 56px;
+  }
+
+  .hero-inner {
+    max-width: 1060px;
+    margin: 0 auto;
     text-align: center;
-    padding: 45px 20px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
-    color: #34d399;
-    font-size: 13px;
-    font-weight: 700;
+    color: #15803d;
+    font-size: 12.5px;
+    font-weight: 800;
     letter-spacing: 3px;
+    margin: 0 0 10px;
   }
 
   .contact-hero h1 {
-    font-size: clamp(32px, 5vw, 48px);
+    color: #14532d;
+    font-size: clamp(30px, 5vw, 46px);
     font-weight: 800;
-    margin: 20px 0;
+    margin: 0 0 16px;
+    line-height: 1.2;
   }
 
   .contact-hero h1 span {
-    color: #34d399;
+    color: #15803d;
   }
 
-  .contact-hero > p:last-child,
-  .section-heading > p:last-child {
-    color: #94a3b8;
+  .hero-desc {
+    max-width: 680px;
+    margin: 0 auto;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
+  }
+
+  /* KONTAINER UTAMA */
+  .contact-container {
+    max-width: 1060px;
+    margin: 0 auto;
+    padding: 44px 24px 0;
+  }
+
+  /* GRID KONTAK UTAMA */
+  .primary-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+    margin-bottom: 28px;
   }
 
   .contact-card {
-    display: flex;
-    align-items: flex-start;
-    gap: 24px;
-    background: #0f172a;
-    border: 1px solid #1e293b;
-    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
     padding: 30px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
   }
 
-  .whatsapp-card {
-    border-color: #166534;
+  .highlight-card {
+    border: 1.5px solid #86efac;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 42%);
   }
 
-  .contact-icon {
-    font-size: 30px;
-    color: #34d399;
-    min-width: 40px;
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
   }
 
-  .contact-content h2 {
-    font-size: 24px;
-    font-weight: 700;
-    margin: 10px 0;
-  }
-
-  .contact-content p {
-    color: #cbd5e1;
-    line-height: 1.8;
-    margin-bottom: 20px;
+  .contact-icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
   }
 
   .label {
-    color: #34d399;
+    color: #15803d;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     letter-spacing: 2px;
   }
 
-  .btn-whatsapp,
+  .contact-card h2,
+  .sekretariat-info h2 {
+    color: #14532d;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .contact-value {
+    color: #0f172a;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    word-break: break-word;
+  }
+
+  .contact-note {
+    color: #475569;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0 0 22px;
+    flex-grow: 1;
+  }
+
+  /* TOMBOL */
+  .btn-primary,
   .btn-outline {
     display: inline-block;
+    text-align: center;
     padding: 12px 20px;
     border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
     text-decoration: none;
-    font-weight: 600;
-    transition: 0.2s;
+    transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    align-self: flex-start;
   }
 
-  .btn-whatsapp {
-    background: #16a34a;
-    color: white;
-  }
-
-  .btn-whatsapp:hover {
+  .btn-primary {
     background: #15803d;
+    color: #ffffff;
+  }
+
+  .btn-primary:hover {
+    background: #166534;
   }
 
   .btn-outline {
-    border: 1px solid #34d399;
-    color: #34d399;
+    background: #ffffff;
+    color: #15803d;
+    border: 1.5px solid #86efac;
   }
 
   .btn-outline:hover {
-    background: #064e3b;
+    background: #f0fdf4;
+    border-color: #15803d;
   }
 
+  /* SEKRETARIAT + PETA */
+  .sekretariat-card {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 22px;
+    padding: 32px;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 28px;
+    align-items: center;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    margin-bottom: 56px;
+  }
+
+  .alamat-text {
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0 0 24px;
+  }
+
+  .sekretariat-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .sekretariat-map {
+    width: 100%;
+    height: 250px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+    background: #f1f5f9;
+  }
+
+  .sekretariat-map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+
+  /* HEADING SEKSI */
   .section-heading {
     text-align: center;
-    padding: 35px 0;
+    margin-bottom: 28px;
   }
 
   .section-heading h2 {
+    color: #14532d;
     font-size: 28px;
-    font-weight: 700;
-    margin: 15px 0;
+    font-weight: 800;
+    margin: 0 0 10px;
   }
 
-  .units-grid,
-  .social-grid {
+  .section-heading > p:last-child {
+    color: #475569;
+    font-size: 15.5px;
+    margin: 0;
+  }
+
+  /* UNIT LATIHAN */
+  .units-section {
+    margin-bottom: 56px;
+  }
+
+  .units-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
 
-  .unit-card,
-  .social-card {
-    background: #0f172a;
-    border: 1px solid #1e293b;
+  .unit-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 18px;
-    padding: 25px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .unit-card:hover,
-  .social-card:hover {
-    border-color: #34d399;
+  .unit-card:hover {
+    transform: translateY(-3px);
+    border-color: #86efac;
+    box-shadow: 0 12px 24px rgba(15, 23, 42, 0.06);
   }
 
-  .unit-card h3,
-  .social-card h3 {
+  .unit-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .unit-card h3 {
+    color: #14532d;
     font-size: 20px;
-    font-weight: 700;
+    font-weight: 800;
+    margin: 0 0 6px;
   }
 
   .unit-location {
-    color: #34d399;
-    font-size: 14px;
-    margin-top: 10px;
+    color: #15803d;
+    font-size: 13.5px;
+    font-weight: 700;
+    margin: 0 0 12px;
   }
 
-  .unit-description,
-  .social-card p {
-    color: #94a3b8;
+  .unit-description {
+    color: #475569;
+    font-size: 14px;
     line-height: 1.7;
-    margin-top: 12px;
+    margin: 0 0 18px;
+    flex-grow: 1;
+  }
+
+  .unit-link {
+    display: block;
+    text-align: center;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .unit-link:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  /* MEDIA SOSIAL */
+  .social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
   }
 
   .social-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 18px;
+    padding: 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 16px;
     text-decoration: none;
-    color: #f8fafc;
-    transition: 0.2s;
+    color: #0f172a;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
-  .social-card > span {
-    color: #34d399;
+  .social-card:hover {
+    transform: translateY(-2px);
+    border-color: #f59e0b;
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+  }
+
+  .social-left {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .social-badge {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #14532d;
+    color: #fde68a;
+    font-size: 14px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .social-card h3 {
+    color: #14532d;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0 0 2px;
+  }
+
+  .social-user {
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 6px;
+  }
+
+  .social-desc {
+    color: #64748b;
+    font-size: 13.5px;
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .social-arrow {
+    color: #15803d;
     font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
   }
 
-  @media (max-width: 640px) {
-    .contact-page {
-      padding: 35px 16px 60px;
+  @media (max-width: 840px) {
+    .primary-grid,
+    .sekretariat-card,
+    .social-grid {
+      grid-template-columns: 1fr;
     }
 
+    .units-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 560px) {
     .contact-hero {
-      padding: 30px 5px;
+      padding: 32px 16px 40px;
     }
 
-    .contact-card {
+    .contact-container {
+      padding: 32px 16px 0;
+    }
+
+    .contact-card,
+    .sekretariat-card {
       padding: 22px;
-      gap: 15px;
+    }
+
+    .units-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .btn-primary,
+    .btn-outline {
+      width: 100%;
     }
   }
 </style>

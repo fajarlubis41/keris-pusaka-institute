@@ -13,6 +13,22 @@ export async function getStaticPaths() {
 const { article } = Astro.props;
 const { Content } = await render(article);
 
+// Ambil 3 artikel lainnya untuk bagian Baca Juga
+const semuaArtikel = (await getCollection("artikel")).sort(
+  (a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf()
+);
+const artikelTerkait = semuaArtikel
+  .filter((item) => item.id !== article.id)
+  .slice(0, 3);
+
+// Hitung estimasi waktu baca dari isi mentah markdown
+const jumlahKata = (article.body || "")
+  .replace(/<[^>]*>/g, " ")
+  .trim()
+  .split(/\s+/)
+  .filter(Boolean).length;
+const menitBaca = Math.max(1, Math.ceil(jumlahKata / 200));
+
 const tanggalFormat = article.data.tanggal.toLocaleDateString("id-ID", {
   day: "numeric",
   month: "long",
@@ -80,84 +96,215 @@ const structuredData = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <article class="artikel-detail">
+    <!-- HEADER ARTIKEL -->
     <header class="artikel-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span>/</span>
+        <a href="/artikel/">Artikel</a>
+        <span>/</span>
+        <span class="crumb-current">{article.data.kategori}</span>
+      </nav>
+
       <span class="kategori">{article.data.kategori}</span>
       <h1>{article.data.judul}</h1>
-      <p class="tanggal">{tanggalFormat}</p>
+      <p class="artikel-lead">{article.data.deskripsi}</p>
+
+      <div class="artikel-meta">
+        <span>✍️ Redaksi Keris Pusaka Institute</span>
+        <span>•</span>
+        <time datetime={article.data.tanggal.toISOString()}>📅 {tanggalFormat}</time>
+        <span>•</span>
+        <span>⏱️ {menitBaca} menit baca</span>
+      </div>
     </header>
 
-    <img
-      class="artikel-cover"
-      src={article.data.gambar}
-      alt={article.data.judul}
-    />
+    <!-- GAMBAR SAMPUL -->
+    <figure class="cover-wrapper">
+      <img
+        class="artikel-cover"
+        src={article.data.gambar}
+        alt={article.data.judul}
+      />
+    </figure>
 
-    <div class="artikel-body">
-      <!-- Seluruh teks, tabel, dan HTML dari file .md dirender di sini -->
-      <Content />
+    <!-- KARTU ISI ARTIKEL -->
+    <div class="artikel-card-shell">
+      <div class="artikel-body">
+        <!-- Seluruh teks, tabel, dan HTML dari file .md dirender di sini -->
+        <Content />
 
-      <a href="/artikel/" class="back-button">← Kembali ke Artikel</a>
+        <!-- Bar Bawah Artikel (Kembali & Salin Tautan) -->
+        <div class="artikel-footer-bar">
+          <a href="/artikel/" class="back-button">← Kembali ke Semua Artikel</a>
 
-      <!-- Kolom Komentar Otomatis untuk Semua Artikel -->
-      <section class="komentar-artikel">
-        <h2>Komentar</h2>
-        <div class="commentbox"></div>
-        <script is:inline src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
-        <script is:inline>
-          commentBox("5713170857459712-proj");
-        </script>
-      </section>
+          <button
+            type="button"
+            id="copy-link-btn"
+            class="share-button"
+            data-url={articleUrl}
+          >
+            🔗 Salin Tautan Artikel
+          </button>
+        </div>
+
+        <!-- Kolom Komentar Otomatis untuk Semua Artikel -->
+        <section class="komentar-artikel">
+          <h2>Komentar &amp; Diskusi</h2>
+          <div class="commentbox"></div>
+          <script is:inline src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+          <script is:inline>
+            commentBox("5713170857459712-proj");
+          </script>
+        </section>
+      </div>
     </div>
+
+    <!-- ARTIKEL TERKAIT / BACA JUGA -->
+    {artikelTerkait.length > 0 && (
+      <section class="related-section" aria-label="Artikel Lainnya">
+        <div class="related-head">
+          <span>BACA JUGA</span>
+          <h2>Artikel &amp; Informasi Lainnya</h2>
+        </div>
+
+        <div class="related-grid">
+          {artikelTerkait.map((item) => (
+            <a href={`/artikel/${item.id}/`} class="related-card">
+              <div class="related-thumb">
+                <img
+                  src={item.data.gambar}
+                  alt={item.data.judul}
+                  loading="lazy"
+                />
+                <span class="related-cat">{item.data.kategori}</span>
+              </div>
+              <div class="related-body">
+                <h3>{item.data.judul}</h3>
+                <span>Baca Selengkapnya →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    )}
   </article>
 </Layout>
 
 <style>
   .artikel-detail {
     background: #f8fafc;
-    padding: 70px 24px;
+    padding-bottom: 85px;
   }
 
+  /* HEADER */
   .artikel-header {
-    max-width: 900px;
-    margin: auto;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
+    padding: 40px 24px 48px;
     text-align: center;
   }
 
-  .kategori {
+  .breadcrumb {
+    max-width: 860px;
+    margin: 0 auto 24px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+  }
+
+  .breadcrumb a {
     color: #15803d;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .crumb-current {
+    color: #475569;
+    font-weight: 600;
+  }
+
+  .kategori {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-size: 12px;
+    padding: 5px 14px;
+    border-radius: 999px;
   }
 
   .artikel-header h1 {
-    font-size: 36px;
-    font-weight: bold;
+    max-width: 860px;
+    font-size: clamp(26px, 4.5vw, 40px);
+    font-weight: 800;
     color: #14532d;
-    margin: 18px 0;
-    line-height: 1.3;
+    margin: 16px auto 14px;
+    line-height: 1.28;
   }
 
-  .tanggal {
+  .artikel-lead {
+    max-width: 720px;
+    margin: 0 auto 20px;
+    color: #475569;
+    font-size: 16px;
+    line-height: 1.75;
+  }
+
+  .artikel-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
     color: #64748b;
+  }
+
+  /* GAMBAR SAMPUL */
+  .cover-wrapper {
+    max-width: 900px;
+    margin: 32px auto 0;
+    padding: 0 24px;
   }
 
   .artikel-cover {
     display: block;
     width: 100%;
-    max-width: 900px;
     max-height: 500px;
     object-fit: cover;
-    margin: 35px auto;
-    border-radius: 16px;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    border-radius: 20px;
+    border: 1px solid #dcfce7;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08);
+  }
+
+  /* KARTU BACAAN */
+  .artikel-card-shell {
+    max-width: 900px;
+    margin: 28px auto 0;
+    padding: 0 24px;
   }
 
   .artikel-body {
-    max-width: 800px;
-    margin: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 42px 48px;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.04);
     color: #334155;
-    line-height: 1.8;
+    line-height: 1.85;
     font-size: 17px;
   }
 
@@ -174,22 +321,24 @@ const structuredData = [
   .artikel-body :global(h2) {
     color: #14532d;
     font-size: 25px;
-    font-weight: bold;
+    font-weight: 800;
     margin: 38px 0 15px;
+    line-height: 1.35;
   }
 
   .artikel-body :global(h3) {
     color: #166534;
     font-size: 20px;
-    font-weight: bold;
+    font-weight: 800;
     margin: 26px 0 10px;
+    line-height: 1.4;
   }
 
   .artikel-body :global(ul),
   .artikel-body :global(ol) {
-    background: #ffffff;
+    background: #f8fafc;
     border: 1px solid #e2e8f0;
-    border-radius: 12px;
+    border-radius: 14px;
     padding: 20px 24px 20px 42px;
     margin: 20px 0 24px;
   }
@@ -201,14 +350,13 @@ const structuredData = [
   }
 
   .artikel-body :global(blockquote) {
-    border-left: 4px solid #166534;
-    background: #ffffff;
+    border-left: 4px solid #f59e0b;
+    background: #f0fdf4;
     padding: 18px 24px;
     margin: 24px 0;
-    border-radius: 0 12px 12px 0;
+    border-radius: 0 14px 14px 0;
     font-style: italic;
-    color: #334155;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    color: #14532d;
   }
 
   /* Styling Otomatis untuk Tabel Standar Markdown (| ... |) */
@@ -314,42 +462,6 @@ const structuredData = [
     margin: 0;
   }
 
-  .back-button {
-    display: inline-block;
-    margin-top: 30px;
-    color: #15803d !important;
-    font-weight: bold !important;
-    text-decoration: none !important;
-  }
-
-  .komentar-artikel {
-    margin-top: 50px;
-    padding-top: 30px;
-    border-top: 1px solid #e2e8f0;
-  }
-
-  .komentar-artikel h2 {
-    margin-top: 0;
-    margin-bottom: 25px;
-  }
-
-  @media (max-width: 600px) {
-    .artikel-header h1 {
-      font-size: 28px;
-    }
-
-    .artikel-detail {
-      padding: 45px 18px;
-    }
-
-    .artikel-body :global(table th),
-    .artikel-body :global(table td) {
-      display: block;
-      width: 100%;
-      padding: 10px 18px;
-    }
-  }
-
   /* Grid Galeri 3 Foto di Dalam Artikel */
   .artikel-body :global(.artikel-galeri) {
     display: grid;
@@ -365,4 +477,217 @@ const structuredData = [
     border-radius: 12px;
     margin: 0;
   }
+
+  /* BAR NAVIGASI & BAGIKAN */
+  .artikel-footer-bar {
+    margin-top: 38px;
+    padding-top: 24px;
+    border-top: 1px solid #e2e8f0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-button,
+  .share-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none !important;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .back-button {
+    background: #f0fdf4;
+    color: #15803d !important;
+    border: 1px solid #bbf7d0;
+  }
+
+  .back-button:hover {
+    background: #15803d;
+    color: #ffffff !important;
+  }
+
+  .share-button {
+    background: #ffffff;
+    color: #334155;
+    border: 1px solid #cbd5e1;
+  }
+
+  .share-button:hover {
+    border-color: #15803d;
+    color: #15803d;
+  }
+
+  /* KOMENTAR */
+  .komentar-artikel {
+    margin-top: 40px;
+    padding-top: 28px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .komentar-artikel h2 {
+    margin-top: 0;
+    margin-bottom: 22px;
+    font-size: 22px;
+  }
+
+  /* ARTIKEL TERKAIT */
+  .related-section {
+    max-width: 900px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+  }
+
+  .related-head {
+    margin-bottom: 22px;
+  }
+
+  .related-head span {
+    display: block;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .related-head h2 {
+    color: #14532d;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .related-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    overflow: hidden;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .related-card:hover {
+    transform: translateY(-3px);
+    border-color: #86efac;
+    box-shadow: 0 12px 24px rgba(20, 83, 45, 0.08);
+  }
+
+  .related-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #dcfce7;
+    overflow: hidden;
+  }
+
+  .related-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  .related-cat {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: rgba(20, 83, 45, 0.9);
+    color: #fde68a;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .related-body {
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .related-body h3 {
+    color: #14532d;
+    font-size: 15.5px;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0 0 12px;
+    flex-grow: 1;
+  }
+
+  .related-body span {
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  @media (max-width: 760px) {
+    .related-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .artikel-header {
+      padding: 32px 16px 38px;
+    }
+
+    .cover-wrapper,
+    .artikel-card-shell,
+    .related-section {
+      padding: 0 16px;
+    }
+
+    .artikel-body {
+      padding: 26px 20px;
+      font-size: 16px;
+    }
+
+    .artikel-body :global(table th),
+    .artikel-body :global(table td) {
+      display: block;
+      width: 100%;
+      padding: 10px 18px;
+    }
+
+    .back-button,
+    .share-button {
+      width: 100%;
+      justify-content: center;
+    }
+  }
 </style>
+
+<script>
+  const copyBtn = document.getElementById("copy-link-btn") as HTMLButtonElement | null;
+  copyBtn?.addEventListener("click", async () => {
+    const url = copyBtn.dataset.url || window.location.href;
+    try {
+      await navigator.clipboard.writeText(url);
+      const originalText = copyBtn.textContent;
+      copyBtn.textContent = "✅ Tautan Berhasil Disalin";
+      setTimeout(() => {
+        copyBtn.textContent = originalText;
+      }, 2200);
+    } catch {
+      window.prompt("Salin tautan artikel berikut:", url);
+    }
+  });
+</script>

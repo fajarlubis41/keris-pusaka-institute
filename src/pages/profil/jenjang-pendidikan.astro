@@ -1,133 +1,233 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
+
+const tahapPendidikan = [
+  {
+    id: "dasar-terampil",
+    badge: "TAHAP I • TINGKAT 1 – 10",
+    judul: "Dasar hingga Terampil",
+    ringkasan: "Pembentukan pondasi sikap, kuda-kuda, teknik dasar bela diri, hingga penguasaan keterampilan jurus.",
+    startNumber: 1,
+    tema: "dasar",
+    levels: [
+      "Dasar-1",
+      "Dasar-2",
+      "Dasar-3",
+      "Dasar-4",
+      "Madya-1",
+      "Madya-2",
+      "Madya-3",
+      "Madya-4",
+      "Terampil 1",
+      "Terampil 2",
+    ],
+  },
+  {
+    id: "jenjang-pendekar",
+    badge: "TAHAP II • TINGKAT 11 – 20",
+    judul: "Jenjang Pendekar",
+    ringkasan: "Pematangan keilmuan aliran Cimacan, ketajaman teknik lanjutan, serta kesiapan prestasi dan kepelatihan.",
+    startNumber: 11,
+    tema: "pendekar",
+    levels: [
+      "Pendekar Tingkat I",
+      "Pendekar Tingkat II",
+      "Pendekar Muda I",
+      "Pendekar Muda II",
+      "Pendekar Madya I",
+      "Pendekar Madya II",
+      "Pendekar Pratama I",
+      "Pendekar Pratama II",
+      "Pendekar Utama I",
+      "Pendekar Utama II",
+    ],
+  },
+  {
+    id: "jenjang-pembina",
+    badge: "TAHAP III • TINGKAT 21 – 30",
+    judul: "Jenjang Pembina",
+    ringkasan: "Pengabdian dalam pembinaan generasi penerus, kepelatihan, perwasitan, serta pengembangan organisasi.",
+    startNumber: 21,
+    tema: "pembina",
+    levels: [
+      "Pembina Tingkat I",
+      "Pembina Tingkat II",
+      "Pembina Muda I",
+      "Pembina Muda II",
+      "Pembina Madya I",
+      "Pembina Madya II",
+      "Pembina Pratama I",
+      "Pembina Pratama II",
+      "Pembina Utama I",
+      "Pembina Utama II",
+    ],
+  },
+  {
+    id: "jenjang-sesepuh",
+    badge: "TAHAP IV • TINGKAT 31 – 40",
+    judul: "Jenjang Sesepuh",
+    ringkasan: "Tingkatan tertinggi kehormatan, penjaga nilai luhur, dan dewan penasihat keilmuan perguruan.",
+    startNumber: 31,
+    tema: "sesepuh",
+    levels: [
+      "Sesepuh Tingkat I",
+      "Sesepuh Tingkat II",
+      "Sesepuh Muda I",
+      "Sesepuh Muda II",
+      "Sesepuh Madya I",
+      "Sesepuh Madya II",
+      "Sesepuh Pratama I",
+      "Sesepuh Pratama II",
+      "Sesepuh Utama I",
+      "Sesepuh Utama II",
+    ],
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Beranda",
+        "item": "https://kerispusakainstitute.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Profil Perguruan",
+        "item": "https://kerispusakainstitute.com/profil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Jenjang Pendidikan",
+        "item": "https://kerispusakainstitute.com/profil/jenjang-pendidikan/"
+      }
+    ]
+  }
+];
 ---
 
 <Layout
   title="Jenjang Pendidikan | Keris Pusaka Institute"
-  description="Mengenal jenjang pendidikan Perguruan Pencak Silat Keris Pusaka."
+  description="Mengenal 40 tingkatan jenjang pendidikan dan pembinaan anggota Perguruan Pencak Silat Keris Pusaka dari tingkat Dasar hingga Sesepuh."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
   <main class="jenjang-page">
+    <!-- HERO -->
     <section class="hero">
-      <span class="label">PENDIDIKAN PERGURUAN</span>
-      <h1>Jenjang Pendidikan</h1>
-      <p>
-        Mengenal tingkatan pendidikan dan pembinaan
-        anggota Perguruan Pencak Silat Keris Pusaka.
-      </p>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <a href="/profil/">Profil</a>
+          <span>/</span>
+          <span>Jenjang Pendidikan</span>
+        </nav>
+
+        <span class="label">PENDIDIKAN PERGURUAN</span>
+        <h1>Jenjang Pendidikan</h1>
+        <p class="hero-desc">
+          Mengenal tingkatan pendidikan dan pembinaan
+          anggota Perguruan Pencak Silat Keris Pusaka.
+        </p>
+
+        <!-- Ringkasan 4 Tahap -->
+        <div class="summary-strip">
+          <div class="summary-item">
+            <strong>40</strong>
+            <span>Total Tingkatan</span>
+          </div>
+          <div class="summary-item">
+            <strong>4</strong>
+            <span>Tahap Pembinaan</span>
+          </div>
+          <div class="summary-item">
+            <strong>1 – 10</strong>
+            <span>Dasar – Terampil</span>
+          </div>
+          <div class="summary-item">
+            <strong>11 – 40</strong>
+            <span>Pendekar – Sesepuh</span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="content">
-      <div class="intro-card">
-        <h2>Tujuan Jenjang Pendidikan</h2>
-        <p>
-          Tingkat atau jenjang pendidikan bertujuan untuk membina
-          anggota perguruan mencapai prestasi sebagai atlit, pelatih,
-          wasit juri, dewan guru, guru besar dan menjadi pengurus
-          PPS Keris Pusaka.
-        </p>
-      </div>
-
-      <div class="level-section">
-        <h2>Dasar hingga Terampil</h2>
-        <div class="level-grid">
-          {[
-            "Dasar-1",
-            "Dasar-2",
-            "Dasar-3",
-            "Dasar-4",
-            "Madya-1",
-            "Madya-2",
-            "Madya-3",
-            "Madya-4",
-            "Terampil 1",
-            "Terampil 2",
-          ].map((level, index) => (
-            <div class="level-card">
-              <span class="level-number">{index + 1}</span>
-              <h3>{level}</h3>
-            </div>
-          ))}
+      <!-- KARTU TUJUAN -->
+      <div class="info-card">
+        <div class="card-icon">🎯</div>
+        <div>
+          <h2>Tujuan Jenjang Pendidikan</h2>
+          <p>
+            Tingkat atau jenjang pendidikan bertujuan untuk membina
+            anggota perguruan mencapai prestasi sebagai atlit, pelatih,
+            wasit juri, dewan guru, guru besar dan menjadi pengurus
+            PPS Keris Pusaka.
+          </p>
         </div>
       </div>
 
-      <div class="level-section">
-        <h2>Jenjang Pendekar</h2>
-        <div class="level-grid">
-          {[
-            "Pendekar Tingkat I",
-            "Pendekar Tingkat II",
-            "Pendekar Muda I",
-            "Pendekar Muda II",
-            "Pendekar Madya I",
-            "Pendekar Madya II",
-            "Pendekar Pratama I",
-            "Pendekar Pratama II",
-            "Pendekar Utama I",
-            "Pendekar Utama II",
-          ].map((level, index) => (
-            <div class="level-card">
-              <span class="level-number">{index + 11}</span>
-              <h3>{level}</h3>
-            </div>
-          ))}
+      <!-- NAVIGASI CEPAT ANTAR JENJANG -->
+      <nav class="quick-nav" aria-label="Lompat ke jenjang pendidikan">
+        {tahapPendidikan.map((tahap) => (
+          <a href={`#${tahap.id}`} class="quick-pill">
+            {tahap.judul}
+          </a>
+        ))}
+      </nav>
+
+      <!-- DAFTAR 4 JENJANG (40 TINGKATAN) -->
+      {tahapPendidikan.map((tahap) => (
+        <section id={tahap.id} class={`level-section tema-${tahap.tema}`}>
+          <div class="section-head">
+            <span class="stage-badge">{tahap.badge}</span>
+            <h2>{tahap.judul}</h2>
+            <p>{tahap.ringkasan}</p>
+          </div>
+
+          <div class="level-grid">
+            {tahap.levels.map((level, index) => {
+              const nomor = tahap.startNumber + index;
+              const nomorFormat = String(nomor).padStart(2, "0");
+              return (
+                <div class="level-card">
+                  <span class="level-number">{nomorFormat}</span>
+                  <div class="level-detail">
+                    <span class="level-meta">Tingkat {nomor}</span>
+                    <h3>{level}</h3>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      ))}
+
+      <!-- KARTU KETENTUAN MATERI -->
+      <div class="info-card closing-card">
+        <div class="card-icon">📜</div>
+        <div>
+          <h2>Ketentuan Materi Pendidikan</h2>
+          <p>
+            Ketentuan rincian materi pendidikan setiap tingkat diatur
+            dalam program dan pedoman pelatihan perguruan tersendiri
+            yang disepakati dan ditandatangani oleh dewan guru,
+            guru besar dan pengurus.
+          </p>
         </div>
       </div>
 
-      <div class="level-section">
-        <h2>Jenjang Pembina</h2>
-        <div class="level-grid">
-          {[
-            "Pembina Tingkat I",
-            "Pembina Tingkat II",
-            "Pembina Muda I",
-            "Pembina Muda II",
-            "Pembina Madya I",
-            "Pembina Madya II",
-            "Pembina Pratama I",
-            "Pembina Pratama II",
-            "Pembina Utama I",
-            "Pembina Utama II",
-          ].map((level, index) => (
-            <div class="level-card">
-              <span class="level-number">{index + 21}</span>
-              <h3>{level}</h3>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="level-section">
-        <h2>Jenjang Sesepuh</h2>
-        <div class="level-grid">
-          {[
-            "Sesepuh Tingkat I",
-            "Sesepuh Tingkat II",
-            "Sesepuh Muda I",
-            "Sesepuh Muda II",
-            "Sesepuh Madya I",
-            "Sesepuh Madya II",
-            "Sesepuh Pratama I",
-            "Sesepuh Pratama II",
-            "Sesepuh Utama I",
-            "Sesepuh Utama II",
-          ].map((level, index) => (
-            <div class="level-card">
-              <span class="level-number">{index + 31}</span>
-              <h3>{level}</h3>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <div class="intro-card closing-card">
-        <h2>Ketentuan Materi Pendidikan</h2>
-        <p>
-          Ketentuan rincian materi pendidikan setiap tingkat diatur
-          dalam program dan pedoman pelatihan perguruan tersendiri
-          yang disepakati dan ditandatangani oleh dewan guru,
-          guru besar dan pengurus.
-        </p>
+      <!-- NAVIGASI HALAMAN PROFIL TERKAIT -->
+      <div class="related-profil">
+        <a href="/profil/" class="related-btn">← Profil &amp; Sejarah Perguruan</a>
+        <a href="/profil/lambang/" class="related-btn">Lambang &amp; Makna →</a>
       </div>
     </section>
   </main>
@@ -136,123 +236,372 @@ import Layout from "../../layouts/Layout.astro";
 <style>
   .jenjang-page {
     background: #f8fafc;
-    color: #1e293b;
+    color: #0f172a;
+    padding-bottom: 85px;
   }
 
+  /* HERO */
   .hero {
-    background: #14532d;
-    color: white;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
     text-align: center;
-    padding: 70px 20px;
+    padding: 40px 24px 52px;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .label {
-    color: #86efac;
-    font-size: 13px;
-    letter-spacing: 2px;
+    display: inline-block;
+    color: #15803d;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 3px;
   }
 
   .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    margin: 16px 0;
+    color: #14532d;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .hero p {
+  .hero-desc {
     max-width: 650px;
-    margin: auto;
+    margin: 0 auto 32px;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
-  .content {
-    max-width: 900px;
-    margin: auto;
-    padding: 35px 20px 50px;
+  .summary-strip {
+    max-width: 780px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
   }
 
-  .intro-card {
-    background: white;
+  .summary-item {
+    background: #ffffff;
     border: 1px solid #bbf7d0;
     border-radius: 16px;
-    padding: 30px;
-    max-width: 800px;
-    margin: auto;
-    box-shadow: 0 4px 15px rgba(20, 83, 45, 0.05);
+    padding: 16px 12px;
+    box-shadow: 0 6px 18px rgba(20, 83, 45, 0.05);
   }
 
-  .intro-card h2 {
+  .summary-item strong {
+    display: block;
     color: #14532d;
-    margin-top: 0;
-    margin-bottom: 20px;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
   }
 
-  .intro-card p {
+  .summary-item span {
+    display: block;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 4px;
+  }
+
+  /* KONTEN UTAMA */
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  .info-card {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-left: 5px solid #15803d;
+    border-radius: 18px;
+    padding: 28px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.05);
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .info-card h2 {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 10px;
+  }
+
+  .info-card p {
+    color: #334155;
+    font-size: 15.5px;
     line-height: 1.8;
     margin: 0;
   }
 
-  .level-section {
-    margin-top: 40px;
+  /* QUICK NAV */
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 32px 0 12px;
   }
 
-  .level-section h2 {
+  .quick-pill {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
     color: #14532d;
-    margin-bottom: 25px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
   }
 
+  .quick-pill:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* SEKSI JENJANG */
+  .level-section {
+    margin-top: 44px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 30px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    scroll-margin-top: 24px;
+  }
+
+  .section-head {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .stage-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    margin-bottom: 10px;
+  }
+
+  .tema-pendekar .stage-badge {
+    background: #fefce8;
+    color: #854d0e;
+    border-color: #fde047;
+  }
+
+  .tema-pembina .stage-badge {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fcd34d;
+  }
+
+  .tema-sesepuh .stage-badge {
+    background: #14532d;
+    color: #fde68a;
+    border-color: #14532d;
+  }
+
+  .section-head h2 {
+    color: #14532d;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+
+  .section-head p {
+    color: #64748b;
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  /* GRID KARTU TINGKAT */
   .level-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
+    gap: 14px;
   }
 
   .level-card {
     display: flex;
     align-items: center;
-    gap: 15px;
-    background: white;
-    border: 1px solid #bbf7d0;
-    border-radius: 12px;
-    padding: 18px;
-    text-align: left;
+    gap: 14px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 15px 18px;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .level-card:hover {
+    transform: translateY(-2px);
+    background: #ffffff;
+    border-color: #86efac;
+    box-shadow: 0 8px 18px rgba(20, 83, 45, 0.07);
   }
 
   .level-number {
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 35px;
-    height: 35px;
+    width: 40px;
+    height: 40px;
     background: #14532d;
-    color: white;
-    border-radius: 50%;
-    font-weight: bold;
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .tema-pendekar .level-number {
+    background: #15803d;
+    border: 1.5px solid #f59e0b;
+  }
+
+  .tema-pembina .level-number {
+    background: #14532d;
+    color: #fde68a;
+    border: 1.5px solid #f59e0b;
+  }
+
+  .tema-sesepuh .level-number {
+    background: linear-gradient(135deg, #14532d 0%, #0f3f22 100%);
+    color: #fde68a;
+    border: 2px solid #f59e0b;
+  }
+
+  .level-detail {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .level-meta {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 2px;
   }
 
   .level-card h3 {
-    color: #166534;
+    color: #14532d;
     font-size: 16px;
+    font-weight: 800;
     margin: 0;
+    line-height: 1.35;
   }
 
   .closing-card {
-    margin-top: 40px;
+    margin-top: 44px;
+    border-left-color: #f59e0b;
   }
 
-  @media (max-width: 600px) {
+  .related-profil {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .related-btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .related-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  @media (max-width: 680px) {
     .hero {
-      padding: 50px 20px;
+      padding: 32px 16px 40px;
+    }
+
+    .summary-strip {
+      grid-template-columns: repeat(2, 1fr);
     }
 
     .content {
-      padding: 30px 20px 40px;
+      padding: 30px 16px 0;
     }
 
-    .intro-card {
-      padding: 20px;
+    .info-card {
+      flex-direction: column;
+      padding: 22px;
+      gap: 12px;
+    }
+
+    .level-section {
+      padding: 22px 18px;
     }
 
     .level-grid {
       grid-template-columns: 1fr;
+    }
+
+    .related-btn {
+      width: 100%;
+      text-align: center;
     }
   }
 </style>

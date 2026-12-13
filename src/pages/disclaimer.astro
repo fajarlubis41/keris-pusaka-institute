@@ -1,0 +1,203 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Disclaimer & Sanggahan | Keris Pusaka Institute"
+  description="Halaman sanggahan (disclaimer) resmi situs Keris Pusaka Institute terkait keakuratan informasi perguruan, dokumentasi prestasi atlet, tautan eksternal, dan periklanan."
+>
+  <main class="legal-page">
+    <div class="legal-container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span>/</span>
+        <span>Disclaimer</span>
+      </nav>
+
+      <header class="legal-header">
+        <span class="legal-eyebrow">KETENTUAN PENGGUNAAN</span>
+        <h1>Disclaimer &amp; Sanggahan</h1>
+        <p class="legal-updated">Terakhir diperbarui: 13 Desember 2026</p>
+      </header>
+
+      <article class="legal-card">
+        <p>
+          Seluruh informasi yang dipublikasikan di situs web
+          {" "}<strong>Keris Pusaka Institute</strong> (<a href="https://kerispusakainstitute.com/">https://kerispusakainstitute.com</a>)
+          diterbitkan dengan itikad baik dan ditujukan semata-mata untuk kepentingan informasi umum,
+          edukasi pencak silat, dokumentasi prestasi atlet, serta publikasi kegiatan perguruan.
+        </p>
+
+        <h2>1. Keakuratan Informasi Umum</h2>
+        <p>
+          Keris Pusaka Institute berupaya menyajikan data sejarah perguruan, jadwal latihan,
+          ringkasan peraturan pertandingan pencak silat, serta rekapitulasi medali atlet seakurat
+          mungkin. Meskipun demikian, kami tidak memberikan jaminan mutlak atas kelengkapan,
+          keandalan, dan ketepatan setiap informasi setiap saat. Segala tindakan yang Anda ambil
+          berdasarkan informasi yang ditemukan di situs web ini sepenuhnya merupakan tanggung jawab
+          Anda sendiri.
+        </p>
+
+        <h2>2. Dokumentasi Kegiatan &amp; Prestasi Atlet</h2>
+        <p>
+          Foto, catatan kejuaraan, dan profil prestasi yang ditampilkan pada halaman galeri maupun
+          etalase prestasi merupakan dokumentasi resmi pembinaan murid dan atlet Keris Pusaka
+          Institute di berbagai ajang kejuaraan. Apabila terdapat kekeliruan penulisan nama, kelas
+          pertandingan, atau tahun kejuaraan, pengurus atau atlet yang bersangkutan dapat mengajukan
+          koreksi melalui halaman <a href="/kontak/">Kontak</a>.
+        </p>
+
+        <h2>3. Tautan Eksternal (External Links)</h2>
+        <p>
+          Melalui situs web ini, Anda dapat mengunjungi situs web atau subdomain lain melalui
+          tautan yang disediakan (seperti layanan sistem skor digital pertandingan, media sosial
+          resmi perguruan, atau situs referensi organisasi olahraga). Meskipun kami berupaya
+          hanya menyediakan tautan berkualitas ke situs yang bermanfaat dan etis, kami tidak
+          memiliki kendali atas isi maupun perubahan kebijakan dari situs eksternal tersebut.
+        </p>
+
+        <h2>4. Penayangan Iklan Pihak Ketiga</h2>
+        <p>
+          Situs web ini dapat menayangkan iklan dari jaringan periklanan pihak ketiga seperti
+          {" "}<strong>Google AdSense</strong> untuk mendukung biaya operasional pemeliharaan situs
+          dan pengembangan media digital perguruan. Materi iklan yang muncul dikelola secara
+          otomatis oleh jaringan periklanan dan tidak selalu mencerminkan dukungan atau afiliasi
+          langsung dari Keris Pusaka Institute terhadap produk atau jasa yang diiklankan.
+        </p>
+
+        <h2>5. Hak Cipta &amp; Penggunaan Konten</h2>
+        <p>
+          Seluruh tulisan artikel, logo perguruan, serta foto dokumentasi asli yang dimuat di
+          situs ini merupakan milik Keris Pusaka Institute kecuali dinyatakan lain. Pengutipan
+          sebagian tulisan untuk tujuan edukasi atau pemberitaan diperbolehkan dengan wajib
+          mencantumkan sumber tautan aktif menuju halaman terkait di
+          <code>kerispusakainstitute.com</code>.
+        </p>
+
+        <h2>6. Persetujuan</h2>
+        <p>
+          Dengan mengakses dan menggunakan situs web Keris Pusaka Institute, Anda dianggap telah
+          membaca, memahami, dan menyetujui seluruh ketentuan yang tercantum dalam halaman
+          Disclaimer ini.
+        </p>
+      </article>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .legal-page {
+    background: #f8fafc;
+    padding: 40px 24px 85px;
+    color: #0f172a;
+  }
+
+  .legal-container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .legal-header {
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border: 1px solid #dcfce7;
+    border-radius: 20px;
+    padding: 36px 32px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .legal-eyebrow {
+    display: inline-block;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
+  }
+
+  .legal-header h1 {
+    color: #14532d;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.25;
+  }
+
+  .legal-updated {
+    color: #64748b;
+    font-size: 13.5px;
+    font-weight: 600;
+    margin: 0;
+  }
+
+  .legal-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 36px 40px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    line-height: 1.85;
+    font-size: 15.5px;
+    color: #334155;
+  }
+
+  .legal-card h2 {
+    color: #14532d;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 30px 0 12px;
+    line-height: 1.35;
+  }
+
+  .legal-card p {
+    margin: 0 0 16px;
+  }
+
+  .legal-card p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-card a {
+    color: #15803d;
+    font-weight: 700;
+    text-decoration: underline;
+    word-break: break-word;
+  }
+
+  .legal-card code {
+    background: #f1f5f9;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 14px;
+    color: #0f172a;
+  }
+
+  @media (max-width: 640px) {
+    .legal-header {
+      padding: 28px 20px;
+    }
+
+    .legal-card {
+      padding: 24px 20px;
+    }
+  }
+</style>

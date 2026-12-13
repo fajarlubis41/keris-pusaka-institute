@@ -1,173 +1,211 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
+
+const butirSumpah = [
+  "TAQWA KEPADA TUHAN YANG MAHA ESA.",
+  "TAAT KEPADA ORANG TUA DAN GURU.",
+  "TAAT KEPADA PANCASILA DAN UUD 1945.",
+  "DISIPLIN, BERANI DAN SATRIA.",
+];
+
+const rangkaianGerakan = [
+  {
+    tahap: "SIKAP AWAL",
+    judul: "Sikap Bersiap Perguruan",
+    deskripsi:
+      "Berdiri tegak dan mantap, pandangan lurus kedepan, tangan kanan mengepal kuat dengan kepalan menghadap keatas diletakkan disamping tangan kiri terbuka ke atas dengan semua jari menghadap keatas dan semua diletakkan disisi pinggang sebelah kanan (Saja).",
+    adab: null,
+    akhlak: null,
+  },
+  {
+    tahap: "GERAKAN 01",
+    judul: "Gerakan Pertama",
+    deskripsi:
+      "Kaki kanan maju kedepan membentuk kuda-kuda rendah sama berat digerakkan bersamaan dengan tangan kanan yang tetap mengepal dan tangan kiri tetap terbuka rapat lima jari didorong kedepan dengan cepat, mantap dan bertenaga, dimana pangkal ibu jari tangan kiri diletakkan tepat dipangkal ibu jari kanan. Jempol tangan kiri tetap sebelah atas tangan kanan bukan dibawah pergelangan tangan kanan.",
+    adab: "Kekuatan sejajar dengan hukum.",
+    akhlak: "Menuntut ilmu sejati dan menjadi pribadi yang sejati.",
+  },
+  {
+    tahap: "GERAKAN 02",
+    judul: "Gerakan Kedua",
+    deskripsi:
+      "Tangan kanan yang mengepal berputar dari bawah ke atas tangan kiri sehingga kepalan tangan menghadap ke atas dan didorong dengan cepat ke depan membentuk 30 derajat, diletakkan di atas sendi pergelangan tangan kiri yang telapak tangannya masih tetap terbuka rapat lima jari, kuda-kuda rendah tidak berubah.",
+    adab: "Kekuatan ditopang oleh hukum.",
+    akhlak:
+      "Selalu berbuat kebajikan dengan tulus ikhlas tanpa pamrih setiap saat, dimanapun berada, dalam kondisi apapun, dengan cara apapun, untuk kebaikan sesama manusia maupun alam semesta.",
+  },
+  {
+    tahap: "GERAKAN 03",
+    judul: "Gerakan Ketiga",
+    deskripsi:
+      "Putarkan badan ke arah belakang kiri dan posisi kedua tangan mengikuti putaran tersebut, wajah ikut melihat ke belakang, setelah itu tangan kanan yang mengepal cepat dibalik kepalannya ke bawah langsung didorong menyikut ke depan dengan cepat, mantap dan bertenaga, dan wajah mengikuti arah serangan. Posisi tapak tangan kiri terbuka rapat lima jari ke atas mengarah serong ke arah kepalan tangan kanan, kuda-kuda tetap rendah tidak berubah.",
+    adab: "Kekuatan dijaga oleh hukum.",
+    akhlak: "Berani membela yang lemah dan menegakkan kebenaran.",
+  },
+  {
+    tahap: "GERAKAN 04",
+    judul: "Gerakan Keempat",
+    deskripsi:
+      "Tapak tangan kanan dibuka dan sekaligus diayunkan ke arah bawah dengkul berputar silang ke arah sisi kanan atas diikuti oleh tangan kiri membentuk salam menuju sisi kepala sebelah kanan, ujung jari menghadap ke belakang atas. Bersamaan dengan pergerakan kedua tangan, kaki kiri/belakang ditarik ke arah depan dimasukkan ke bawah dengkul kanan langsung duduk membentuk kuda-kuda sempok/depok, badan menghadap sebelah kiri awal sikap pasang sebelumnya, dengkul kaki kanan mengarah ke atas, sedangkan kaki kiri dilipat rata di bawah dengkul arah depan, kepala tetap mengarah ke sikap pasang sebelumnya.",
+    adab: "Salam hormat dan silaturahmi.",
+    akhlak:
+      "Rendah hati, berjiwa pengerti, pemaaf, menghormati orang yang lebih tua/lebih tinggi pangkatnya/lebih ahli darinya/lebih menang darinya dan menyayangi/membimbing orang yang lebih muda/rendah pangkatnya/kurang ahli darinya/kalah darinya, karena semua perbuatan dilakukan semata-mata untuk kebaikan umat manusia dan keseimbangan alam.",
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Beranda",
+        "item": "https://kerispusakainstitute.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Profil Perguruan",
+        "item": "https://kerispusakainstitute.com/profil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Sumpah & Prasetya",
+        "item": "https://kerispusakainstitute.com/profil/sumpah-prasetya/"
+      }
+    ]
+  }
+];
 ---
 
 <Layout
   title="Sumpah & Prasetya | Keris Pusaka Institute"
-  description="Sumpah dan prasetya Perguruan Pencak Silat Keris Pusaka."
+  description="Sumpah, prasetya, dan makna filosofis Jurus Persembahan Perguruan Pencak Silat Keris Pusaka sebagai pedoman mental, spiritual, dan sikap anggota."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
   <main class="sumpah-page">
+    <!-- HERO -->
     <section class="hero">
-      <span class="label">JANJI DAN KESETIAAN</span>
-      <h1>Sumpah & Prasetya Perguruan</h1>
-      <p>
-        Sumpah dan prasetya sebagai pedoman mental,
-        spiritual, dan sikap anggota Perguruan Keris Pusaka.
-      </p>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <a href="/profil/">Profil</a>
+          <span>/</span>
+          <span>Sumpah &amp; Prasetya</span>
+        </nav>
+
+        <span class="label">JANJI DAN KESETIAAN</span>
+        <h1>Sumpah &amp; Prasetya Perguruan</h1>
+        <p class="hero-desc">
+          Sumpah dan prasetya sebagai pedoman mental,
+          spiritual, dan sikap anggota Perguruan Keris Pusaka.
+        </p>
+
+        <!-- Navigasi Cepat -->
+        <div class="quick-jump">
+          <a href="#butir-sumpah" class="jump-pill">📜 Butir-Butir Sumpah</a>
+          <a href="#jurus-persembahan" class="jump-pill">🥋 Jurus Persembahan &amp; Filosofi</a>
+        </div>
+      </div>
     </section>
 
     <section class="content">
-      <div class="intro-card">
-        <h2>Sumpah/Prasetya Perguruan</h2>
-        <p>
-          Sumpah/prasetya/janji perguruan bertujuan untuk
-          membina mental dan spiritual anggota perguruan.
-        </p>
-      </div>
-
-      <div class="sumpah-card">
-        <h2>Butir-Butir Sumpah Perguruan</h2>
-
-        <div class="sumpah-item">
-          <span>1</span>
-          <p>TAQWA KEPADA TUHAN YANG MAHA ESA.</p>
-        </div>
-
-        <div class="sumpah-item">
-          <span>2</span>
-          <p>TAAT KEPADA ORANG TUA DAN GURU.</p>
-        </div>
-
-        <div class="sumpah-item">
-          <span>3</span>
-          <p>TAAT KEPADA PANCASILA DAN UUD 1945.</p>
-        </div>
-
-        <div class="sumpah-item">
-          <span>4</span>
-          <p>DISIPLIN, BERANI DAN SATRIA.</p>
+      <!-- TUJUAN SUMPAH / PRASETYA -->
+      <div class="info-card">
+        <div class="card-icon">🧭</div>
+        <div>
+          <h2>Sumpah/Prasetya Perguruan</h2>
+          <p>
+            Sumpah/prasetya/janji perguruan bertujuan untuk
+            membina mental dan spiritual anggota perguruan.
+          </p>
         </div>
       </div>
 
-      <div class="intro-card">
-        <h2>Pelaksanaan Prasetya</h2>
-        <p>
-          Prasetya perguruan wajib dibacakan dan dihapal luar kepala
-          oleh seluruh peserta latihan sebelum dimulai latihan dan
-          dibaca sesudah doa pembukaan.
-        </p>
+      <!-- 4 BUTIR SUMPAH PERGURUAN -->
+      <article id="butir-sumpah" class="sumpah-box">
+        <div class="box-header">
+          <span class="box-badge">IKRAR ANGGOTA</span>
+          <h2>Butir-Butir Sumpah Perguruan</h2>
+        </div>
+
+        <div class="sumpah-grid">
+          {butirSumpah.map((butir, index) => (
+            <div class="sumpah-item">
+              <span class="sumpah-num">0{index + 1}</span>
+              <p>{butir}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="pelaksanaan-note">
+          <strong>Pelaksanaan Prasetya:</strong>
+          <span>
+            Prasetya perguruan wajib dibacakan dan dihapal luar kepala
+            oleh seluruh peserta latihan sebelum dimulai latihan dan
+            dibaca sesudah doa pembukaan.
+          </span>
+        </div>
+      </article>
+
+      <!-- JURUS PERSEMBAHAN PERGURUAN -->
+      <section id="jurus-persembahan" class="jurus-section">
+        <div class="info-card gold-accent">
+          <div class="card-icon">🙏</div>
+          <div>
+            <h2>Jurus Persembahan Perguruan</h2>
+            <p>
+              Jurus persembahan perguruan dilakukan dalam 4 penjuru
+              mata angin (depan, samping kanan, belakang dan samping kiri)
+              yang bertujuan sebagai wujud tanda restu dari sesama
+              manusia dan alam semesta.
+            </p>
+          </div>
+        </div>
+
+        <!-- KARTU SETIAP TAHAP GERAKAN -->
+        <div class="gerakan-list">
+          {rangkaianGerakan.map((item) => (
+            <article class="gerakan-card">
+              <div class="gerakan-head">
+                <span class="gerakan-badge">{item.tahap}</span>
+                <h3>{item.judul}</h3>
+              </div>
+
+              <p class="gerakan-desc">{item.deskripsi}</p>
+
+              {(item.adab || item.akhlak) && (
+                <div class="filosofi-grid">
+                  {item.adab && (
+                    <div class="filosofi-box adab-box">
+                      <span class="filosofi-label">⚖️ ADAB</span>
+                      <p>{item.adab}</p>
+                    </div>
+                  )}
+
+                  {item.akhlak && (
+                    <div class="filosofi-box akhlak-box">
+                      <span class="filosofi-label">✨ AKHLAK</span>
+                      <p>{item.akhlak}</p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- NAVIGASI HALAMAN PROFIL TERKAIT -->
+      <div class="related-profil">
+        <a href="/profil/jenjang-pendidikan/" class="related-btn">← Jenjang Pendidikan</a>
+        <a href="/profil/" class="related-btn">Profil &amp; Sejarah Perguruan →</a>
       </div>
-
-<div class="intro-card">
-  <h2>Jurus Persembahan Perguruan</h2>
-  <p>
-    Jurus persembahan perguruan dilakukan dalam 4 penjuru
-    mata angin (depan, samping kanan, belakang dan samping kiri)
-    yang bertujuan sebagai wujud tanda restu dari sesama
-    manusia dan alam semesta.
-  </p>
-</div>
-
-<div class="sumpah-card">
-  <h2>Sikap Bersiap Perguruan</h2>
-  <p>
-    Berdiri tegak dan mantap, pandangan lurus kedepan,
-    tangan kanan mengepal kuat dengan kepalan menghadap keatas
-    diletakkan disamping tangan kiri terbuka ke atas dengan
-    semua jari menghadap keatas dan semua diletakkan disisi
-    pinggang sebelah kanan (Saja).
-  </p>
-</div>
-
-<div class="sumpah-card">
-  <h2>Gerakan Pertama</h2>
-  <p>
-    Kaki kanan maju kedepan membentuk kuda-kuda rendah sama
-    berat digerakkan bersamaan dengan tangan kanan yang tetap
-    mengepal dan tangan kiri tetap terbuka rapat lima jari
-    didorong kedepan dengan cepat, mantap dan bertenaga,
-    dimana pangkal ibu jari tangan kiri diletakkan tepat
-    dipangkal ibu jari kanan. Jempol tangan kiri tetap sebelah
-    atas tangan kanan bukan dibawah pergelangan tangan kanan.
-  </p>
-    <h3>Adab</h3>
-  <p>Kekuatan sejajar dengan hukum.</p>
-
-  <h3>Akhlak</h3>
-  <p>Menuntut ilmu sejati dan menjadi pribadi yang sejati.</p>
-</div>
-
-    <div class="sumpah-card">
-  <h2>Gerakan Kedua</h2>
-  <p>
-    Tangan kanan yang mengepal berputar dari bawah ke atas
-    tangan kiri sehingga kepalan tangan menghadap ke atas
-    dan didorong dengan cepat ke depan membentuk 30 derajat,
-    diletakkan di atas sendi pergelangan tangan kiri yang
-    telapak tangannya masih tetap terbuka rapat lima jari,
-    kuda-kuda rendah tidak berubah.
-  </p>
-
-  <h3>Adab</h3>
-  <p>Kekuatan ditopang oleh hukum.</p>
-
-  <h3>Akhlak</h3>
-  <p>Selalu berbuat kebajikan dengan
-    tulus ikhlas tanpa pamrih setiap saat, dimanapun berada,
-    dalam kondisi apapun, dengan cara apapun, untuk kebaikan
-    sesama manusia maupun alam semesta.</p>
-</div>
-<div class="sumpah-card">
-  <h2>Gerakan Ketiga</h2>
-  <p>
-    Putarkan badan ke arah belakang kiri dan posisi kedua
-    tangan mengikuti putaran tersebut, wajah ikut melihat
-    ke belakang, setelah itu tangan kanan yang mengepal
-    cepat dibalik kepalannya ke bawah langsung didorong
-    menyikut ke depan dengan cepat, mantap dan bertenaga,
-    dan wajah mengikuti arah serangan. Posisi tapak tangan
-    kiri terbuka rapat lima jari ke atas mengarah serong ke
-    arah kepalan tangan kanan, kuda-kuda tetap rendah
-    tidak berubah.
-  </p>
-
-  <h3>Adab</h3>
-  <p>Kekuatan dijaga oleh hukum.</p>
-
-  <h3>Akhlak</h3>
-  <p>Berani membela yang lemah dan
-    menegakkan kebenaran.</p>
-</div>
-<div class="sumpah-card">
-  <h2>Gerakan Keempat</h2>
-  <p>
-    Tapak tangan kanan dibuka dan sekaligus diayunkan
-    ke arah bawah dengkul berputar silang ke arah sisi
-    kanan atas diikuti oleh tangan kiri membentuk salam
-    menuju sisi kepala sebelah kanan, ujung jari menghadap
-    ke belakang atas. Bersamaan dengan pergerakan kedua
-    tangan, kaki kiri/belakang ditarik ke arah depan
-    dimasukkan ke bawah dengkul kanan langsung duduk
-    membentuk kuda-kuda sempok/depok, badan menghadap
-    sebelah kiri awal sikap pasang sebelumnya, dengkul
-    kaki kanan mengarah ke atas, sedangkan kaki kiri
-    dilipat rata di bawah dengkul arah depan, kepala tetap
-    mengarah ke sikap pasang sebelumnya.
-  </p>
-
-  <h3>Adab</h3>
-  <p>Salam hormat dan silaturahmi.</p>
-
-  <h3>Akhlak</h3>
-  <p>Rendah hati, berjiwa pengerti,
-    pemaaf, menghormati orang yang lebih tua/lebih tinggi
-    pangkatnya/lebih ahli darinya/lebih menang darinya dan
-    menyayangi/membimbing orang yang lebih muda/rendah
-    pangkatnya/kurang ahli darinya/kalah darinya, karena
-    semua perbuatan dilakukan semata-mata untuk kebaikan
-    umat manusia dan keseimbangan alam.</p>
-</div>
     </section>
   </main>
 </Layout>
@@ -175,105 +213,392 @@ import Layout from "../../layouts/Layout.astro";
 <style>
   .sumpah-page {
     background: #f8fafc;
-    color: #1e293b;
-    min-height: 100vh;
+    color: #0f172a;
+    padding-bottom: 85px;
   }
 
+  /* HERO */
   .hero {
-    background: #14532d;
-    color: white;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
     text-align: center;
-    padding: 70px 20px;
+    padding: 40px 24px 52px;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .label {
-    color: #86efac;
-    font-size: 13px;
-    letter-spacing: 2px;
+    display: inline-block;
+    color: #15803d;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 3px;
   }
 
   .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    margin: 16px 0;
+    color: #14532d;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .hero p {
+  .hero-desc {
     max-width: 650px;
-    margin: auto;
+    margin: 0 auto 28px;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
-  .content {
-    max-width: 900px;
-    margin: auto;
-    padding: 40px 20px;
+  .quick-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
-  .intro-card,
-  .sumpah-card {
-    background: white;
+  .jump-pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #ffffff;
     border: 1px solid #bbf7d0;
-    border-radius: 16px;
-    padding: 30px;
-    margin: 0 auto 30px;
-    box-shadow: 0 4px 15px rgba(20, 83, 45, 0.05);
-  }
-
-  .intro-card h2,
-  .sumpah-card h2 {
     color: #14532d;
-    margin-top: 0;
-    margin-bottom: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+    transition: all 0.2s ease;
   }
 
-  .intro-card p {
+  .jump-pill:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* KONTEN */
+  .content {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  .info-card {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-left: 5px solid #15803d;
+    border-radius: 18px;
+    padding: 26px 30px;
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.05);
+    margin-bottom: 32px;
+  }
+
+  .gold-accent {
+    border-left-color: #f59e0b;
+  }
+
+  .card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .info-card h2 {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 8px;
+  }
+
+  .info-card p {
+    color: #334155;
+    font-size: 15.5px;
     line-height: 1.8;
     margin: 0;
+  }
+
+  /* KOTAK BUTIR SUMPAH */
+  .sumpah-box {
+    background: #ffffff;
+    border: 1.5px solid #86efac;
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 10px 28px rgba(20, 83, 45, 0.06);
+    margin-bottom: 48px;
+    scroll-margin-top: 24px;
+  }
+
+  .box-header {
+    margin-bottom: 22px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .box-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    margin-bottom: 10px;
+  }
+
+  .box-header h2 {
+    color: #14532d;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .sumpah-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    margin-bottom: 22px;
   }
 
   .sumpah-item {
     display: flex;
     align-items: center;
-    gap: 15px;
-    padding: 15px 0;
-    border-bottom: 1px solid #dcfce7;
+    gap: 14px;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 18px;
   }
 
-  .sumpah-item:last-child {
-    border-bottom: none;
-  }
-
-  .sumpah-item span {
+  .sumpah-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #14532d;
+    color: #fde68a;
+    border: 1.5px solid #f59e0b;
+    font-size: 13.5px;
+    font-weight: 800;
     display: flex;
     align-items: center;
     justify-content: center;
-    min-width: 35px;
-    height: 35px;
-    background: #14532d;
-    color: white;
-    border-radius: 50%;
-    font-weight: bold;
+    flex-shrink: 0;
   }
 
   .sumpah-item p {
     margin: 0;
-    line-height: 1.8;
-    font-weight: 600;
-    color: #166534;
+    font-size: 14.5px;
+    font-weight: 800;
+    line-height: 1.55;
+    color: #14532d;
+    letter-spacing: 0.2px;
   }
 
-  @media (max-width: 600px) {
+  .pelaksanaan-note {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 14px;
+    padding: 16px 20px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #78350f;
+  }
+
+  .pelaksanaan-note strong {
+    color: #92400e;
+    margin-right: 6px;
+  }
+
+  /* JURUS PERSEMBAHAN */
+  .jurus-section {
+    scroll-margin-top: 24px;
+  }
+
+  .gerakan-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .gerakan-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 28px 32px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  .gerakan-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .gerakan-badge {
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #14532d;
+    color: #fde68a;
+  }
+
+  .gerakan-head h3 {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .gerakan-desc {
+    color: #334155;
+    font-size: 15.5px;
+    line-height: 1.85;
+    margin: 0;
+  }
+
+  /* KOTAK ADAB & AKHLAK */
+  .filosofi-grid {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #e2e8f0;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 16px;
+  }
+
+  .filosofi-box {
+    border-radius: 14px;
+    padding: 16px 18px;
+  }
+
+  .adab-box {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+  }
+
+  .akhlak-box {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+  }
+
+  .filosofi-label {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 6px;
+  }
+
+  .adab-box .filosofi-label {
+    color: #15803d;
+  }
+
+  .akhlak-box .filosofi-label {
+    color: #b45309;
+  }
+
+  .filosofi-box p {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 600;
+    line-height: 1.7;
+    color: #1e293b;
+  }
+
+  /* NAVIGASI PROFIL TERKAIT */
+  .related-profil {
+    margin-top: 36px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .related-btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .related-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  @media (max-width: 720px) {
     .hero {
-      padding: 50px 20px;
+      padding: 32px 16px 40px;
     }
 
     .content {
-      padding: 30px 20px;
+      padding: 32px 16px 0;
     }
 
-    .intro-card,
-    .sumpah-card {
-      padding: 20px;
+    .info-card {
+      flex-direction: column;
+      padding: 22px;
+      gap: 12px;
+    }
+
+    .sumpah-box,
+    .gerakan-card {
+      padding: 22px 20px;
+    }
+
+    .sumpah-grid,
+    .filosofi-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .related-btn {
+      width: 100%;
+      text-align: center;
     }
   }
 </style>

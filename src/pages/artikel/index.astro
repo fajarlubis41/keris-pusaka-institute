@@ -5,36 +5,176 @@ import Layout from "../../layouts/Layout.astro";
 const articles = (await getCollection("artikel")).sort(
   (a, b) => b.data.tanggal.valueOf() - a.data.tanggal.valueOf()
 );
+
+const featuredArticle = articles[0];
+const remainingArticles = articles.slice(1);
+
+// Ambil kategori unik secara otomatis dari koleksi artikel
+const categories = [
+  "Semua",
+  ...new Set(
+    articles
+      .map((a) => a.data.kategori?.trim())
+      .filter((cat): cat is string => Boolean(cat))
+  ),
+];
+
+const formatTanggal = (date: Date) =>
+  new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(date);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Beranda",
+      item: "https://kerispusakainstitute.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Artikel & Berita",
+      item: "https://kerispusakainstitute.com/artikel/",
+    },
+  ],
+};
 ---
 
 <Layout
-  title="Artikel & Berita | Keris Pusaka Institute"
-  description="Artikel dan dokumentasi kegiatan Keris Pusaka Institute."
+  title="Artikel, Edukasi & Berita | Keris Pusaka Institute"
+  description="Kumpulan artikel edukasi pencak silat, peraturan pertandingan IPSI, pembinaan atlet, serta berita kegiatan terbaru Keris Pusaka Institute."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+
   <main class="artikel-page">
+    <!-- HERO -->
     <section class="artikel-hero">
-      <p class="eyebrow">INFORMASI PERGURUAN</p>
-      <h1>Artikel & Berita</h1>
-      <p>Informasi dan dokumentasi kegiatan Keris Pusaka Institute.</p>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Artikel &amp; Berita</span>
+        </nav>
+
+        <p class="eyebrow">INFORMASI &amp; EDUKASI</p>
+        <h1>Artikel &amp; <span>Berita Perguruan</span></h1>
+        <p class="hero-desc">
+          Wawasan seputar teknik pencak silat, peraturan pertandingan IPSI,
+          pembinaan pelajar, serta dokumentasi kegiatan Keris Pusaka Institute.
+        </p>
+
+        <div class="artikel-stats">
+          <div class="stat-pill">
+            <strong>{articles.length}</strong>
+            <span>Artikel Terbit</span>
+          </div>
+          <div class="stat-pill">
+            <strong>{Math.max(categories.length - 1, 1)}</strong>
+            <span>Topik Bahasan</span>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="artikel-grid">
-      {articles.map((article) => (
-        <article class="artikel-card">
-          <img
-            src={article.data.gambar}
-            alt={article.data.judul}
-          />
+    <div class="artikel-container">
+      <!-- ARTIKEL SOROTAN (TERBARU) -->
+      {featuredArticle && (
+        <article
+          class="featured-card filterable-article"
+          data-category={featuredArticle.data.kategori?.trim() || ""}
+        >
+          <a href={`/artikel/${featuredArticle.id}/`} class="featured-media">
+            <img
+              src={featuredArticle.data.gambar}
+              alt={featuredArticle.data.judul}
+            />
+            <span class="featured-badge">✨ ARTIKEL TERBARU</span>
+          </a>
 
-          <div class="artikel-content">
-            <span class="kategori">{article.data.kategori}</span>
-            <h2>{article.data.judul}</h2>
-            <p>{article.data.deskripsi}</p>
-            <a href={`/artikel/${article.id}/`}>Baca Selengkapnya →</a>
+          <div class="featured-body">
+            <div class="meta-row">
+              <span class="kategori-pill">{featuredArticle.data.kategori}</span>
+              <time datetime={featuredArticle.data.tanggal.toISOString()}>
+                📅 {formatTanggal(featuredArticle.data.tanggal)}
+              </time>
+            </div>
+
+            <h2>
+              <a href={`/artikel/${featuredArticle.id}/`}>
+                {featuredArticle.data.judul}
+              </a>
+            </h2>
+
+            <p>{featuredArticle.data.deskripsi}</p>
+
+            <a href={`/artikel/${featuredArticle.id}/`} class="featured-btn">
+              Baca Artikel Lengkap →
+            </a>
           </div>
         </article>
-      ))}
-    </section>
+      )}
+
+      <!-- FILTER KATEGORI (Muncul otomatis jika kategori lebih dari 1) -->
+      {categories.length > 2 && (
+        <div class="filter-bar" role="tablist" aria-label="Filter kategori artikel">
+          {categories.map((cat, idx) => (
+            <button
+              type="button"
+              class={`filter-btn ${idx === 0 ? "active" : ""}`}
+              data-filter={cat}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <!-- DAFTAR ARTIKEL LAINNYA -->
+      {remainingArticles.length > 0 && (
+        <section class="artikel-grid" aria-label="Daftar Artikel">
+          {remainingArticles.map((article) => (
+            <article
+              class="artikel-card filterable-article"
+              data-category={article.data.kategori?.trim() || ""}
+            >
+              <a href={`/artikel/${article.id}/`} class="card-thumb">
+                <img
+                  src={article.data.gambar}
+                  alt={article.data.judul}
+                  loading="lazy"
+                />
+                <span class="card-cat-badge">{article.data.kategori}</span>
+              </a>
+
+              <div class="artikel-content">
+                <time
+                  class="card-date"
+                  datetime={article.data.tanggal.toISOString()}
+                >
+                  📅 {formatTanggal(article.data.tanggal)}
+                </time>
+
+                <h2>
+                  <a href={`/artikel/${article.id}/`}>{article.data.judul}</a>
+                </h2>
+
+                <p>{article.data.deskripsi}</p>
+
+                <a href={`/artikel/${article.id}/`} class="read-more">
+                  Baca Selengkapnya →
+                </a>
+              </div>
+            </article>
+          ))}
+        </section>
+      )}
+    </div>
   </main>
 </Layout>
 
@@ -43,38 +183,264 @@ const articles = (await getCollection("artikel")).sort(
     background: #f8fafc;
     color: #0f172a;
     min-height: 100vh;
-    padding: 60px 24px 90px;
+    padding-bottom: 85px;
   }
 
-  .artikel-page section {
-    max-width: 1140px;
-    margin-inline: auto;
-  }
-
+  /* HERO */
   .artikel-hero {
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
     text-align: center;
-    padding: 30px 20px 55px;
+    padding: 40px 24px 52px;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
     color: #15803d;
-    font-size: 13px;
-    font-weight: 700;
+    font-size: 12.5px;
+    font-weight: 800;
     letter-spacing: 3px;
+    margin: 0;
   }
 
   .artikel-hero h1 {
     color: #14532d;
-    font-size: clamp(32px, 5vw, 48px);
+    font-size: clamp(30px, 5vw, 46px);
     font-weight: 800;
-    margin: 18px 0;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .artikel-hero p:last-child {
-    color: #64748b;
+  .artikel-hero h1 span {
+    color: #15803d;
+  }
+
+  .hero-desc {
+    max-width: 680px;
+    margin: 0 auto 26px;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
+  .artikel-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 11px 22px;
+    min-width: 140px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+  }
+
+  .stat-pill strong {
+    display: block;
+    color: #14532d;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .stat-pill span {
+    display: block;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* KONTAINER */
+  .artikel-container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 44px 24px 0;
+  }
+
+  .is-hidden {
+    display: none !important;
+  }
+
+  /* KARTU SOROTAN (ARTIKEL TERBARU) */
+  .featured-card {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-top: 4px solid #f59e0b;
+    border-radius: 22px;
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1.1fr 1fr;
+    box-shadow: 0 12px 30px rgba(20, 83, 45, 0.07);
+    margin-bottom: 36px;
+  }
+
+  .featured-media {
+    position: relative;
+    display: block;
+    background: #dcfce7;
+    min-height: 290px;
+    overflow: hidden;
+  }
+
+  .featured-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+
+  .featured-card:hover .featured-media img {
+    transform: scale(1.03);
+  }
+
+  .featured-badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background: #14532d;
+    color: #fde68a;
+    border: 1px solid #f59e0b;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 6px 13px;
+    border-radius: 999px;
+  }
+
+  .featured-body {
+    padding: 34px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 14px;
+    font-size: 13px;
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .kategori-pill {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 11px;
+    border-radius: 999px;
+  }
+
+  .featured-body h2 {
+    margin: 0 0 12px;
+    font-size: clamp(22px, 3vw, 28px);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .featured-body h2 a {
+    color: #14532d;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .featured-body h2 a:hover {
+    color: #15803d;
+  }
+
+  .featured-body p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.75;
+    margin: 0 0 24px;
+  }
+
+  .featured-btn {
+    align-self: flex-start;
+    padding: 12px 20px;
+    border-radius: 11px;
+    background: #15803d;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .featured-btn:hover {
+    background: #166534;
+  }
+
+  /* FILTER BAR */
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  .filter-btn {
+    padding: 8px 17px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: #15803d;
+    color: #15803d;
+  }
+
+  .filter-btn.active {
+    background: #14532d;
+    border-color: #14532d;
+    color: #fde68a;
+  }
+
+  /* GRID KARTU ARTIKEL */
   .artikel-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -84,22 +450,53 @@ const articles = (await getCollection("artikel")).sort(
   .artikel-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    transition: border-color 0.2s, transform 0.2s;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
 
   .artikel-card:hover {
-    border-color: #15803d;
-    transform: translateY(-3px);
+    border-color: #86efac;
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px rgba(20, 83, 45, 0.08);
   }
 
-  .artikel-card img {
-    width: 100%;
+  .card-thumb {
+    position: relative;
+    display: block;
     aspect-ratio: 16 / 9;
+    background: #dcfce7;
+    overflow: hidden;
+  }
+
+  .card-thumb img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+
+  .artikel-card:hover .card-thumb img {
+    transform: scale(1.04);
+  }
+
+  .card-cat-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: rgba(20, 83, 45, 0.92);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.55);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 999px;
   }
 
   .artikel-content {
@@ -109,47 +506,80 @@ const articles = (await getCollection("artikel")).sort(
     flex-grow: 1;
   }
 
-  .kategori {
-    color: #15803d;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
+  .card-date {
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #64748b;
+    margin-bottom: 8px;
   }
 
   .artikel-content h2 {
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.45;
+    margin: 0 0 10px;
+  }
+
+  .artikel-content h2 a {
     color: #14532d;
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.5;
-    margin: 12px 0;
+    text-decoration: none;
+    transition: color 0.2s ease;
+  }
+
+  .artikel-content h2 a:hover {
+    color: #15803d;
   }
 
   .artikel-content p {
     color: #475569;
-    line-height: 1.8;
-    margin-bottom: 20px;
+    font-size: 14.5px;
+    line-height: 1.75;
+    margin: 0 0 20px;
+    flex-grow: 1;
   }
 
-  .artikel-content a {
+  .read-more {
+    display: inline-flex;
+    align-items: center;
     color: #15803d;
-    font-weight: 700;
+    font-size: 14px;
+    font-weight: 800;
     text-decoration: none;
     margin-top: auto;
+    transition: color 0.2s ease, transform 0.2s ease;
   }
 
-  .artikel-content a:hover {
+  .read-more:hover {
     color: #166534;
+    transform: translateX(3px);
   }
 
   @media (max-width: 900px) {
+    .featured-card {
+      grid-template-columns: 1fr;
+    }
+
+    .featured-media {
+      min-height: 230px;
+    }
+
     .artikel-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @media (max-width: 640px) {
-    .artikel-page {
-      padding: 35px 16px 60px;
+    .artikel-hero {
+      padding: 32px 16px 40px;
+    }
+
+    .artikel-container {
+      padding: 32px 16px 0;
+    }
+
+    .featured-body {
+      padding: 24px 20px;
     }
 
     .artikel-grid {
@@ -157,3 +587,26 @@ const articles = (await getCollection("artikel")).sort(
     }
   }
 </style>
+
+<script>
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const articleCards = document.querySelectorAll<HTMLElement>(".filterable-article");
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter || "Semua";
+
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      articleCards.forEach((card) => {
+        const cardCat = card.dataset.category || "";
+        if (selected === "Semua" || cardCat === selected) {
+          card.classList.remove("is-hidden");
+        } else {
+          card.classList.add("is-hidden");
+        }
+      });
+    });
+  });
+</script>

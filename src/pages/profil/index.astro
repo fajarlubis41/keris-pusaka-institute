@@ -1,6 +1,27 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 
+const subProfil = [
+  {
+    icon: "🛡️",
+    judul: "Lambang & Makna",
+    deskripsi: "Filosofi 7 unsur lambang PPS Keris Pusaka dan simbol Aliran Cimacan.",
+    url: "/profil/lambang/",
+  },
+  {
+    icon: "🥋",
+    judul: "Jenjang Pendidikan",
+    deskripsi: "40 tingkatan pembinaan anggota mulai dari tingkat Dasar hingga Sesepuh.",
+    url: "/profil/jenjang-pendidikan/",
+  },
+  {
+    icon: "📜",
+    judul: "Sumpah & Prasetya",
+    deskripsi: "4 butir ikrar perguruan serta makna adab dan akhlak Jurus Persembahan.",
+    url: "/profil/sumpah-prasetya/",
+  },
+];
+
 const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -27,19 +48,35 @@ const breadcrumbSchema = {
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
+  <!-- HERO -->
   <section class="profil-hero">
-    <p class="eyebrow">PROFIL PERGURUAN</p>
-    <h1>Mengenal Keris Pusaka Institute</h1>
-    <p>
-      Mengenal perjalanan sejarah, identitas keilmuan aliran Cimacan, tujuan,
-      dan nilai luhur pelestarian pencak silat bersama Keris Pusaka Institute.
-    </p>
+    <div class="hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span>/</span>
+        <span>Profil Perguruan</span>
+      </nav>
+
+      <p class="eyebrow">PROFIL PERGURUAN</p>
+      <h1>Mengenal Keris Pusaka Institute</h1>
+      <p class="hero-desc">
+        Mengenal perjalanan sejarah, identitas keilmuan aliran Cimacan, tujuan,
+        dan nilai luhur pelestarian pencak silat bersama Keris Pusaka Institute.
+      </p>
+
+      <!-- Pintasan Sub-Halaman Profil -->
+      <div class="hero-pills">
+        <a href="/profil/lambang/" class="hero-pill">🛡️ Lambang &amp; Makna</a>
+        <a href="/profil/jenjang-pendidikan/" class="hero-pill">🥋 Jenjang Pendidikan</a>
+        <a href="/profil/sumpah-prasetya/" class="hero-pill">📜 Sumpah &amp; Prasetya</a>
+      </div>
+    </div>
   </section>
 
+  <!-- SEJARAH, IDENTITAS, TOKOH & TUJUAN -->
   <section class="profil-section">
-    <!-- Sejarah & Identitas -->
     <div class="profil-container">
-      <div class="profil-card">
+      <article class="profil-card">
         <span class="card-tag">ASAL-USUL &amp; PENDIRI</span>
         <h2>Sejarah dan Pendiri</h2>
 
@@ -51,25 +88,25 @@ const breadcrumbSchema = {
         </p>
 
         <p>
-          Keris Pusaka Institute diresmikan pada <strong>6 Juli 1988</strong>
-          di Desa Bakaran Batu, Kecamatan Batang Kuis,
-          Kabupaten Deli Serdang, Provinsi Sumatera Utara.
+          Keris Pusaka Institute diresmikan pada <strong>6 Juli 1988</strong> di
+          Desa Bakaran Batu, Kecamatan Batang Kuis, Kabupaten Deli Serdang,
+          Provinsi Sumatera Utara.
         </p>
 
         <p>
           Peresmian perguruan ini menetapkan keberadaannya
           untuk jangka waktu dan tempat yang tidak ditentukan.
         </p>
-      </div>
+      </article>
 
-      <div class="profil-card">
+      <article class="profil-card">
         <span class="card-tag">LANDASAN ORGANISASI</span>
         <h2>Identitas Perguruan</h2>
 
         <p>
           Organisasi ini bernama <strong>Perguruan Pencak Silat Keris
-          Pusaka</strong> dan disingkat dengan <strong>PPS Keris Pusaka</strong>
-          atau <strong>Keris Pusaka</strong>.
+          Pusaka</strong> dan disingkat dengan <strong>PPS Keris Pusaka</strong> atau{" "}
+          <strong>Keris Pusaka</strong>.
         </p>
 
         <p>
@@ -80,7 +117,7 @@ const breadcrumbSchema = {
           PPS Keris Pusaka berasaskan <strong>budi pekerti,
           kekeluargaan, dan gotong royong</strong>.
         </p>
-      </div>
+      </article>
     </div>
 
     <!-- Banner Tanggal Peresmian -->
@@ -91,48 +128,48 @@ const breadcrumbSchema = {
     </div>
 
     <!-- Jajaran Pendiri & Pimpinan Perguruan -->
-<div class="tokoh-grid">
-  <!-- Kartu 1: Pendiri Perguruan -->
-  <div class="tokoh-card">
-    <div class="tokoh-foto-bulat">
-      <img
-        src="/images/pendiri.webp"
-        alt="Kiyai Muhammad Yahya Wijaya Kesuma - Pendiri PPS Keris Pusaka"
-        loading="lazy"
-      />
-    </div>
-    <div class="tokoh-info">
-      <span class="tokoh-badge">PENDIRI PERGURUAN</span>
-      <h2>Kiyai Muhammad Yahya Wijaya Kesuma</h2>
-      <p class="tokoh-role">Pendiri PPS Keris Pusaka (6 Juli 1988)</p>
-      <p class="tokoh-desc">
-        Guru besar dan pendiri asal Banten yang merintis serta meresmikan Perguruan
-        Pencak Silat Keris Pusaka Aliran Cimacan di Desa Bakaran Batu, Batang Kuis,
-        Deli Serdang.
-      </p>
-    </div>
-  </div>
+    <div class="tokoh-grid">
+      <!-- Kartu 1: Pendiri Perguruan -->
+      <article class="tokoh-card">
+        <div class="tokoh-foto-bulat">
+          <img
+            src="/images/pendiri.webp"
+            alt="Kiyai Muhammad Yahya Wijaya Kesuma - Pendiri PPS Keris Pusaka"
+            loading="lazy"
+          />
+        </div>
+        <div class="tokoh-info">
+          <span class="tokoh-badge">PENDIRI PERGURUAN</span>
+          <h2>Kiyai Muhammad Yahya Wijaya Kesuma</h2>
+          <p class="tokoh-role">Pendiri PPS Keris Pusaka (6 Juli 1988)</p>
+          <p class="tokoh-desc">
+            Guru besar dan pendiri asal Banten yang merintis serta meresmikan Perguruan
+            Pencak Silat Keris Pusaka Aliran Cimacan di Desa Bakaran Batu, Batang Kuis,
+            Deli Serdang.
+          </p>
+        </div>
+      </article>
 
-  <!-- Kartu 2: Ketua Umum -->
-  <div class="tokoh-card">
-    <div class="tokoh-foto-kotak">
-      <img
-        src="/images/ketua-umum.webp"
-        alt="Ketua Umum Keris Pusaka Institute"
-        loading="lazy"
-      />
+      <!-- Kartu 2: Ketua Umum -->
+      <article class="tokoh-card">
+        <div class="tokoh-foto-kotak">
+          <img
+            src="/images/ketua-umum.webp"
+            alt="Amrul Faisal Hasibuan - Ketua Umum Keris Pusaka Institute"
+            loading="lazy"
+          />
+        </div>
+        <div class="tokoh-info">
+          <span class="tokoh-badge">KETUA UMUM</span>
+          <h2>Amrul Faisal Hasibuan</h2>
+          <p class="tokoh-role">Ketua Umum Keris Pusaka Institute</p>
+          <p class="tokoh-desc">
+            Melanjutkan amanah keilmuan dan pembinaan generasi penerus Perguruan Pencak Silat
+            Keris Pusaka Aliran Cimacan agar tetap berakar pada tradisi dan berprestasi.
+          </p>
+        </div>
+      </article>
     </div>
-    <div class="tokoh-info">
-      <span class="tokoh-badge">KETUA UMUM</span>
-      <h2>AMRUL FAISAL HASIBUAN</h2>
-      <p class="tokoh-role">Ketua Umum Keris Pusaka Institute</p>
-      <p class="tokoh-desc">
-        Melanjutkan amanah keilmuan dan pembinaan generasi penerus Perguruan Pencak Silat
-        Keris Pusaka Aliran Cimacan agar tetap berakar pada tradisi dan berprestasi.
-      </p>
-    </div>
-  </div>
-</div>
 
     <!-- Tujuan Perguruan -->
     <div class="tujuan-card">
@@ -177,7 +214,7 @@ const breadcrumbSchema = {
     </div>
   </section>
 
-  <!-- Nilai dan Filosofi -->
+  <!-- NILAI DAN FILOSOFI -->
   <section class="nilai-section">
     <div class="nilai-container">
       <div class="nilai-heading">
@@ -211,6 +248,27 @@ const breadcrumbSchema = {
         </article>
       </div>
 
+      <!-- Direktori Sub-Halaman Profil -->
+      <div class="subprofil-section">
+        <div class="subprofil-heading">
+          <span class="eyebrow">KELENGKAPAN PROFIL</span>
+          <h3>Pelajari Lebih Dalam Tentang Perguruan</h3>
+        </div>
+
+        <div class="subprofil-grid">
+          {subProfil.map((item) => (
+            <a href={item.url} class="subprofil-card">
+              <div class="subprofil-icon">{item.icon}</div>
+              <div class="subprofil-body">
+                <h4>{item.judul}</h4>
+                <p>{item.deskripsi}</p>
+              </div>
+              <span class="subprofil-arrow">→</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
       <!-- Navigasi Lanjutan -->
       <div class="profil-cta">
         <a href="/unit-latihan/" class="btn-primary">Lihat Jadwal &amp; Lokasi Latihan</a>
@@ -221,43 +279,100 @@ const breadcrumbSchema = {
 </Layout>
 
 <style>
+  /* HERO */
   .profil-hero {
     text-align: center;
-    padding: 75px 24px 60px;
+    padding: 40px 24px 56px;
     background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
     border-bottom: 1px solid #dcfce7;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
     color: #15803d;
     font-weight: 800;
     letter-spacing: 3px;
-    font-size: 13px;
+    font-size: 12.5px;
+    margin: 0;
   }
 
   .profil-hero h1 {
     color: #14532d;
     font-size: clamp(30px, 5vw, 46px);
     font-weight: 800;
-    margin: 16px 0;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .profil-hero p:last-child {
+  .hero-desc {
     color: #475569;
+    font-size: 16px;
     line-height: 1.8;
     max-width: 680px;
-    margin: auto;
+    margin: 0 auto 28px;
   }
 
+  .hero-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .hero-pill {
+    padding: 9px 17px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    color: #14532d;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+    transition: all 0.2s ease;
+  }
+
+  .hero-pill:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* BAGIAN UTAMA */
   .profil-section {
-    padding: 60px 24px;
+    padding: 56px 24px 64px;
     background: #ffffff;
   }
 
   .profil-container,
   .nilai-container {
     max-width: 1100px;
-    margin: auto;
+    margin: 0 auto;
   }
 
   .profil-container {
@@ -267,10 +382,12 @@ const breadcrumbSchema = {
   }
 
   .profil-card {
-    background: #f0fdf4;
+    background: linear-gradient(180deg, #f0fdf4 0%, #ffffff 100%);
     border: 1px solid #bbf7d0;
+    border-top: 4px solid #15803d;
     border-radius: 20px;
     padding: 32px;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.04);
   }
 
   .card-tag {
@@ -289,10 +406,12 @@ const breadcrumbSchema = {
     color: #14532d;
     margin: 0 0 16px;
     font-size: 24px;
+    font-weight: 800;
   }
 
   .profil-card p {
     color: #334155;
+    font-size: 15.5px;
     line-height: 1.8;
     margin: 0 0 14px;
   }
@@ -301,7 +420,7 @@ const breadcrumbSchema = {
     margin-bottom: 0;
   }
 
-  /* Banner Tanggal Peresmian */
+  /* BANNER TANGGAL PERESMIAN */
   .tanggal-peresmian {
     max-width: 1100px;
     margin: 32px auto 0;
@@ -336,116 +455,105 @@ const breadcrumbSchema = {
     line-height: 1.7;
   }
 
-  /* Kartu Ketua Umum */
-  /* Jajaran Pendiri & Pimpinan Perguruan */
-.tokoh-grid {
-  max-width: 1100px;
-  margin: 32px auto 0;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-.tokoh-card {
-  padding: 28px 26px;
-  background: #f8fafc;
-  border: 1.5px solid #bbf7d0;
-  border-radius: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.tokoh-foto-bulat {
-  width: 148px;
-  height: 148px;
-  border-radius: 50%;
-  overflow: hidden;
-  border: 3px solid #f59e0b;
-  outline: 3px solid #14532d;
-  background: #fefce8;
-  margin-bottom: 18px;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
-}
-
-.tokoh-foto-bulat img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: translate(-5%, -7%) scale(1.32);
-  display: block;
-}
-
-.tokoh-foto-kotak {
-  width: 196px;
-  height: 148px;
-  border-radius: 16px;
-  overflow: hidden;
-  border: 3px solid #f59e0b;
-  outline: 3px solid #14532d;
-  background: #14532d;
-  margin-bottom: 18px;
-  flex-shrink: 0;
-  box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
-}
-
-.tokoh-foto-kotak img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: top center;
-  display: block;
-}
-
-.tokoh-badge {
-  display: inline-block;
-  background: #14532d;
-  color: #fef3c7;
-  border: 1px solid #f59e0b;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  padding: 4px 12px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.tokoh-info h2 {
-  color: #14532d;
-  font-size: 21px;
-  margin: 0 0 4px;
-  line-height: 1.3;
-}
-
-.tokoh-role {
-  color: #15803d;
-  font-weight: 700;
-  font-size: 14px;
-  margin: 0 0 12px;
-}
-
-.tokoh-desc {
-  color: #475569;
-  line-height: 1.75;
-  font-size: 14.5px;
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .profil-container,
-  .tokoh-grid,
-  .tujuan-list {
-    grid-template-columns: 1fr;
-  }
-
-  .nilai-grid {
+  /* JAJARAN PENDIRI & PIMPINAN PERGURUAN */
+  .tokoh-grid {
+    max-width: 1100px;
+    margin: 32px auto 0;
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
-}
 
-  /* Tujuan Perguruan */
+  .tokoh-card {
+    padding: 30px 26px;
+    background: #f8fafc;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 22px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  .tokoh-foto-bulat {
+    width: 148px;
+    height: 148px;
+    border-radius: 50%;
+    overflow: hidden;
+    border: 3px solid #f59e0b;
+    outline: 3px solid #14532d;
+    background: #fefce8;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
+  }
+
+  .tokoh-foto-bulat img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: translate(-5%, -7%) scale(1.32);
+    display: block;
+  }
+
+  .tokoh-foto-kotak {
+    width: 196px;
+    height: 148px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 3px solid #f59e0b;
+    outline: 3px solid #14532d;
+    background: #14532d;
+    margin-bottom: 18px;
+    flex-shrink: 0;
+    box-shadow: 0 8px 20px rgba(20, 83, 45, 0.14);
+  }
+
+  .tokoh-foto-kotak img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+  }
+
+  .tokoh-badge {
+    display: inline-block;
+    background: #14532d;
+    color: #fef3c7;
+    border: 1px solid #f59e0b;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+
+  .tokoh-info h2 {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 4px;
+    line-height: 1.3;
+  }
+
+  .tokoh-role {
+    color: #15803d;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 0 12px;
+  }
+
+  .tokoh-desc {
+    color: #475569;
+    line-height: 1.75;
+    font-size: 14.5px;
+    margin: 0;
+  }
+
+  /* TUJUAN PERGURUAN */
   .tujuan-card {
     max-width: 1100px;
     margin: 32px auto 0;
@@ -458,6 +566,7 @@ const breadcrumbSchema = {
   .tujuan-heading h2 {
     color: #14532d;
     font-size: 24px;
+    font-weight: 800;
     margin: 0 0 20px;
   }
 
@@ -474,18 +583,20 @@ const breadcrumbSchema = {
     background: #ffffff;
     border: 1px solid #dcfce7;
     border-radius: 14px;
-    padding: 18px;
+    padding: 18px 20px;
     display: flex;
     align-items: flex-start;
     gap: 14px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.03);
   }
 
   .tujuan-num {
-    width: 30px;
-    height: 30px;
-    border-radius: 999px;
-    background: #15803d;
-    color: #ffffff;
+    width: 32px;
+    height: 32px;
+    border-radius: 10px;
+    background: #14532d;
+    color: #fde68a;
+    border: 1.5px solid #f59e0b;
     font-weight: 800;
     font-size: 14px;
     display: flex;
@@ -502,9 +613,9 @@ const breadcrumbSchema = {
     font-size: 15px;
   }
 
-  /* Nilai Section */
+  /* NILAI SECTION */
   .nilai-section {
-    padding: 65px 24px 80px;
+    padding: 64px 24px 85px;
     background: #f8fafc;
     border-top: 1px solid #e2e8f0;
   }
@@ -517,7 +628,8 @@ const breadcrumbSchema = {
   .nilai-heading h2 {
     color: #14532d;
     font-size: clamp(26px, 4vw, 36px);
-    margin: 12px 0 0;
+    font-weight: 800;
+    margin: 10px 0 0;
   }
 
   .nilai-grid {
@@ -531,21 +643,32 @@ const breadcrumbSchema = {
     border: 1px solid #e2e8f0;
     border-radius: 18px;
     padding: 24px;
-    transition: transform 0.2s, border-color 0.2s;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
   }
 
   .nilai-card:hover {
     transform: translateY(-4px);
     border-color: #86efac;
+    box-shadow: 0 12px 24px rgba(20, 83, 45, 0.06);
   }
 
   .nilai-icon {
-    font-size: 26px;
-    margin-bottom: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    margin-bottom: 14px;
   }
 
   .nilai-card h3 {
-    color: #15803d;
+    color: #14532d;
+    font-size: 18px;
+    font-weight: 800;
     margin: 0 0 8px;
   }
 
@@ -556,8 +679,92 @@ const breadcrumbSchema = {
     margin: 0;
   }
 
+  /* DIREKTORI SUB-HALAMAN PROFIL */
+  .subprofil-section {
+    margin-top: 52px;
+    padding-top: 44px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .subprofil-heading {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .subprofil-heading h3 {
+    color: #14532d;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 8px 0 0;
+  }
+
+  .subprofil-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+  }
+
+  .subprofil-card {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 18px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    text-decoration: none;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .subprofil-card:hover {
+    transform: translateY(-3px);
+    border-color: #f59e0b;
+    box-shadow: 0 10px 24px rgba(20, 83, 45, 0.07);
+  }
+
+  .subprofil-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .subprofil-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .subprofil-body h4 {
+    color: #14532d;
+    font-size: 16px;
+    font-weight: 800;
+    margin: 0 0 5px;
+  }
+
+  .subprofil-body p {
+    color: #64748b;
+    font-size: 13.5px;
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  .subprofil-arrow {
+    color: #15803d;
+    font-size: 18px;
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* CTA BAWAH */
   .profil-cta {
-    margin-top: 44px;
+    margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -572,6 +779,7 @@ const breadcrumbSchema = {
     font-weight: 700;
     font-size: 14.5px;
     text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .btn-primary {
@@ -593,15 +801,12 @@ const breadcrumbSchema = {
     background: #dcfce7;
   }
 
-  @media (max-width: 768px) {
+  @media (max-width: 820px) {
     .profil-container,
-    .pimpinan-card,
-    .tujuan-list {
+    .tokoh-grid,
+    .tujuan-list,
+    .subprofil-grid {
       grid-template-columns: 1fr;
-    }
-
-    .pimpinan-foto {
-      max-width: 300px;
     }
 
     .nilai-grid {
@@ -609,9 +814,32 @@ const breadcrumbSchema = {
     }
   }
 
-  @media (max-width: 480px) {
+  @media (max-width: 520px) {
+    .profil-hero {
+      padding: 32px 16px 40px;
+    }
+
+    .profil-section {
+      padding: 40px 16px 48px;
+    }
+
+    .profil-card,
+    .tujuan-card {
+      padding: 24px 20px;
+    }
+
+    .nilai-section {
+      padding: 48px 16px 64px;
+    }
+
     .nilai-grid {
       grid-template-columns: 1fr;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+      width: 100%;
+      text-align: center;
     }
   }
 </style>

@@ -1,4 +1,3 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
 
@@ -6,7 +5,8 @@ const albums = [
   {
     title: "Penampilan Hari Guru Nasional - SMP N 5 PS. Tuan",
     category: "Penampilan",
-    description: "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 5 Percut Sei Tuan.",
+    description:
+      "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 5 Percut Sei Tuan.",
     cover: "/images/galeri/hari-guru-2026-smpn-5-ps-tuan/foto-01.webp",
     jumlah: "7 Foto",
     photos: [
@@ -22,7 +22,8 @@ const albums = [
   {
     title: "Penampilan Hari Guru Nasional - SMP N 23 Medan",
     category: "Penampilan",
-    description: "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 23 Medan.",
+    description:
+      "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 23 Medan.",
     cover: "/images/galeri/hari-guru-2026-smpn-23-medan/foto-01.webp",
     jumlah: "10 Foto",
     photos: [
@@ -41,7 +42,8 @@ const albums = [
   {
     title: "Penampilan Hari Guru Nasional - SMP N 28 Medan",
     category: "Penampilan",
-    description: "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 28 Medan.",
+    description:
+      "Dokumentasi penampilan pencak silat Keris Pusaka Institute dalam rangka Hari Guru Nasional 25 November 2026 di SMP N 28 Medan.",
     cover: "/images/galeri/hari-guru-2026-smpn-28-medan/foto-01.webp",
     jumlah: "9 Foto",
     photos: [
@@ -58,7 +60,7 @@ const albums = [
   },
   {
     title: "Try Out 18 Oktober 2026",
-    category: "LATIHAN",
+    category: "Latihan",
     description: "Dokumentasi kegiatan try out anggota Keris Pusaka Institute.",
     cover: "/images/galeri/try-out-18-10-2026/foto-03.webp",
     jumlah: "5 Foto",
@@ -134,7 +136,8 @@ const albums = [
   {
     title: "Tasyakuran Pencapaian Prestasi Murid Keris Pusaka Institute",
     category: "Tasyakuran",
-    description: "Dokumentasi Keris Pusaka Institute mengadakan tasyakuran atas keberhasilan atau prestasi dari murid Keris Pusaka Institute.",
+    description:
+      "Dokumentasi Keris Pusaka Institute mengadakan tasyakuran atas keberhasilan atau prestasi dari murid Keris Pusaka Institute.",
     cover: "/images/galeri/tasyakuran-pencapaian-prestasi-murid/foto-01.webp",
     jumlah: "15 Foto",
     photos: [
@@ -157,173 +160,661 @@ const albums = [
   },
 ];
 
+// Otomatis mengambil daftar kategori unik (normalisasi kapitalisasi)
+const normalizeCat = (cat: string) =>
+  cat.toLowerCase() === "ppsi"
+    ? "PPSI"
+    : cat.charAt(0).toUpperCase() + cat.slice(1).toLowerCase();
+
+const categories = ["Semua", ...new Set(albums.map((a) => normalizeCat(a.category)))];
+const totalFoto = albums.reduce((sum, a) => sum + a.photos.length, 0);
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    {
+      "@type": "ListItem",
+      position: 1,
+      name: "Beranda",
+      item: "https://kerispusakainstitute.com/",
+    },
+    {
+      "@type": "ListItem",
+      position: 2,
+      name: "Galeri Kegiatan",
+      item: "https://kerispusakainstitute.com/galeri/",
+    },
+  ],
+};
 ---
 
-<Layout title="Galeri | Keris Pusaka Institute">
-  <section class="galeri-hero">
-    <p class="eyebrow">DOKUMENTASI PERGURUAN</p>
-    <h1>Galeri Keris Pusaka Institute</h1>
-    <p>
-      Mengabadikan perjalanan, kegiatan latihan, dan kebersamaan
-      keluarga besar Keris Pusaka Institute.
-    </p>
-  </section>
+<Layout
+  title="Galeri Kegiatan & Dokumentasi | Keris Pusaka Institute"
+  description="Dokumentasi foto kegiatan latihan rutin, penampilan seni pencak silat, kejuaraan Sumut Open, dan kebersamaan keluarga besar Keris Pusaka Institute."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <section class="galeri-section">
-    <div class="album-grid">
-      {albums.map((album, index) => (
-        <article class="album-card">
-          <div class="album-cover">
-            <img src={album.cover} alt={album.title} loading="lazy" />
-            <span class="photo-count">{album.jumlah}</span>
+  <main class="galeri-page">
+    <!-- HERO -->
+    <section class="galeri-hero">
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Galeri</span>
+        </nav>
+
+        <p class="eyebrow">DOKUMENTASI PERGURUAN</p>
+        <h1>Galeri <span>Keris Pusaka Institute</span></h1>
+        <p class="hero-desc">
+          Mengabadikan perjalanan, kegiatan latihan, penampilan seni pencak silat,
+          serta kebersamaan keluarga besar Keris Pusaka Institute.
+        </p>
+
+        <!-- Ringkasan Statistik Galeri -->
+        <div class="galeri-stats">
+          <div class="stat-pill">
+            <strong>{albums.length}</strong>
+            <span>Album Kegiatan</span>
           </div>
-
-          <div class="album-content">
-            <h2>{album.title}</h2>
-            <p>{album.description}</p>
-            <button
-                class="album-button"
-                data-album={`album-${index}`}
-            >
-                Lihat Album →
-            </button>
+          <div class="stat-pill">
+            <strong>{totalFoto}</strong>
+            <span>Foto Dokumentasi</span>
           </div>
-        </article>
-      
-      ))}
-    </div>
-
-    {albums.map((album, index) => (
-      <dialog id={`album-${index}`} class="album-dialog">
-        <div class="dialog-header">
-          <h2>{album.title}</h2>
-          <button
-            class="close-button"
-            aria-label="Tutup album"
-          >
-            ✕
-          </button>
+          <div class="stat-pill">
+            <strong>{categories.length - 1}</strong>
+            <span>Kategori Acara</span>
+          </div>
         </div>
+      </div>
+    </section>
 
-        
-<div class="photo-grid">
-  {album.photos.map((photo, photoIndex) => (
-    <img
-      src={photo}
-      alt={`${album.title} foto ${photoIndex + 1}`}
-      loading="lazy"
-    />
-  ))}
-</div>
+    <!-- KONTEN ALBUM -->
+    <section class="galeri-section">
+      <!-- Bar Filter Kategori -->
+      <div class="filter-bar" role="tablist" aria-label="Filter kategori galeri">
+        {categories.map((cat, idx) => (
+          <button
+            type="button"
+            class={`filter-btn ${idx === 0 ? "active" : ""}`}
+            data-filter={cat}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
 
-      </dialog>
-    ))}
-  </section>
+      <!-- Grid Kartu Album -->
+      <div class="album-grid">
+        {albums.map((album, index) => {
+          const kategoriRapi = normalizeCat(album.category);
+          return (
+            <article class="album-card" data-category={kategoriRapi}>
+              <div class="album-cover" data-album={`album-${index}`}>
+                <img src={album.cover} alt={album.title} loading="lazy" />
+                <span class="category-badge">{kategoriRapi}</span>
+                <span class="photo-count">📷 {album.jumlah}</span>
+              </div>
 
-<div id="photo-lightbox" class="photo-lightbox">
-  <button id="lightbox-close" class="lightbox-close" aria-label="Tutup foto">
-    ✕
-  </button>
+              <div class="album-content">
+                <h2>{album.title}</h2>
+                <p>{album.description}</p>
+                <button
+                  type="button"
+                  class="album-button"
+                  data-album={`album-${index}`}
+                >
+                  Lihat Album ({album.photos.length} Foto) →
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
-  <button id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Foto sebelumnya">
-    ❮
-  </button>
+      <!-- Dialog Modal Per Album -->
+      {albums.map((album, index) => {
+        const kategoriRapi = normalizeCat(album.category);
+        return (
+          <dialog id={`album-${index}`} class="album-dialog">
+            <div class="dialog-header">
+              <div>
+                <span class="dialog-cat">{kategoriRapi} • {album.jumlah}</span>
+                <h2>{album.title}</h2>
+              </div>
+              <button
+                type="button"
+                class="close-button"
+                aria-label="Tutup album"
+              >
+                ✕
+              </button>
+            </div>
 
-  <img id="lightbox-image" src="" alt="Foto galeri" />
+            <p class="dialog-desc">{album.description}</p>
+            <p class="dialog-hint">💡 Klik salah satu foto untuk memperbesar layar penuh</p>
 
-  <button id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Foto berikutnya">
-    ❯
-  </button>
-</div>
+            <div class="photo-grid">
+              {album.photos.map((photo, photoIndex) => (
+                <button
+                  type="button"
+                  class="photo-thumb"
+                  data-index={photoIndex}
+                  aria-label={`Perbesar ${album.title} foto ${photoIndex + 1}`}
+                >
+                  <img
+                    src={photo}
+                    alt={`${album.title} foto ${photoIndex + 1}`}
+                    loading="lazy"
+                  />
+                  <span class="zoom-badge">🔍</span>
+                </button>
+              ))}
+            </div>
+          </dialog>
+        );
+      })}
+    </section>
 
+    <!-- Lightbox Layar Penuh (Dipindahkan otomatis ke dalam dialog aktif saat dibuka) -->
+    <div id="photo-lightbox" class="photo-lightbox" aria-hidden="true">
+      <div class="lightbox-topbar">
+        <span id="lightbox-counter" class="lightbox-counter">1 / 1</span>
+        <button id="lightbox-close" type="button" class="lightbox-close" aria-label="Tutup foto">
+          ✕
+        </button>
+      </div>
+
+      <button id="lightbox-prev" type="button" class="lightbox-nav lightbox-prev" aria-label="Foto sebelumnya">
+        ❮
+      </button>
+
+      <img id="lightbox-image" src="" alt="Foto galeri" />
+
+      <button id="lightbox-next" type="button" class="lightbox-nav lightbox-next" aria-label="Foto berikutnya">
+        ❯
+      </button>
+    </div>
+  </main>
 </Layout>
 
-
 <style>
-  .galeri-hero {
-    padding: 80px 24px 60px;
-    text-align: center;
+  .galeri-page {
     background: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 85px;
+  }
+
+  /* HERO */
+  .galeri-hero {
+    padding: 40px 24px 52px;
+    text-align: center;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
     color: #15803d;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 3px;
-    font-size: 14px;
+    font-size: 12.5px;
+    margin: 0;
   }
 
   .galeri-hero h1 {
     color: #14532d;
-    font-size: clamp(30px, 5vw, 48px);
-    font-weight: bold;
-    margin: 20px 0;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .galeri-hero p:last-child {
-    max-width: 700px;
-    margin: auto;
-    color: #64748b;
+  .galeri-hero h1 span {
+    color: #15803d;
+  }
+
+  .hero-desc {
+    max-width: 680px;
+    margin: 0 auto 28px;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
-  .galeri-section {
-    max-width: 1200px;
-    margin: auto;
-    padding: 60px 24px 80px;
+  .galeri-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
+  .stat-pill {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 12px 20px;
+    min-width: 145px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+  }
+
+  .stat-pill strong {
+    display: block;
+    color: #14532d;
+    font-size: 22px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .stat-pill span {
+    display: block;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  /* SECTION & FILTER */
+  .galeri-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 34px;
+  }
+
+  .filter-btn {
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #334155;
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .filter-btn:hover {
+    border-color: #15803d;
+    color: #15803d;
+  }
+
+  .filter-btn.active {
+    background: #14532d;
+    border-color: #14532d;
+    color: #fde68a;
+    box-shadow: 0 6px 14px rgba(20, 83, 45, 0.16);
+  }
+
+  /* GRID KARTU ALBUM */
   .album-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+    gap: 26px;
   }
 
   .album-card {
+    display: flex;
+    flex-direction: column;
     overflow: hidden;
-    border: 1px solid #bbf7d0;
-    border-radius: 18px;
-    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+  }
+
+  .album-card.is-hidden {
+    display: none;
+  }
+
+  .album-card:hover {
+    transform: translateY(-4px);
+    border-color: #86efac;
+    box-shadow: 0 16px 32px rgba(20, 83, 45, 0.09);
   }
 
   .album-cover {
     position: relative;
     height: 230px;
     background: #dcfce7;
+    overflow: hidden;
+    cursor: pointer;
   }
 
   .album-cover img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    transition: transform 0.35s ease;
+  }
+
+  .album-card:hover .album-cover img {
+    transform: scale(1.05);
+  }
+
+  .category-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    padding: 5px 12px;
+    background: rgba(20, 83, 45, 0.92);
+    color: #fde68a;
+    border: 1px solid rgba(245, 158, 11, 0.6);
+    border-radius: 999px;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
   }
 
   .photo-count {
     position: absolute;
     bottom: 12px;
     right: 12px;
-    padding: 7px 12px;
-    background: #14532d;
-    color: white;
-    border-radius: 8px;
-    font-size: 13px;
+    padding: 6px 12px;
+    background: rgba(15, 23, 42, 0.82);
+    color: #ffffff;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    backdrop-filter: blur(4px);
   }
 
   .album-content {
     padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
   }
 
   .album-content h2 {
-    color: #166534;
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    color: #14532d;
+    font-size: 19px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.4;
   }
 
   .album-content p {
-    color: #64748b;
+    color: #475569;
     font-size: 14px;
-    line-height: 1.8;
+    line-height: 1.75;
+    margin: 0 0 20px;
+    flex: 1;
+  }
+
+  .album-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 12px 18px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .album-button:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* DIALOG MODAL ALBUM */
+  .album-dialog {
+    width: min(940px, 92%);
+    max-height: 88vh;
+    padding: 28px;
+    border: 1px solid #dcfce7;
+    border-top: 4px solid #f59e0b;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #14532d;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    overflow-y: auto;
+  }
+
+  .album-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.78);
+    backdrop-filter: blur(4px);
+  }
+
+  .dialog-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 10px;
+  }
+
+  .dialog-cat {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+  }
+
+  .dialog-header h2 {
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 800;
+    margin: 0;
+    line-height: 1.3;
+  }
+
+  .close-button {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .close-button:hover {
+    background: #dc2626;
+    color: #ffffff;
+  }
+
+  .dialog-desc {
+    color: #475569;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0 0 12px;
+  }
+
+  .dialog-hint {
+    display: inline-block;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #15803d;
+    background: #f0fdf4;
+    padding: 6px 12px;
+    border-radius: 8px;
+    margin: 0 0 18px;
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+  }
+
+  .photo-thumb {
+    position: relative;
+    padding: 0;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f1f5f9;
+    cursor: pointer;
+    display: block;
+  }
+
+  .photo-thumb img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.25s ease;
+  }
+
+  .photo-thumb:hover img {
+    transform: scale(1.04);
+  }
+
+  .zoom-badge {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: rgba(15, 23, 42, 0.72);
+    color: #ffffff;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .photo-thumb:hover .zoom-badge {
+    opacity: 1;
+  }
+
+  /* LIGHTBOX LAYAR PENUH */
+  .photo-lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    background: rgba(2, 6, 23, 0.96);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+
+  .photo-lightbox.active {
+    display: flex;
+  }
+
+  .lightbox-topbar {
+    position: fixed;
+    top: 20px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .lightbox-counter {
+    background: rgba(255, 255, 255, 0.14);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+  }
+
+  .photo-lightbox img {
+    max-width: 86%;
+    max-height: 82vh;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+  }
+
+  .lightbox-close {
+    background: #dc2626;
+    color: #ffffff;
+    border: none;
+    border-radius: 50%;
+    width: 42px;
+    height: 42px;
+    font-size: 20px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+
+  .lightbox-nav {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    font-size: 26px;
+    padding: 12px 16px;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+  }
+
+  .lightbox-nav:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .lightbox-prev {
+    left: 18px;
+  }
+
+  .lightbox-next {
+    right: 18px;
   }
 
   @media (max-width: 900px) {
@@ -333,249 +824,159 @@ const albums = [
   }
 
   @media (max-width: 600px) {
+    .galeri-hero {
+      padding: 32px 16px 40px;
+    }
+
+    .galeri-section {
+      padding: 32px 16px 0;
+    }
+
     .album-grid {
       grid-template-columns: 1fr;
     }
 
-    .galeri-hero {
-      padding: 60px 20px 45px;
+    .photo-grid {
+      grid-template-columns: repeat(2, 1fr);
     }
 
-    .galeri-section {
-      padding: 40px 20px 60px;
+    .photo-thumb img {
+      height: 150px;
+    }
+
+    .album-dialog {
+      padding: 18px;
+    }
+
+    .photo-lightbox img {
+      max-width: 94%;
+    }
+
+    .lightbox-nav {
+      font-size: 20px;
+      padding: 10px 12px;
     }
   }
-
-.album-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  margin-top: 12px;
-  background: #15803d;
-  color: white;
-  border: none;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.2s ease;
-}
-
-.album-button:hover {
-  background: #166534;
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(21, 128, 61, 0.2);
-}
-
-.album-dialog {
-  width: min(900px, 90%);
-  max-height: 85vh;
-  padding: 24px;
-  border: none;
-  border-radius: 20px;
-  background: #ffffff;
-  color: #14532d;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
-}
-
-.album-dialog::backdrop {
-  background: rgba(0, 0, 0, 0.7);
-  backdrop-filter: blur(4px);
-}
-
-.dialog-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 15px;
-  margin-bottom: 20px;
-}
-
-.dialog-header h2 {
-  font-size: 24px;
-  margin: 0;
-}
-
-.close-button {
-  border: none;
-  background: #dc2626;
-  color: white;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  font-size: 20px;
-  cursor: pointer;
-}
-
-.photo-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-}
-
-.photo-grid img {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  border-radius: 12px;
-}
-
-@media (max-width: 600px) {
-  .photo-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .photo-grid img {
-    height: 150px;
-  }
-
-  .album-dialog {
-    padding: 16px;
-  }
-}
-
-.photo-lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  z-index: 9999;
-  background: rgba(0, 0, 0, 0.95);
-  align-items: center;
-  justify-content: center;
-}
-
-.photo-lightbox.active {
-  display: flex;
-}
-
-.photo-lightbox img {
-  max-width: 85%;
-  max-height: 85vh;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-.lightbox-close {
-  position: absolute;
-  top: 25px;
-  right: 30px;
-  background: #dc2626;
-  color: white;
-  border: none;
-  border-radius: 50%;
-  width: 45px;
-  height: 45px;
-  font-size: 24px;
-  cursor: pointer;
-}
-
-.lightbox-nav {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border: none;
-  font-size: 35px;
-  padding: 15px;
-  cursor: pointer;
-  border-radius: 10px;
-}
-
-.lightbox-prev {
-  left: 20px;
-}
-
-.lightbox-next {
-  right: 20px;
-}
-
-@media (max-width: 600px) {
-  .photo-lightbox img {
-    max-width: 95%;
-  }
-
-  .lightbox-nav {
-    font-size: 25px;
-    padding: 10px;
-  }
-}
-
 </style>
 
 <script>
-  document.querySelectorAll<HTMLButtonElement>(".album-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const albumId = button.dataset.album;
-      const dialog = albumId
-        ? document.getElementById(albumId) as HTMLDialogElement | null
-        : null;
+  // 1. Filter Kategori Album
+  const filterBtns = document.querySelectorAll<HTMLButtonElement>(".filter-btn");
+  const albumCards = document.querySelectorAll<HTMLElement>(".album-card");
 
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const selected = btn.dataset.filter || "Semua";
+
+      filterBtns.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      albumCards.forEach((card) => {
+        const cardCat = card.dataset.category || "";
+        if (selected === "Semua" || cardCat === selected) {
+          card.classList.remove("is-hidden");
+        } else {
+          card.classList.add("is-hidden");
+        }
+      });
+    });
+  });
+
+  // 2. Buka & Tutup Dialog Album (dari tombol maupun klik sampul)
+  document.querySelectorAll<HTMLElement>("[data-album]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const albumId = trigger.dataset.album;
+      const dialog = albumId
+        ? (document.getElementById(albumId) as HTMLDialogElement | null)
+        : null;
       dialog?.showModal();
     });
   });
 
-  document.querySelectorAll<HTMLButtonElement>(".close-button").forEach((button) => {
-    button.addEventListener("click", () => {
-      const dialog = button.closest("dialog") as HTMLDialogElement | null;
-      dialog?.close();
+  document.querySelectorAll<HTMLDialogElement>(".album-dialog").forEach((dialog) => {
+    dialog.querySelector(".close-button")?.addEventListener("click", () => {
+      dialog.close();
+    });
+
+    // Tutup jika klik area gelap di luar kotak dialog
+    dialog.addEventListener("click", (e) => {
+      if (e.target === dialog) {
+        dialog.close();
+      }
     });
   });
-  
-</script>
 
-<script>
+  // 3. Lightbox Layar Penuh (Dipasang ke dalam dialog aktif agar tampil di atas top-layer)
   const lightbox = document.getElementById("photo-lightbox");
-  const lightboxImage = document.getElementById("lightbox-image") as HTMLImageElement;
-  const lightboxClose = document.getElementById("lightbox-close") as HTMLButtonElement;
-  const lightboxPrev = document.getElementById("lightbox-prev") as HTMLButtonElement;
-  const lightboxNext = document.getElementById("lightbox-next") as HTMLButtonElement;
+  const lightboxImage = document.getElementById("lightbox-image") as HTMLImageElement | null;
+  const lightboxCounter = document.getElementById("lightbox-counter");
+  const lightboxClose = document.getElementById("lightbox-close") as HTMLButtonElement | null;
+  const lightboxPrev = document.getElementById("lightbox-prev") as HTMLButtonElement | null;
+  const lightboxNext = document.getElementById("lightbox-next") as HTMLButtonElement | null;
 
-  let currentPhotos: string[] = [];
+  let currentPhotos: { src: string; alt: string }[] = [];
   let currentPhotoIndex = 0;
 
   function showLightboxPhoto() {
     if (!lightboxImage || currentPhotos.length === 0) return;
-    lightboxImage.src = currentPhotos[currentPhotoIndex];
+    const item = currentPhotos[currentPhotoIndex];
+    lightboxImage.src = item.src;
+    lightboxImage.alt = item.alt;
+    if (lightboxCounter) {
+      lightboxCounter.textContent = `${currentPhotoIndex + 1} / ${currentPhotos.length}`;
+    }
   }
 
-  document.querySelectorAll<HTMLImageElement>(".photo-grid img").forEach((img) => {
-    img.addEventListener("click", () => {
-      const grid = img.closest(".photo-grid");
+  function closeLightbox() {
+    if (!lightbox) return;
+    lightbox.classList.remove("active");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.querySelector(".galeri-page")?.appendChild(lightbox);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>(".photo-thumb").forEach((thumb) => {
+    thumb.addEventListener("click", () => {
+      const dialog = thumb.closest("dialog");
+      const grid = thumb.closest(".photo-grid");
       if (!grid || !lightbox) return;
 
-      const photos = Array.from(
-        grid.querySelectorAll<HTMLImageElement>("img")
-      );
+      const imgs = Array.from(grid.querySelectorAll<HTMLImageElement>("img"));
+      currentPhotos = imgs.map((img) => ({ src: img.src, alt: img.alt }));
+      currentPhotoIndex = Number(thumb.dataset.index || 0);
 
-      currentPhotos = photos.map((photo) => photo.src);
-      currentPhotoIndex = photos.indexOf(img);
+      // Pindahkan lightbox ke dalam dialog yang terbuka agar tidak tertutup modal
+      if (dialog) {
+        dialog.appendChild(lightbox);
+      }
 
       showLightboxPhoto();
       lightbox.classList.add("active");
+      lightbox.setAttribute("aria-hidden", "false");
     });
   });
 
-  lightboxClose?.addEventListener("click", () => {
-    lightbox?.classList.remove("active");
+  lightboxClose?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    closeLightbox();
   });
 
-  lightboxPrev?.addEventListener("click", () => {
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) {
+      closeLightbox();
+    }
+  });
+
+  lightboxPrev?.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (currentPhotos.length === 0) return;
-
-    currentPhotoIndex =
-      (currentPhotoIndex - 1 + currentPhotos.length) % currentPhotos.length;
-
+    currentPhotoIndex = (currentPhotoIndex - 1 + currentPhotos.length) % currentPhotos.length;
     showLightboxPhoto();
   });
 
-  lightboxNext?.addEventListener("click", () => {
+  lightboxNext?.addEventListener("click", (e) => {
+    e.stopPropagation();
     if (currentPhotos.length === 0) return;
-
-    currentPhotoIndex =
-      (currentPhotoIndex + 1) % currentPhotos.length;
-
+    currentPhotoIndex = (currentPhotoIndex + 1) % currentPhotos.length;
     showLightboxPhoto();
   });
 
@@ -583,9 +984,9 @@ const albums = [
     if (!lightbox?.classList.contains("active")) return;
 
     if (event.key === "Escape") {
-      lightbox.classList.remove("active");
+      event.preventDefault();
+      closeLightbox();
     }
-
     if (event.key === "ArrowLeft") lightboxPrev?.click();
     if (event.key === "ArrowRight") lightboxNext?.click();
   });

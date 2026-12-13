@@ -1,250 +1,533 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
 
 const programs = [
   {
     number: "01",
+    icon: "💪",
+    tag: "FONDASI FISIK",
     title: "Latihan Fisik & Teknik",
     description:
       "Pembinaan kondisi fisik, kekuatan, kelenturan, kecepatan, dan penguasaan teknik dasar pencak silat.",
   },
   {
     number: "02",
+    icon: "🛡️",
+    tag: "BELADIRI PRAKTIS",
     title: "Olahraga Beladiri Pencak Silat",
     description:
       "Pembelajaran dan latihan keterampilan pencak silat sebagai olahraga beladiri untuk membentuk kemampuan dan kesiapan diri.",
   },
   {
     number: "03",
+    icon: "🏆",
+    tag: "KOMPETISI IPSI",
     title: "Olahraga Prestasi",
     description:
       "Pembinaan atlet untuk mengembangkan kemampuan, mental bertanding, sportivitas, dan prestasi dalam kompetisi pencak silat.",
   },
   {
     number: "04",
+    icon: "🥋",
+    tag: "KATEGORI TGR",
     title: "Seni Tunggal, Ganda, Regu",
     description:
       "Latihan seni pencak silat melalui penampilan tunggal, berpasangan, dan beregu dengan memperhatikan teknik serta kekompakan.",
   },
   {
     number: "05",
+    icon: "🏛️",
+    tag: "WARISAN BUDAYA",
     title: "Seni Tradisi",
     description:
       "Pembelajaran dan pelestarian seni tradisional pencak silat sebagai bagian dari warisan budaya bangsa.",
   },
 ];
+
+const jalurPembinaan = [
+  {
+    judul: "Unit Latihan Umum",
+    keterangan: "Terbuka untuk anak-anak, remaja, hingga dewasa yang ingin berlatih pencak silat secara rutin di unit latihan perguruan.",
+  },
+  {
+    judul: "Ekstrakurikuler Sekolah",
+    keterangan: "Program pembinaan resmi di lingkungan sekolah (SD, SMP, SMA/SMK) untuk membentuk karakter pelajar serta menjaring bibit atlet.",
+  },
+  {
+    judul: "Pemusatan Latihan Atlet",
+    keterangan: "Persiapan intensif bagi pesilat terpilih menghadapi kejuaraan tingkat kota, provinsi (POPKOT, O2SN), hingga nasional.",
+  },
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://kerispusakainstitute.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Program Perguruan",
+      "item": "https://kerispusakainstitute.com/program/"
+    }
+  ]
+};
 ---
 
-<Layout title="Program Perguruan | Keris Pusaka Institute">
-  <section class="program-hero">
-    <p class="eyebrow">PROGRAM PERGURUAN</p>
-    <h1>Program Pembinaan <span>Pencak Silat</span></h1>
-    <p class="hero-description">
-      Beragam program latihan dan pembinaan untuk mengembangkan
-      kemampuan, karakter, serta prestasi anggota Keris Pusaka Institute.
-    </p>
-  </section>
+<Layout
+  title="Program Pembinaan & Latihan | Keris Pusaka Institute"
+  description="Program pembinaan dan latihan pencak silat Keris Pusaka Institute meliputi latihan fisik & teknik, olahraga beladiri, olahraga prestasi, seni TGR, dan seni tradisi."
+>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-  <section class="program-section">
-    <div class="section-heading">
-      <p>PEMBINAAN ANGGOTA</p>
-      <h2>Program Latihan</h2>
-    </div>
+  <main class="program-page">
+    <!-- HERO -->
+    <section class="program-hero">
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Program Perguruan</span>
+        </nav>
 
-    <div class="program-grid">
-      {programs.map((program) => (
-        <article class="program-card">
-          <span class="program-number">{program.number}</span>
-          <div class="program-icon">✦</div>
-          <h3>{program.title}</h3>
-          <p>{program.description}</p>
-        </article>
-      ))}
-    </div>
-  </section>
+        <p class="eyebrow">PROGRAM PERGURUAN</p>
+        <h1>Program Pembinaan <span>Pencak Silat</span></h1>
+        <p class="hero-description">
+          Beragam program latihan dan pembinaan untuk mengembangkan
+          kemampuan, karakter, serta prestasi anggota Keris Pusaka Institute.
+        </p>
+      </div>
+    </section>
 
-  <section class="program-cta">
-    <h2>Siap Bergabung dengan Keris Pusaka Institute?</h2>
-    <p>
-      Kenali unit latihan terdekat dan temukan tempat untuk belajar
-      serta mengembangkan kemampuan pencak silat.
-    </p>
-    <a href="/unit-latihan/" class="cta-button">
-      Lihat Unit Latihan →
-    </a>
-  </section>
+    <!-- DAFTAR 5 PROGRAM UTAMA -->
+    <section class="program-section">
+      <div class="section-heading">
+        <p>PEMBINAAN ANGGOTA</p>
+        <h2>Program Latihan Utama</h2>
+      </div>
+
+      <div class="program-grid">
+        {programs.map((program) => (
+          <article class="program-card">
+            <div class="card-header">
+              <div class="program-icon">{program.icon}</div>
+              <span class="program-number">{program.number}</span>
+            </div>
+
+            <span class="program-tag">{program.tag}</span>
+            <h3>{program.title}</h3>
+            <p>{program.description}</p>
+          </article>
+        ))}
+      </div>
+
+      <!-- JALUR PEMBINAAN -->
+      <div class="jalur-box">
+        <div class="jalur-heading">
+          <span>WADAH KEGIATAN</span>
+          <h2>Jalur Pembinaan Peserta</h2>
+        </div>
+
+        <div class="jalur-grid">
+          {jalurPembinaan.map((jalur, idx) => (
+            <div class="jalur-item">
+              <span class="jalur-step">0{idx + 1}</span>
+              <div>
+                <h3>{jalur.judul}</h3>
+                <p>{jalur.keterangan}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <!-- CTA BANNER -->
+      <div class="program-cta">
+        <span class="cta-eyebrow">PENDAFTARAN &amp; JADWAL</span>
+        <h2>Siap Bergabung dengan Keris Pusaka Institute?</h2>
+        <p>
+          Kenali unit latihan terdekat dan temukan tempat untuk belajar
+          serta mengembangkan kemampuan pencak silat.
+        </p>
+        <div class="cta-actions">
+          <a href="/unit-latihan/" class="cta-button">
+            Lihat Unit Latihan →
+          </a>
+          <a href="/kontak/" class="cta-button-outline">
+            Hubungi Pengurus
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
 
 <style>
-  .program-hero {
-    padding: 80px 24px 65px;
-    text-align: center;
+  .program-page {
     background: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 85px;
+  }
+
+  /* HERO */
+  .program-hero {
+    padding: 40px 24px 56px;
+    text-align: center;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
     color: #15803d;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 3px;
-    font-size: 14px;
+    font-size: 12.5px;
+    margin: 0;
   }
 
   .program-hero h1 {
     color: #14532d;
-    font-size: clamp(32px, 5vw, 52px);
-    font-weight: bold;
-    margin: 20px 0;
+    font-size: clamp(30px, 5vw, 48px);
+    font-weight: 800;
+    margin: 12px 0 16px;
+    line-height: 1.2;
   }
 
   .program-hero h1 span {
-    color: #16a34a;
+    color: #15803d;
   }
 
   .hero-description {
-    max-width: 700px;
+    max-width: 680px;
     margin: 0 auto;
-    color: #64748b;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
+  /* SECTION PROGRAM */
   .program-section {
-    padding: 60px 24px;
-    max-width: 1200px;
-    margin: auto;
+    padding: 52px 24px 0;
+    max-width: 1140px;
+    margin: 0 auto;
   }
 
   .section-heading {
     text-align: center;
-    margin-bottom: 40px;
+    margin-bottom: 36px;
   }
 
   .section-heading p {
     color: #15803d;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    font-size: 12.5px;
+    margin: 0;
   }
 
   .section-heading h2 {
     color: #14532d;
-    font-size: 32px;
-    font-weight: bold;
-    margin-top: 10px;
+    font-size: clamp(26px, 4vw, 34px);
+    font-weight: 800;
+    margin: 8px 0 0;
   }
 
+  /* FLEX GRID SIMETRIS UNTUK 5 KARTU */
   .program-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 24px;
   }
 
   .program-card {
-    position: relative;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 18px;
+    flex: 1 1 310px;
+    max-width: 356px;
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-top: 4px solid #15803d;
+    border-radius: 20px;
     padding: 28px;
-    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.04);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .program-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 25px rgba(21, 128, 61, 0.10);
+    transform: translateY(-4px);
+    border-color: #86efac;
+    border-top-color: #f59e0b;
+    box-shadow: 0 14px 28px rgba(20, 83, 45, 0.09);
   }
 
-  .program-number {
-    position: absolute;
-    top: 20px;
-    right: 22px;
-    color: #bbf7d0;
-    font-size: 30px;
-    font-weight: bold;
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
   }
 
   .program-icon {
     width: 48px;
     height: 48px;
-    display: grid;
-    place-items: center;
-    background: #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 13px;
+    font-size: 22px;
+  }
+
+  .program-number {
+    color: #cbd5e1;
+    font-size: 26px;
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .program-tag {
+    display: inline-block;
+    align-self: flex-start;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
     color: #15803d;
-    border-radius: 12px;
-    font-size: 24px;
-    margin-bottom: 22px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
   }
 
   .program-card h3 {
-    color: #166534;
+    color: #14532d;
     font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 12px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.35;
   }
 
   .program-card p {
-    color: #64748b;
-    line-height: 1.8;
-    font-size: 15px;
+    color: #475569;
+    line-height: 1.75;
+    font-size: 14.5px;
+    margin: 0;
   }
 
-  .program-cta {
-    margin: 20px 24px 60px;
-    padding: 50px 24px;
-    text-align: center;
-    background: #14532d;
+  /* JALUR PEMBINAAN */
+  .jalur-box {
+    margin-top: 52px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
     border-radius: 22px;
+    padding: 34px 32px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  .jalur-heading {
+    text-align: center;
+    margin-bottom: 26px;
+  }
+
+  .jalur-heading span {
+    display: block;
+    color: #15803d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 6px;
+  }
+
+  .jalur-heading h2 {
+    color: #14532d;
+    font-size: 24px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .jalur-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .jalur-item {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .jalur-step {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: #14532d;
+    color: #fde68a;
+    border: 1.5px solid #f59e0b;
+    font-size: 13px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .jalur-item h3 {
+    color: #14532d;
+    font-size: 17px;
+    font-weight: 800;
+    margin: 0 0 6px;
+  }
+
+  .jalur-item p {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+  }
+
+  /* CTA BANNER */
+  .program-cta {
+    margin-top: 48px;
+    padding: 48px 28px;
+    text-align: center;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 24px;
+    box-shadow: 0 14px 32px rgba(20, 83, 45, 0.14);
+  }
+
+  .cta-eyebrow {
+    display: inline-block;
+    color: #fde68a;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 10px;
   }
 
   .program-cta h2 {
-    color: white;
+    color: #ffffff;
     font-size: clamp(24px, 4vw, 34px);
-    font-weight: bold;
-    margin-bottom: 15px;
+    font-weight: 800;
+    margin: 0 0 14px;
+    line-height: 1.25;
   }
 
   .program-cta p {
-    max-width: 650px;
-    margin: 0 auto 25px;
+    max-width: 640px;
+    margin: 0 auto 28px;
     color: #dcfce7;
+    font-size: 15.5px;
     line-height: 1.8;
   }
 
-  .cta-button {
+  .cta-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+  }
+
+  .cta-button,
+  .cta-button-outline {
     display: inline-block;
     padding: 13px 24px;
-    background: #22c55e;
-    color: #052e16;
-    font-weight: bold;
+    font-size: 14.5px;
+    font-weight: 800;
     text-decoration: none;
-    border-radius: 10px;
-    transition: background 0.2s;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+  }
+
+  .cta-button {
+    background: #f59e0b;
+    color: #052e16;
   }
 
   .cta-button:hover {
-    background: #4ade80;
+    background: #fbbf24;
   }
 
-  @media (max-width: 900px) {
-    .program-grid {
-      grid-template-columns: repeat(2, 1fr);
+  .cta-button-outline {
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+  }
+
+  .cta-button-outline:hover {
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  @media (max-width: 840px) {
+    .jalur-grid {
+      grid-template-columns: 1fr;
     }
   }
 
   @media (max-width: 600px) {
-    .program-grid {
-      grid-template-columns: 1fr;
-    }
-
     .program-hero {
-      padding: 60px 20px 45px;
+      padding: 32px 16px 40px;
     }
 
     .program-section {
-      padding: 45px 20px;
+      padding: 36px 16px 0;
+    }
+
+    .program-card {
+      max-width: 100%;
+      padding: 24px 20px;
+    }
+
+    .jalur-box {
+      padding: 24px 20px;
     }
 
     .program-cta {
-      margin: 10px 20px 40px;
+      padding: 36px 20px;
+    }
+
+    .cta-button,
+    .cta-button-outline {
+      width: 100%;
     }
   }
 </style>

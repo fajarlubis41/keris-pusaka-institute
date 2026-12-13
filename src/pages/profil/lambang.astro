@@ -1,156 +1,238 @@
-
 ---
 import Layout from "../../layouts/Layout.astro";
+
+const unsurKerisPusaka = [
+  {
+    nomor: "01",
+    judul: "Cahaya di Atas Lingkaran",
+    paragraf: [
+      "Menyatu dan bertakwa kepada Tuhan Yang Maha Esa.",
+    ],
+  },
+  {
+    nomor: "02",
+    judul: "Lingkaran dan Bias Warnanya",
+    paragraf: [
+      "Kuat mental dan tabah dalam menghadapi cobaan-cobaan demi tercapainya tingkat derajat kemuliaan yang lebih tinggi di depan manusia maupun Tuhan.",
+    ],
+  },
+  {
+    nomor: "03",
+    judul: "Orang Duduk Bersila",
+    paragraf: [
+      "Insan manusia wajib mencari ilmu sejati, bersifat rendah hati, sopan santun, berbudi pekerti luhur, hormat dan taat kepada orang tua dan guru, hormat dan taat kepada pemimpinnya, hormat pada orang yang lebih tua, serta sayang dan senang membimbing orang yang lebih muda atau bawahannya.",
+    ],
+  },
+  {
+    nomor: "04",
+    judul: "Alas Duduk",
+    paragraf: [
+      "Berpikir jernih, jiwa yang murni dan hati yang tulus ikhlas, semua perbuatan yang dilakukan semata-mata untuk kebaikan kepada Tuhan dan alam semesta.",
+    ],
+  },
+  {
+    nomor: "05",
+    judul: "Keris Pusaka",
+    paragraf: [
+      "Berani dan disiplin melaksanakan tugas dan kewajiban yang dipikul seberat apa pun, berani membela yang lemah, berani menegakkan kebenaran dan berjiwa pemimpin yang satria.",
+    ],
+  },
+  {
+    nomor: "06",
+    judul: "Trisula dan Toya",
+    paragraf: [
+      "Bermanfaat hidupnya setiap waktu, tangkas dan punya inisiatif untuk selalu berbuat kebajikan dengan tulus ikhlas tanpa pamrih setiap saat, di mana pun berada, dalam kondisi apa pun, dengan cara apa pun, untuk kebaikan sesama manusia maupun alam semesta.",
+    ],
+  },
+  {
+    nomor: "07",
+    judul: "Perisai Bersegi Lima",
+    paragraf: [
+      "Membangun bangsa dan negara yang sejahtera, seimbang alamnya, adil dan makmur rakyatnya.",
+      "Selalu melindungi dan mempertahankan keamanan bangsa dan negara dari penjajahan fisik, ekonomi, politik dan ideologi orang yang serakah serta tidak bisa menjaga keseimbangan antara manusia dan alam semesta.",
+    ],
+  },
+];
+
+const unsurCimacan = [
+  {
+    nomor: "01",
+    judul: "Kepala Harimau (Macan)",
+    paragraf: [
+      "Lambang aliran pencak silat CIMACAN dari Cimacan – Banten – Jawa Barat.",
+      "Lambang pemimpin bangsa dan negara yang mampu melindungi rakyatnya, menegakkan kebenaran dan membela yang lemah, menyejahterakan rakyatnya, serta melindungi dan menjaga keseimbangan alam dan negara.",
+      "Lambang bagi insan yang mampu melewati ujian-ujian hidup dengan tangguh dan tabah serta terus berbuat kebajikan setiap waktu.",
+      "Lambang bagi insan yang mampu menjiwai dan mengamalkan makna dari simbol Perguruan Pencak Silat Keris Pusaka dengan benar dan baik.",
+    ],
+  },
+  {
+    nomor: "02",
+    judul: "Perisai Segi Tiga",
+    paragraf: [
+      "Simbol korps satuan (korsa) brigade pencak silat Cimacan.",
+    ],
+  },
+];
+
+const structuredData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Beranda",
+        "item": "https://kerispusakainstitute.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Profil Perguruan",
+        "item": "https://kerispusakainstitute.com/profil/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Lambang & Makna",
+        "item": "https://kerispusakainstitute.com/profil/lambang/"
+      }
+    ]
+  }
+];
 ---
 
 <Layout
   title="Lambang dan Makna Perguruan | Keris Pusaka Institute"
-  description="Mengenal lambang dan identitas Keris Pusaka Institute."
+  description="Mengenal filosofi lambang Perguruan Pencak Silat Keris Pusaka Institute dan lambang Seni Bela Diri Aliran Cimacan sebagai bagian dari jati diri perguruan."
 >
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
   <main class="lambang-page">
+    <!-- HERO -->
     <section class="hero">
-      <span class="label">IDENTITAS PERGURUAN</span>
-      <h1>Lambang & Makna Perguruan</h1>
-      <p>
-        Mengenal lambang dan identitas Keris Pusaka Institute
-        sebagai bagian dari jati diri perguruan.
-      </p>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <a href="/profil/">Profil</a>
+          <span>/</span>
+          <span>Lambang &amp; Makna</span>
+        </nav>
+
+        <span class="label">IDENTITAS PERGURUAN</span>
+        <h1>Lambang &amp; Makna Perguruan</h1>
+        <p class="hero-desc">
+          Mengenal lambang dan identitas Keris Pusaka Institute
+          sebagai bagian dari jati diri serta nilai luhur keilmuan perguruan.
+        </p>
+
+        <!-- Navigasi Cepat Antar Lambang -->
+        <div class="quick-jump">
+          <a href="#lambang-keris-pusaka" class="jump-pill">
+            🛡️ Lambang Keris Pusaka
+          </a>
+          <a href="#lambang-cimacan" class="jump-pill">
+            🐯 Lambang Aliran Cimacan
+          </a>
+        </div>
+      </div>
     </section>
 
     <section class="content">
-      <h2>Lambang Keris Pusaka Institute</h2>
-      <div class="logo-container">
-        <img
-          src="/images/logo-keris-pusaka.webp"
-          alt="Lambang Keris Pusaka Institute"
-        />
+      <!-- BAGIAN 1: LAMBANG KERIS PUSAKA INSTITUTE -->
+      <article id="lambang-keris-pusaka" class="emblem-section">
+        <div class="emblem-showcase">
+          <div class="logo-frame">
+            <img
+              src="/images/logo-keris-pusaka.webp"
+              alt="Lambang Keris Pusaka Institute"
+              width="190"
+              height="190"
+            />
+          </div>
+
+          <div class="emblem-heading">
+            <span class="emblem-badge">IDENTITAS UTAMA</span>
+            <h2>Lambang Keris Pusaka Institute</h2>
+            <p class="intro">
+              Lambang perguruan merupakan identitas yang mencerminkan
+              jati diri dan nilai-nilai Keris Pusaka Institute.
+            </p>
+          </div>
+        </div>
+
+        <div class="meaning-card">
+          <div class="meaning-card-header">
+            <h3>Makna 7 Unsur Lambang</h3>
+            <span>PPS Keris Pusaka</span>
+          </div>
+
+          <div class="meaning-list">
+            {unsurKerisPusaka.map((item) => (
+              <div class="meaning-item">
+                <span class="item-num">{item.nomor}</span>
+                <div class="item-body">
+                  <h4>{item.judul}</h4>
+                  {item.paragraf.map((teks) => (
+                    <p>{teks}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- BAGIAN 2: LAMBANG ALIRAN CIMACAN -->
+      <article id="lambang-cimacan" class="emblem-section cimacan-section">
+        <div class="emblem-showcase">
+          <div class="logo-frame cimacan-frame">
+            <img
+              src="/images/logo-cimacan.webp"
+              alt="Lambang Seni Bela Diri Aliran Cimacan"
+              width="190"
+              height="190"
+            />
+          </div>
+
+          <div class="emblem-heading">
+            <span class="emblem-badge gold-badge">IDENTITAS ALIRAN</span>
+            <h2>Lambang Cimacan</h2>
+            <p class="intro">
+              Simbol keilmuan Seni Bela Diri Pencak Silat Aliran Cimacan
+              yang menjadi akar tradisi perguruan.
+            </p>
+          </div>
+        </div>
+
+        <div class="meaning-card">
+          <div class="meaning-card-header">
+            <h3>Makna Lambang Cimacan</h3>
+            <span>Aliran Cimacan • Banten</span>
+          </div>
+
+          <div class="meaning-list">
+            {unsurCimacan.map((item) => (
+              <div class="meaning-item">
+                <span class="item-num gold-num">{item.nomor}</span>
+                <div class="item-body">
+                  <h4>{item.judul}</h4>
+                  {item.paragraf.map((teks) => (
+                    <p>{teks}</p>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </article>
+
+      <!-- NAVIGASI HALAMAN PROFIL TERKAIT -->
+      <div class="related-profil">
+        <a href="/profil/" class="related-btn">← Profil &amp; Sejarah Perguruan</a>
+        <a href="/profil/jenjang-pendidikan/" class="related-btn">Jenjang Pendidikan →</a>
       </div>
-
-      <p class="intro">
-        Lambang perguruan merupakan identitas yang mencerminkan
-        jati diri dan nilai-nilai Keris Pusaka Institute.
-      </p>
-
-
-<div class="meaning-card">
-  <h3>Makna Unsur Lambang</h3>
-
-  <div class="meaning-item">
-    <h4>1. Cahaya di Atas Lingkaran</h4>
-    <p>
-      Menyatuh dan bertakwa kepada Tuhan Yang Maha Esa.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>2. Lingkaran dan Bias Warnanya</h4>
-    <p>
-      Kuat mental dan tabah dalam menghadapi cobaan-cobaan
-      demi tercapainya tingkat derajat kemuliaan yang lebih
-      tinggi di depan manusia maupun Tuhan.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>3. Orang Duduk Bersila</h4>
-    <p>
-      Insan manusia wajib mencari ilmu sejati, bersifat rendah
-      hati, sopan santun, berbudi pekerti luhur, hormat dan taat
-      kepada orang tua dan guru, hormat dan taat kepada
-      pemimpinnya, hormat pada orang yang lebih tua, serta
-      sayang dan senang membimbing orang yang lebih muda
-      atau bawahannya.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>4. Alas Duduk</h4>
-    <p>
-      Berpikir jernih, jiwa yang murni dan hati yang tulus ikhlas,
-      semua perbuatan yang dilakukan semata-mata untuk
-      kebaikan kepada Tuhan dan alam semesta.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>5. Keris Pusaka</h4>
-    <p>
-      Berani dan disiplin melaksanakan tugas dan kewajiban
-      yang dipikul seberat apapun, berani membela yang lemah,
-      berani menegakkan kebenaran dan berjiwa pemimpin
-      yang satria.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>6. Trisula dan Toya</h4>
-    <p>
-      Bermanfaat hidupnya setiap waktu, tangkas dan punya
-      inisiatif untuk selalu berbuat kebajikan dengan tulus ikhlas
-      tanpa pamrih setiap saat, dimanapun berada, dalam kondisi
-      apapun, dengan cara apapun, untuk kebaikan sesama manusia
-      maupun alam semesta.
-    </p>
-  </div>
-    <div class="meaning-item">
-    <h4>7. Perisai Bersegi Lima</h4>
-    <p>
-      Membangun bangsa dan negara yang sejahtera, seimbang
-      alamnya, adil dan makmur rakyatnya.
-    </p>
-    <p>
-      Selalu melindungi dan mempertahankan keamanan bangsa
-      dan negara dari penjajahan fisik, ekonomi, politik dan
-      ideologi orang yang serakah serta tidak bisa menjaga
-      keseimbangan antara manusia dan alam semesta.
-    </p>
-  </div>
-</div>
-
-
-      <h2>Lambang Cimacan</h2>
-      <div class="logo-container">
-        <img
-          src="/images/logo-cimacan.webp"
-          alt="Lambang Seni Bela Diri Aliran Cimacan"
-        />
-      </div>
-
-<div class="meaning-card">
-  <h3>Makna Lambang Cimacan</h3>
-
-  <div class="meaning-item">
-    <h4>1. Kepala Harimau (Macan)</h4>
-    <p>
-      Lambang aliran pencak silat CIMACAN dari Cimacan –
-      Banten – Jawa Barat.
-    </p>
-    <p>
-      Lambang pemimpin bangsa dan negara yang mampu
-      melindungi rakyatnya, menegakkan kebenaran dan
-      membela yang lemah, menyejahterakan rakyatnya,
-      serta melindungi dan menjaga keseimbangan alam dan negara.
-    </p>
-    <p>
-      Lambang bagi insan yang mampu melewati ujian-ujian
-      hidup dengan tangguh dan tabah serta terus berbuat
-      kebajikan setiap waktu.
-    </p>
-    <p>
-      Lambang bagi insan yang mampu menjiwai dan
-      mengamalkan makna dari simbol Perguruan Pencak Silat
-      Keris Pusaka dengan benar dan baik.
-    </p>
-  </div>
-
-  <div class="meaning-item">
-    <h4>2. Perisai Segi Tiga</h4>
-    <p>
-      Simbol korps satuan (korsa) brigade pencak silat Cimacan.
-    </p>
-  </div>
-</div>
-
     </section>
   </main>
 </Layout>
@@ -158,113 +240,337 @@ import Layout from "../../layouts/Layout.astro";
 <style>
   .lambang-page {
     background: #f8fafc;
-    color: #1e293b;
-    min-height: 100vh;
+    color: #0f172a;
+    padding-bottom: 85px;
   }
 
+  /* HERO */
   .hero {
-    background: #14532d;
-    color: white;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
     text-align: center;
-    padding: 70px 20px;
+    padding: 40px 24px 52px;
+  }
+
+  .hero-inner {
+    max-width: 920px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .label {
-    color: #86efac;
-    font-size: 13px;
-    letter-spacing: 2px;
+    display: inline-block;
+    color: #15803d;
+    font-size: 12.5px;
+    font-weight: 800;
+    letter-spacing: 3px;
   }
 
   .hero h1 {
-    font-size: clamp(28px, 5vw, 42px);
-    margin: 16px 0;
+    color: #14532d;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .hero p {
+  .hero-desc {
     max-width: 650px;
-    margin: auto;
+    margin: 0 auto 28px;
+    color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
-  .content {
-    max-width: 900px;
-    margin: auto;
-    padding: 50px 20px;
-    text-align: center;
+  .quick-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
-  .content h2 {
+  .jump-pill {
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
     color: #14532d;
-    margin: 35px 0 25px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+    transition: all 0.2s ease;
   }
 
-  .logo-container img {
-    width: 180px;
-    max-width: 100%;
-    height: auto;
+  .jump-pill:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* KONTEN */
+  .content {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 44px 24px 0;
+  }
+
+  .emblem-section {
+    margin-bottom: 56px;
+    scroll-margin-top: 24px;
+  }
+
+  /* KARTU SHOWCASE LOGO */
+  .emblem-showcase {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 22px;
+    padding: 32px;
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    box-shadow: 0 10px 28px rgba(20, 83, 45, 0.05);
+    margin-bottom: 22px;
+  }
+
+  .logo-frame {
+    width: 190px;
+    height: 190px;
+    border-radius: 20px;
+    background: radial-gradient(circle, #ffffff 30%, #f0fdf4 100%);
+    border: 2px solid #bbf7d0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    flex-shrink: 0;
+    box-shadow: inset 0 0 20px rgba(21, 128, 61, 0.06);
+  }
+
+  .cimacan-frame {
+    border-color: #fde68a;
+    background: radial-gradient(circle, #ffffff 30%, #fffbeb 100%);
+  }
+
+  .logo-frame img {
+    width: 100%;
+    height: 100%;
     object-fit: contain;
+    display: block;
+  }
+
+  .emblem-badge {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+    margin-bottom: 10px;
+  }
+
+  .gold-badge {
+    background: #fffbeb;
+    color: #92400e;
+    border-color: #fde68a;
+  }
+
+  .emblem-heading h2 {
+    color: #14532d;
+    font-size: clamp(24px, 3.5vw, 32px);
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.25;
   }
 
   .intro {
-    max-width: 700px;
-    margin: 25px auto;
-    line-height: 1.8;
+    color: #475569;
+    font-size: 15.5px;
+    line-height: 1.75;
+    margin: 0;
   }
 
-  @media (max-width: 600px) {
+  /* KARTU MAKNA UNSUR */
+  .meaning-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 22px;
+    padding: 30px 34px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+
+  .meaning-card-header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 18px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .meaning-card-header h3 {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .meaning-card-header span {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 12px;
+    border-radius: 999px;
+  }
+
+  .meaning-list {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .meaning-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid #f1f5f9;
+  }
+
+  .meaning-item:last-child {
+    border-bottom: none;
+    padding-bottom: 4px;
+  }
+
+  .item-num {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #14532d;
+    color: #ffffff;
+    font-size: 13.5px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .gold-num {
+    background: #14532d;
+    color: #fde68a;
+    border: 1.5px solid #f59e0b;
+  }
+
+  .item-body {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-body h4 {
+    color: #14532d;
+    font-size: 17.5px;
+    font-weight: 800;
+    margin: 0 0 8px;
+    line-height: 1.35;
+  }
+
+  .item-body p {
+    color: #334155;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0 0 10px;
+  }
+
+  .item-body p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* NAVIGASI PROFIL TERKAIT */
+  .related-profil {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .related-btn {
+    padding: 12px 18px;
+    border-radius: 10px;
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  .related-btn:hover {
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  @media (max-width: 680px) {
     .hero {
-      padding: 50px 20px;
+      padding: 32px 16px 40px;
     }
 
     .content {
-      padding: 30px 20px;
+      padding: 32px 16px 0;
+    }
+
+    .emblem-showcase {
+      flex-direction: column;
+      text-align: center;
+      padding: 24px 20px;
+      gap: 20px;
+    }
+
+    .logo-frame {
+      width: 156px;
+      height: 156px;
+    }
+
+    .meaning-card {
+      padding: 22px 20px;
+    }
+
+    .meaning-item {
+      gap: 12px;
+      padding: 16px 0;
+    }
+
+    .related-btn {
+      width: 100%;
+      text-align: center;
     }
   }
-
-.meaning-card {
-  margin: 35px auto;
-  padding: 25px;
-  max-width: 700px;
-  text-align: left;
-  background: white;
-  border: 1px solid #bbf7d0;
-  border-radius: 16px;
-  box-shadow: 0 4px 15px rgba(20, 83, 45, 0.05);
-}
-
-.meaning-card h3 {
-  color: #14532d;
-  font-size: 22px;
-  margin-top: 0;
-}
-
-.meaning-card p,
-.meaning-card li {
-  line-height: 1.8;
-}
-
-.meaning-card ul {
-  padding-left: 20px;
-}
-
-.meaning-item {
-  padding: 15px 0;
-  border-bottom: 1px solid #dcfce7;
-}
-
-.meaning-item:last-child {
-  border-bottom: none;
-}
-
-.meaning-item h4 {
-  color: #166534;
-  font-size: 17px;
-  margin: 0 0 10px;
-}
-
-.meaning-item p {
-  margin: 0;
-  line-height: 1.8;
-}
-
 </style>
