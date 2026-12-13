@@ -4,31 +4,37 @@ import Layout from "../layouts/Layout.astro";
 const unitUmum = [
   {
     nama: "Unit Latihan Bantan",
+    tipe: "UNIT CABANG",
     wilayah: "Medan Tembung, Kota Medan",
     pelatih: "Bapak Amrul Faisal Hasibuan, Hanifah Syahfitri Hasibuan, Tiessya Windari S.Pd.",
     jadwal: "Rabu & Jumat, 16.00 WIB",
     alamat: "Aula Kantor Lurah Bantan, Kec. Medan Tembung, Kota Medan",
     maps: "https://www.google.com/maps/search/?api=1&query=Kantor+Lurah+Bantan",
-    whatsapp: "6282364102009"
+    whatsapp: "6282364102009",
+    isCenter: false,
   },
   {
     nama: "Unit Latihan Sidorejo Hilir",
+    tipe: "UNIT CABANG",
     wilayah: "Medan Tembung, Kota Medan",
     pelatih: "Bapak Amrul Faisal Hasibuan, Hanifah Syahfitri Hasibuan, Tiessya Windari S.Pd.",
     jadwal: "Selasa & Sabtu, 16.00 WIB",
     alamat: "Aula Kantor Lurah Sidorejo Hilir, Kec. Medan Tembung, Kota Medan",
     maps: "https://www.google.com/maps?client=firefox-b-d&hs=zjzq&sca_esv=9d3573bd1f78f23b&output=search&q=kantor+lurah+sidorejo+hilir",
-    whatsapp: "6282364102009"
+    whatsapp: "6282364102009",
+    isCenter: false,
   },
   {
     nama: "GOR Dispora Pancing (Training Center)",
+    tipe: "TRAINING CENTER",
     wilayah: "Medan / Percut Sei Tuan",
     pelatih: "Bapak Amrul Faisal Hasibuan, Hanifah Syahfitri Hasibuan, Tiessya Windari S.Pd.",
     jadwal: "Senin & Kamis, 16.00 WIB",
     alamat: "GOR Dispora Pancing (Jl. Williem Iskandar / Pancing), Medan – Deli Serdang",
     maps: "https://www.google.com/maps/place/Gor+Dispora+Pancing/@3.6118789,98.7052839,17z/data=!3m1!4b1!4m6!3m5!1s0x303131e47c8a6a85:0xc7510cdba842b425!8m2!3d3.6118789!4d98.7078588!16s%2Fg%2F11sczn0skq?entry=ttu&g_ep=EgoyMDI2MTExMC4wIKXMDSoASAFQAw%3D%3D",
-    whatsapp: "6282364102009"
-  }
+    whatsapp: "6282364102009",
+    isCenter: true,
+  },
 ];
 
 const unitSekolah = [
@@ -36,45 +42,45 @@ const unitSekolah = [
     nama: "Ekstrakurikuler SMP Negeri 28 Medan",
     wilayah: "Medan Denai, Kota Medan",
     pelatih: "Adit, Zahira",
-    keterangan: "Pembinaan prestasi, jurus dasar, dan seni pencak silat khusus siswa-siswi SMPN 28 Medan."
+    keterangan: "Pembinaan prestasi, jurus dasar, dan seni pencak silat khusus siswa-siswi SMPN 28 Medan.",
   },
   {
     nama: "Ekstrakurikuler SMP Negeri 23 Medan",
     wilayah: "Medan Tembung, Kota Medan",
     pelatih: "Fazira Nasution, Hanifah Syahfitri Hasibuan",
-    keterangan: "Latihan rutin ekstrakurikuler pencak silat aliran Cimacan bagi pelajar SMPN 23 Medan."
+    keterangan: "Latihan rutin ekstrakurikuler pencak silat aliran Cimacan bagi pelajar SMPN 23 Medan.",
   },
   {
     nama: "Ekstrakurikuler SMP Negeri 6 Medan",
     wilayah: "Medan Area, Kota Medan",
     pelatih: "Tim Pelatih Keris Pusaka Institute",
-    keterangan: "Wadah pembinaan fisik, kedisiplinan, dan teknik bela diri pencak silat di SMPN 6 Medan."
+    keterangan: "Wadah pembinaan fisik, kedisiplinan, dan teknik bela diri pencak silat di SMPN 6 Medan.",
   },
   {
     nama: "Ekstrakurikuler SMP Negeri 5 Percut Sei Tuan",
     wilayah: "Percut Sei Tuan, Kab. Deli Serdang",
     pelatih: "Sri Wahyuni Harahap",
-    keterangan: "Pembinaan ekstrakurikuler pencak silat untuk siswa-siswi SMPN 5 Percut Sei Tuan, Deli Serdang."
-  }
+    keterangan: "Pembinaan ekstrakurikuler pencak silat untuk siswa-siswi SMPN 5 Percut Sei Tuan, Deli Serdang.",
+  },
 ];
 
 const faqs = [
   {
     pertanyaan: "Berapa usia minimal untuk mendaftar latihan pencak silat di Keris Pusaka Institute?",
-    jawaban: "Pendaftaran dibuka mulai usia sekolah dasar (SD/MI usia 7 tahun ke atas), tingkat SMP, SMA/SMK, hingga mahasiswa dan umum yang berdomisili di Kota Medan maupun Kabupaten Deli Serdang."
+    jawaban: "Pendaftaran dibuka mulai usia sekolah dasar (SD/MI usia 7 tahun ke atas), tingkat SMP, SMA/SMK, hingga mahasiswa dan umum yang berdomisili di Kota Medan maupun Kabupaten Deli Serdang.",
   },
   {
     pertanyaan: "Apakah pemula yang belum pernah belajar bela diri bisa langsung bergabung?",
-    jawaban: "Bisa. Setiap anggota baru akan dibimbing secara bertahap mulai dari sikap dasar, kuda-kuda, pukulan, tendangan, tangkisan, hingga jurus aliran Cimacan sesuai tingkatan sabuk."
+    jawaban: "Bisa. Setiap anggota baru akan dibimbing secara bertahap mulai dari sikap dasar, kuda-kuda, pukulan, tendangan, tangkisan, hingga jurus aliran Cimacan sesuai tingkatan sabuk.",
   },
   {
     pertanyaan: "Apa saja perlengkapan yang perlu dibawa saat latihan perdana?",
-    jawaban: "Untuk pertemuan pertama, calon siswa cukup mengenakan pakaian olahraga yang nyaman dan sopan (kaos dan celana training). Seragam sakral hitam perguruan dapat dipesan setelah resmi terdaftar."
+    jawaban: "Untuk pertemuan pertama, calon siswa cukup mengenakan pakaian olahraga yang nyaman dan sopan (kaos dan celana training). Seragam sakral hitam perguruan dapat dipesan setelah resmi terdaftar.",
   },
   {
     pertanyaan: "Bagaimana cara mendaftar di unit latihan terdekat?",
-    jawaban: "Calon peserta atau orang tua dapat langsung datang ke lokasi unit latihan sesuai jadwal yang tertera, atau menghubungi pelatih melalui tombol WhatsApp di halaman ini untuk konfirmasi kehadiran."
-  }
+    jawaban: "Calon peserta atau orang tua dapat langsung datang ke lokasi unit latihan sesuai jadwal yang tertera, atau menghubungi pelatih melalui tombol WhatsApp di halaman ini untuk konfirmasi kehadiran.",
+  },
 ];
 
 const structuredData = [
@@ -86,15 +92,15 @@ const structuredData = [
         "@type": "ListItem",
         "position": 1,
         "name": "Beranda",
-        "item": "https://kerispusakainstitute.com/"
+        "item": "https://kerispusakainstitute.com/",
       },
       {
         "@type": "ListItem",
         "position": 2,
         "name": "Unit Latihan",
-        "item": "https://kerispusakainstitute.com/unit-latihan/"
-      }
-    ]
+        "item": "https://kerispusakainstitute.com/unit-latihan/",
+      },
+    ],
   },
   {
     "@context": "https://schema.org",
@@ -104,10 +110,10 @@ const structuredData = [
       "name": item.pertanyaan,
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": item.jawaban
-      }
-    }))
-  }
+        "text": item.jawaban,
+      },
+    })),
+  },
 ];
 ---
 
@@ -118,257 +124,529 @@ const structuredData = [
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 
   <main class="unit-page">
+    <!-- HERO -->
     <section class="unit-header">
-      <span class="label">LOKASI &amp; JADWAL LATIHAN</span>
-      <h1>Unit Latihan Pencak Silat Keris Pusaka</h1>
-      <p>
-        Temukan unit latihan cabang maupun ekstrakurikuler sekolah binaan
-        <strong>Keris Pusaka Institute</strong> di wilayah Kota Medan,
-        Medan Tembung, GOR Dispora Pancing, dan Percut Sei Tuan, Deli Serdang.
-      </p>
-    </section>
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Unit Latihan</span>
+        </nav>
 
-    <!-- Bagian 1: Unit Latihan Umum & Training Center -->
-    <section class="unit-section">
-      <div class="section-heading">
-        <span class="sub-label">TERBUKA UNTUK UMUM &amp; PELAJAR</span>
-        <h2>Unit Latihan Cabang &amp; Training Center</h2>
-      </div>
-
-      <div class="unit-container">
-        {unitUmum.map((unit) => (
-          <article class="unit-card">
-            <span class="badge-wilayah">{unit.wilayah}</span>
-            <h2>{unit.nama}</h2>
-
-            <p><strong>Pelatih:</strong> {unit.pelatih}</p>
-            <p><strong>Jadwal:</strong> {unit.jadwal}</p>
-            <p><strong>Alamat:</strong> {unit.alamat}</p>
-
-            <div class="unit-actions">
-              <a
-                href={unit.maps}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="unit-button btn-outline"
-              >
-                Lihat Google Maps
-              </a>
-
-              <a
-                href={`https://wa.me/${unit.whatsapp}?text=${encodeURIComponent(`Halo Kak, saya ingin bertanya tentang jadwal dan pendaftaran latihan Keris Pusaka di ${unit.nama}.`)}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                class="unit-button"
-              >
-                Hubungi Pelatih
-              </a>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-
-    <!-- Bagian 2: Unit Ekstrakurikuler Sekolah -->
-    <section class="unit-section">
-      <div class="section-heading">
-        <span class="sub-label">PEMBINAAN PELAJAR</span>
-        <h2>Unit Ekstrakurikuler Pencak Silat Sekolah</h2>
-        <p>
-          Pembinaan ekstrakurikuler pencak silat resmi di sekolah menengah wilayah
-          Kota Medan dan Kabupaten Deli Serdang.
+        <span class="label">LOKASI &amp; JADWAL LATIHAN</span>
+        <h1>Unit Latihan <span>Pencak Silat Keris Pusaka</span></h1>
+        <p class="hero-desc">
+          Temukan unit latihan cabang maupun ekstrakurikuler sekolah binaan
+          <strong>Keris Pusaka Institute</strong> di wilayah Kota Medan,
+          Medan Tembung, GOR Dispora Pancing, dan Percut Sei Tuan, Deli Serdang.
         </p>
-      </div>
 
-      <div class="sekolah-container">
-        {unitSekolah.map((sekolah) => (
-          <article class="sekolah-card">
-            <span class="badge-wilayah">{sekolah.wilayah}</span>
-            <h3>{sekolah.nama}</h3>
-            <p class="pelatih-sekolah"><strong>Pelatih:</strong> {sekolah.pelatih}</p>
-            <p>{sekolah.keterangan}</p>
-          </article>
-        ))}
-      </div>
+        <!-- Ringkasan Statistik Unit -->
+        <div class="unit-stats">
+          <div class="stat-pill">
+            <strong>{unitUmum.length}</strong>
+            <span>Unit Cabang &amp; TC</span>
+          </div>
+          <div class="stat-pill">
+            <strong>{unitSekolah.length}</strong>
+            <span>Ekskul Sekolah</span>
+          </div>
+          <div class="stat-pill">
+            <strong>Senin – Sabtu</strong>
+            <span>Jadwal Latihan Aktif</span>
+          </div>
+        </div>
 
-      <div class="kerjasama-box">
-        <div>
-          <h3>Ingin Membuka Ekstrakurikuler Pencak Silat di Sekolah Anda?</h3>
+        <!-- Pintasan Navigasi -->
+        <div class="quick-jump">
+          <a href="#unit-umum" class="jump-pill">🥋 Unit Cabang &amp; Training Center</a>
+          <a href="#unit-sekolah" class="jump-pill">🏫 Ekstrakurikuler Sekolah</a>
+          <a href="#faq-pendaftaran" class="jump-pill">❓ FAQ Pendaftaran</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="unit-body">
+      <!-- Bagian 1: Unit Latihan Umum & Training Center -->
+      <section id="unit-umum" class="unit-section">
+        <div class="section-heading">
+          <span class="sub-label">TERBUKA UNTUK UMUM &amp; PELAJAR</span>
+          <h2>Unit Latihan Cabang &amp; Training Center</h2>
           <p>
-            Keris Pusaka Institute menerima kerja sama pembinaan ekstrakurikuler pencak silat
-            untuk jenjang SD, SMP, SMA/SMK, maupun kampus di Medan dan Deli Serdang.
+            Pilih lokasi latihan terdekat untuk mengikuti pembinaan rutin bersama tim pelatih perguruan.
           </p>
         </div>
-        <a
-          href={`https://wa.me/6282364102009?text=${encodeURIComponent("Halo Pengurus Keris Pusaka Institute, kami ingin berkonsultasi mengenai pembukaan ekstrakurikuler pencak silat di sekolah.")}`}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="unit-button"
-        >
-          Hubungi Pengurus
-        </a>
-      </div>
-    </section>
 
-    <!-- Bagian 3: FAQ Pendaftaran -->
-    <section class="unit-section">
-      <div class="section-heading">
-        <span class="sub-label">INFORMASI PENDAFTARAN</span>
-        <h2>Pertanyaan yang Sering Diajukan</h2>
-      </div>
+        <div class="unit-container">
+          {unitUmum.map((unit) => (
+            <article class={`unit-card ${unit.isCenter ? "center-card" : ""}`}>
+              <div class="card-top-badges">
+                <span class={`badge-tipe ${unit.isCenter ? "gold-badge" : ""}`}>
+                  {unit.tipe}
+                </span>
+                <span class="badge-wilayah">📍 {unit.wilayah}</span>
+              </div>
 
-      <div class="faq-list">
-        {faqs.map((item) => (
-          <details class="faq-item" open>
-            <summary>{item.pertanyaan}</summary>
-            <p>{item.jawaban}</p>
-          </details>
-        ))}
-      </div>
-    </section>
+              <h2>{unit.nama}</h2>
+
+              <div class="unit-meta-list">
+                <div class="meta-item">
+                  <span class="meta-icon">🗓️</span>
+                  <div>
+                    <small>Jadwal Latihan</small>
+                    <strong>{unit.jadwal}</strong>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <span class="meta-icon">🏛️</span>
+                  <div>
+                    <small>Lokasi Latihan</small>
+                    <p>{unit.alamat}</p>
+                  </div>
+                </div>
+
+                <div class="meta-item">
+                  <span class="meta-icon">🥋</span>
+                  <div>
+                    <small>Tim Pelatih</small>
+                    <p>{unit.pelatih}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="unit-actions">
+                <a
+                  href={unit.maps}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="unit-button btn-outline"
+                >
+                  Google Maps ↗
+                </a>
+
+                <a
+                  href={`https://wa.me/${unit.whatsapp}?text=${encodeURIComponent(`Halo Kak, saya ingin bertanya tentang jadwal dan pendaftaran latihan Keris Pusaka di ${unit.nama}.`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="unit-button"
+                >
+                  Hubungi Pelatih
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <!-- Bagian 2: Unit Ekstrakurikuler Sekolah -->
+      <section id="unit-sekolah" class="unit-section">
+        <div class="section-heading">
+          <span class="sub-label">PEMBINAAN PELAJAR</span>
+          <h2>Unit Ekstrakurikuler Pencak Silat Sekolah</h2>
+          <p>
+            Pembinaan ekstrakurikuler pencak silat resmi di sekolah menengah wilayah
+            Kota Medan dan Kabupaten Deli Serdang.
+          </p>
+        </div>
+
+        <div class="sekolah-container">
+          {unitSekolah.map((sekolah) => (
+            <article class="sekolah-card">
+              <div class="sekolah-top">
+                <span class="sekolah-tag">🏫 EKSTRAKURIKULER</span>
+                <span class="badge-wilayah">📍 {sekolah.wilayah}</span>
+              </div>
+
+              <h3>{sekolah.nama}</h3>
+              <p class="sekolah-desc">{sekolah.keterangan}</p>
+
+              <div class="pelatih-box">
+                <span>🥋 Pelatih Pembina:</span>
+                <strong>{sekolah.pelatih}</strong>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <!-- Banner Ajakan Kerja Sama Sekolah -->
+        <div class="kerjasama-box">
+          <div class="kerjasama-text">
+            <span class="kerjasama-eyebrow">KEMITRAAN SEKOLAH &amp; KAMPUS</span>
+            <h3>Ingin Membuka Ekstrakurikuler Pencak Silat di Sekolah Anda?</h3>
+            <p>
+              Keris Pusaka Institute menerima kerja sama pembinaan ekstrakurikuler pencak silat
+              untuk jenjang SD, SMP, SMA/SMK, maupun kampus di Medan dan Deli Serdang.
+            </p>
+          </div>
+          <a
+            href={`https://wa.me/6282364102009?text=${encodeURIComponent("Halo Pengurus Keris Pusaka Institute, kami ingin berkonsultasi mengenai pembukaan ekstrakurikuler pencak silat di sekolah.")}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-kerjasama"
+          >
+            💬 Hubungi Pengurus ↗
+          </a>
+        </div>
+      </section>
+
+      <!-- Bagian 3: FAQ Pendaftaran -->
+      <section id="faq-pendaftaran" class="unit-section faq-section">
+        <div class="section-heading">
+          <span class="sub-label">INFORMASI PENDAFTARAN</span>
+          <h2>Pertanyaan yang Sering Diajukan</h2>
+          <p>
+            Panduan singkat bagi calon murid baru dan orang tua sebelum mengikuti latihan perdana.
+          </p>
+        </div>
+
+        <div class="faq-list">
+          {faqs.map((item, idx) => (
+            <details class="faq-item" open={idx === 0}>
+              <summary>
+                <span>{item.pertanyaan}</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </summary>
+              <p>{item.jawaban}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+    </div>
   </main>
 </Layout>
 
 <style>
   main.unit-page {
-    padding: 24px 24px 80px;
     background: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 85px;
   }
 
+  /* HERO */
   .unit-header {
-    max-width: 820px;
-    margin: 0 auto;
+    background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
+    border-bottom: 1px solid #dcfce7;
     text-align: center;
-    padding: 60px 24px 40px;
+    padding: 40px 24px 52px;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .label,
   .sub-label {
+    display: inline-block;
     color: #15803d;
-    font-weight: bold;
-    letter-spacing: 2px;
-    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    font-size: 12.5px;
     text-transform: uppercase;
   }
 
   .unit-header h1 {
     color: #14532d;
-    font-size: clamp(30px, 4.5vw, 44px);
-    margin: 16px 0;
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 800;
+    margin: 12px 0 14px;
+    line-height: 1.2;
+  }
+
+  .unit-header h1 span {
+    color: #15803d;
+  }
+
+  .hero-desc {
+    max-width: 720px;
+    margin: 0 auto 28px;
+    color: #475569;
+    line-height: 1.8;
+    font-size: 16px;
+  }
+
+  .unit-stats {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .stat-pill {
+    background: #ffffff;
+    border: 1px solid #bbf7d0;
+    border-radius: 14px;
+    padding: 11px 20px;
+    min-width: 155px;
+    box-shadow: 0 4px 12px rgba(20, 83, 45, 0.05);
+  }
+
+  .stat-pill strong {
+    display: block;
+    color: #14532d;
+    font-size: 19px;
+    font-weight: 900;
     line-height: 1.25;
   }
 
-  .unit-header p {
-    color: #475569;
-    line-height: 1.8;
-    font-size: 17px;
+  .stat-pill span {
+    display: block;
+    color: #64748b;
+    font-size: 12.5px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+
+  .quick-jump {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .jump-pill {
+    padding: 9px 16px;
+    border-radius: 999px;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    color: #14532d;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: all 0.2s ease;
+  }
+
+  .jump-pill:hover {
+    background: #15803d;
+    border-color: #15803d;
+    color: #ffffff;
+  }
+
+  /* KONTEN */
+  .unit-body {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 48px 24px 0;
   }
 
   .unit-section {
-    max-width: 1200px;
-    margin: 30px auto 70px;
+    margin-bottom: 64px;
+    scroll-margin-top: 24px;
+  }
+
+  .faq-section {
+    margin-bottom: 0;
   }
 
   .section-heading {
     text-align: center;
     max-width: 700px;
-    margin: 0 auto 36px;
+    margin: 0 auto 34px;
   }
 
   .section-heading h2 {
     color: #14532d;
-    font-size: clamp(24px, 3.5vw, 34px);
-    margin: 10px 0 12px;
+    font-size: clamp(24px, 3.8vw, 34px);
+    font-weight: 800;
+    margin: 8px 0 10px;
   }
 
   .section-heading p {
-    color: #64748b;
+    color: #475569;
+    font-size: 15.5px;
     line-height: 1.75;
     margin: 0;
   }
 
+  /* UNIT UMUM */
   .unit-container {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
     gap: 24px;
   }
 
   .unit-card {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-top: 4px solid #15803d;
     border-radius: 20px;
-    padding: 30px;
+    padding: 28px;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .unit-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(20, 83, 45, 0.09);
+  }
+
+  .center-card {
+    border-top-color: #f59e0b;
+    background: linear-gradient(180deg, #fffbeb 0%, #ffffff 28%);
+  }
+
+  .card-top-badges {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .badge-tipe {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: #14532d;
+    color: #ffffff;
+  }
+
+  .gold-badge {
+    background: #14532d;
+    color: #fde68a;
+    border: 1px solid #f59e0b;
   }
 
   .badge-wilayah {
     display: inline-block;
-    width: fit-content;
-    background: #dcfce7;
-    color: #166534;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
     font-size: 12px;
     font-weight: 700;
-    padding: 5px 12px;
+    padding: 4px 10px;
     border-radius: 999px;
-    margin-bottom: 12px;
   }
 
   .unit-card h2 {
-    color: #166534;
-    font-size: 22px;
-    margin: 0 0 16px;
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 18px;
     line-height: 1.35;
   }
 
-  .unit-card p {
-    color: #475569;
-    line-height: 1.75;
-    margin: 0 0 10px;
+  .unit-meta-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+
+  .meta-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .meta-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .meta-item small {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 2px;
+  }
+
+  .meta-item strong {
+    display: block;
+    color: #14532d;
+    font-size: 14.5px;
+    font-weight: 800;
+  }
+
+  .meta-item p {
+    color: #334155;
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 0;
   }
 
   .unit-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
     margin-top: auto;
-    padding-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #f1f5f9;
   }
 
   .unit-button {
-    display: inline-block;
-    padding: 12px 20px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 11px 14px;
     background: #15803d;
     color: #ffffff;
     text-decoration: none;
     border-radius: 10px;
-    font-weight: bold;
-    font-size: 14px;
-    transition: background 0.2s, transform 0.2s;
+    font-weight: 700;
+    font-size: 13.5px;
+    transition: background 0.2s ease;
   }
 
   .unit-button:hover {
     background: #166534;
-    transform: translateY(-2px);
   }
 
   .unit-button.btn-outline {
     background: #ffffff;
     color: #15803d;
-    border: 1px solid #15803d;
+    border: 1.5px solid #86efac;
   }
 
   .unit-button.btn-outline:hover {
-    background: #dcfce7;
-    color: #14532d;
+    background: #f0fdf4;
+    border-color: #15803d;
   }
 
-  /* Grid Ekstrakurikuler Sekolah */
+  /* EKSTRAKURIKULER SEKOLAH */
   .sekolah-container {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-    margin-bottom: 32px;
+    gap: 22px;
+    margin-bottom: 34px;
   }
 
   .sekolah-card {
@@ -376,52 +654,137 @@ const structuredData = [
     border: 1px solid #e2e8f0;
     border-radius: 18px;
     padding: 26px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    transition: transform 0.2s ease, border-color 0.2s ease;
+  }
+
+  .sekolah-card:hover {
+    transform: translateY(-3px);
+    border-color: #86efac;
+  }
+
+  .sekolah-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sekolah-tag {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #15803d;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    padding: 4px 10px;
+    border-radius: 999px;
   }
 
   .sekolah-card h3 {
     color: #14532d;
     font-size: 20px;
-    margin: 4px 0 10px;
+    font-weight: 800;
+    margin: 0 0 10px;
+    line-height: 1.35;
   }
 
-  .sekolah-card p {
+  .sekolah-desc {
     color: #475569;
-    line-height: 1.75;
-    margin: 0 0 8px;
+    font-size: 14.5px;
+    line-height: 1.7;
+    margin: 0 0 18px;
+    flex-grow: 1;
   }
 
-  .pelatih-sekolah {
-    color: #1e293b !important;
+  .pelatih-box {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 11px;
+    padding: 11px 14px;
+    font-size: 13.5px;
+    color: #334155;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
+  .pelatih-box span {
+    color: #64748b;
+    font-weight: 600;
+  }
+
+  .pelatih-box strong {
+    color: #14532d;
+  }
+
+  /* BANNER KERJASAMA */
   .kerjasama-box {
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 20px;
-    padding: 28px 32px;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border: 2px solid #f59e0b;
+    border-radius: 22px;
+    padding: 32px 36px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 20px;
+    gap: 24px;
+    box-shadow: 0 14px 32px rgba(20, 83, 45, 0.14);
+  }
+
+  .kerjasama-text {
+    max-width: 680px;
+  }
+
+  .kerjasama-eyebrow {
+    display: inline-block;
+    color: #fde68a;
+    font-size: 11.5px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
   }
 
   .kerjasama-box h3 {
-    color: #14532d;
-    margin: 0 0 8px;
-    font-size: 20px;
+    color: #ffffff;
+    margin: 0 0 10px;
+    font-size: clamp(20px, 3vw, 24px);
+    font-weight: 800;
+    line-height: 1.35;
   }
 
   .kerjasama-box p {
-    color: #475569;
+    color: #dcfce7;
     margin: 0;
-    max-width: 680px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.75;
+  }
+
+  .btn-kerjasama {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 22px;
+    background: #f59e0b;
+    color: #052e16;
+    font-size: 14.5px;
+    font-weight: 800;
+    text-decoration: none;
+    border-radius: 12px;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+  }
+
+  .btn-kerjasama:hover {
+    background: #fbbf24;
   }
 
   /* FAQ */
   .faq-list {
-    max-width: 820px;
+    max-width: 840px;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
@@ -431,35 +794,94 @@ const structuredData = [
   .faq-item {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 14px;
+    border-radius: 16px;
     padding: 20px 24px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    transition: border-color 0.2s ease;
+  }
+
+  .faq-item[open] {
+    border-color: #86efac;
   }
 
   .faq-item summary {
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
     color: #14532d;
-    font-weight: 700;
-    font-size: 17px;
+    font-weight: 800;
+    font-size: 16.5px;
     cursor: pointer;
     line-height: 1.5;
   }
 
-  .faq-item p {
-    color: #475569;
-    line-height: 1.8;
-    margin: 12px 0 0;
+  .faq-item summary::-webkit-details-marker {
+    display: none;
   }
 
-  @media (max-width: 768px) {
-    main.unit-page {
-      padding: 16px 16px 60px;
-    }
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #15803d;
+    font-size: 18px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
 
+  .faq-item[open] .faq-icon {
+    transform: rotate(45deg);
+    background: #15803d;
+    color: #ffffff;
+  }
+
+  .faq-item p {
+    color: #475569;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 14px 0 0;
+    padding-top: 14px;
+    border-top: 1px solid #f1f5f9;
+  }
+
+  @media (max-width: 960px) {
+    .unit-container {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 720px) {
     .unit-header {
-      padding: 36px 12px 24px;
+      padding: 32px 16px 40px;
     }
 
-    .unit-container,
+    .unit-body {
+      padding: 36px 16px 0;
+    }
+
     .sekolah-container {
+      grid-template-columns: 1fr;
+    }
+
+    .kerjasama-box {
+      padding: 26px 22px;
+    }
+
+    .btn-kerjasama {
+      width: 100%;
+    }
+  }
+
+  @media (max-width: 440px) {
+    .unit-actions {
       grid-template-columns: 1fr;
     }
   }

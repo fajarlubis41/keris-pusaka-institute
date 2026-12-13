@@ -17,6 +17,7 @@ const daftarAtlet = semuaAtletRaw
       asal: entry.data.asal,
       foto: entry.data.foto,
       prestasi: prestasiUrut,
+      prestasiTerbaru: prestasiUrut[0] ?? null,
       emas: prestasiUrut.filter((p) => p.medali === "Emas").length,
       perak: prestasiUrut.filter((p) => p.medali === "Perak").length,
       perunggu: prestasiUrut.filter((p) => p.medali === "Perunggu").length,
@@ -32,169 +33,259 @@ const totalSemua = semuaPrestasi.length;
 
 // Daftar kejuaraan unik untuk dropdown filter
 const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Beranda",
+      "item": "https://kerispusakainstitute.com/",
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Prestasi Atlet",
+      "item": "https://kerispusakainstitute.com/prestasi/",
+    },
+  ],
+};
 ---
 
 <Layout
   title="Prestasi & Rekap Medali Atlet | Keris Pusaka Institute"
   description="Daftar atlet berprestasi dan rekap perolehan medali Perguruan Pencak Silat Keris Pusaka Institute dari berbagai unit latihan dan ekstrakurikuler sekolah."
 >
-  <section class="prestasi-hero">
-    <p class="eyebrow">HALL OF FAME &amp; PRESTASI</p>
-    <h1>Etalase Prestasi Atlet</h1>
-    <p>
-      Bukti nyata pembinaan teknik, fisik, dan mental juara murid-murid
-      Keris Pusaka Institute di berbagai ajang kejuaraan pencak silat.
-    </p>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
 
-    <!-- Kotak Rekapitulasi Medali Otomatis -->
-    <div class="rekap-grid">
-      <div class="rekap-card emas">
-        <span class="rekap-icon">🥇</span>
-        <strong class="rekap-angka">{totalEmas}</strong>
-        <span class="rekap-label">Medali Emas</span>
-      </div>
-      <div class="rekap-card perak">
-        <span class="rekap-icon">🥈</span>
-        <strong class="rekap-angka">{totalPerak}</strong>
-        <span class="rekap-label">Medali Perak</span>
-      </div>
-      <div class="rekap-card perunggu">
-        <span class="rekap-icon">🥉</span>
-        <strong class="rekap-angka">{totalPerunggu}</strong>
-        <span class="rekap-label">Medali Perunggu</span>
-      </div>
-      <div class="rekap-card total">
-        <span class="rekap-icon">🏆</span>
-        <strong class="rekap-angka">{totalSemua}</strong>
-        <span class="rekap-label">Total Penghargaan</span>
-      </div>
-    </div>
-  </section>
+  <main class="prestasi-page">
+    <!-- HERO -->
+    <section class="prestasi-hero">
+      <div class="hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/">Beranda</a>
+          <span>/</span>
+          <span>Prestasi Atlet</span>
+        </nav>
 
-  <section class="prestasi-section">
-    <!-- Bar Filter Medali & Kejuaraan -->
-    <div class="filter-bar">
-      <div class="filter-pills" id="medal-filters">
-        <button class="pill-btn active" data-medali="semua">Semua ({totalSemua})</button>
-        <button class="pill-btn" data-medali="Emas">🥇 Emas ({totalEmas})</button>
-        <button class="pill-btn" data-medali="Perak">🥈 Perak ({totalPerak})</button>
-        <button class="pill-btn" data-medali="Perunggu">🥉 Perunggu ({totalPerunggu})</button>
-      </div>
-
-      <select id="kejuaraan-filter" class="kejuaraan-select" aria-label="Filter berdasarkan kejuaraan">
-        <option value="semua">Semua Kejuaraan</option>
-        {daftarKejuaraan.map((kej) => (
-          <option value={kej}>{kej}</option>
-        ))}
-      </select>
-    </div>
-
-    <!-- Grid Kartu Atlet (Ringkas & Sejajar) -->
-    <div class="juara-grid" id="juara-grid">
-      {daftarAtlet.map((atlet) => (
-        <article
-          class="juara-card"
-          data-prestasi={JSON.stringify(
-            atlet.prestasi.map((p) => ({
-              medali: p.medali,
-              kejuaraan: p.kejuaraan,
-            }))
-          )}
-        >
-          <a
-            href={`/prestasi/${atlet.slug}/`}
-            class="juara-foto-wrap"
-            aria-label={`Lihat profil dan daftar prestasi ${atlet.nama}`}
-          >
-            <img
-              src={atlet.foto}
-              alt={`Foto terbaru ${atlet.nama} - Atlet Keris Pusaka Institute`}
-              loading="lazy"
-              onerror="this.onerror=null; this.src='/images/logo-keris-pusaka.webp'; this.classList.add('fallback-logo');"
-            />
-            <span class="total-medali-badge">
-              🏆 {atlet.prestasi.length} Medali
-            </span>
-            <div class="mini-rekap-pill">
-              {atlet.emas > 0 && <span>🥇 {atlet.emas}</span>}
-              {atlet.perak > 0 && <span>🥈 {atlet.perak}</span>}
-              {atlet.perunggu > 0 && <span>🥉 {atlet.perunggu}</span>}
-            </div>
-          </a>
-
-          <div class="juara-body">
-            <span class="juara-asal">🏫 {atlet.asal}</span>
-            <h2>
-              <a href={`/prestasi/${atlet.slug}/`} class="atlet-link">
-                {atlet.nama}
-              </a>
-            </h2>
-
-            <a href={`/prestasi/${atlet.slug}/`} class="btn-detail-atlet">
-              Lihat Riwayat Prestasi &amp; Galeri →
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-    <p id="empty-state" class="empty-state" style="display: none;">
-      Belum ada data atlet untuk kombinasi filter tersebut.
-    </p>
-
-    <!-- Ajakan Kerja Sama Ekskul & Pendaftaran Murid -->
-    <div class="cta-box">
-      <div class="cta-text">
-        <span class="cta-eyebrow">KERJA SAMA &amp; PEMBINAAN</span>
-        <h2>Ingin Membuka Ekskul Pencak Silat di Sekolah atau Mendaftarkan Putra-Putri Anda?</h2>
-        <p>
-          Keris Pusaka Institute siap bermitra dengan pihak sekolah maupun membina generasi muda
-          menjadi atlet berprestasi dan berkarakter luhur.
+        <p class="eyebrow">HALL OF FAME &amp; PRESTASI</p>
+        <h1>Etalase <span>Prestasi Atlet</span></h1>
+        <p class="hero-desc">
+          Bukti nyata pembinaan teknik, fisik, dan mental juara murid-murid
+          Keris Pusaka Institute di berbagai ajang kejuaraan pencak silat.
         </p>
+
+        <!-- Kotak Rekapitulasi Medali Otomatis -->
+        <div class="rekap-grid">
+          <div class="rekap-card emas">
+            <span class="rekap-icon">🥇</span>
+            <strong class="rekap-angka">{totalEmas}</strong>
+            <span class="rekap-label">Medali Emas</span>
+          </div>
+          <div class="rekap-card perak">
+            <span class="rekap-icon">🥈</span>
+            <strong class="rekap-angka">{totalPerak}</strong>
+            <span class="rekap-label">Medali Perak</span>
+          </div>
+          <div class="rekap-card perunggu">
+            <span class="rekap-icon">🥉</span>
+            <strong class="rekap-angka">{totalPerunggu}</strong>
+            <span class="rekap-label">Medali Perunggu</span>
+          </div>
+          <div class="rekap-card total">
+            <span class="rekap-icon">🏆</span>
+            <strong class="rekap-angka">{totalSemua}</strong>
+            <span class="rekap-label">Total Penghargaan</span>
+          </div>
+        </div>
       </div>
-      <div class="cta-actions">
-        <a
-          href="https://wa.me/6282364102009?text=Halo%20pengurus%20Keris%20Pusaka%20Institute,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20/%20kerja%20sama%20ekskul."
-          target="_blank"
-          rel="noopener noreferrer"
-          class="btn-wa"
+    </section>
+
+    <section class="prestasi-section">
+      <!-- Bar Filter Medali & Kejuaraan -->
+      <div class="filter-bar">
+        <div class="filter-pills" id="medal-filters">
+          <button type="button" class="pill-btn active" data-medali="semua">
+            Semua ({totalSemua})
+          </button>
+          <button type="button" class="pill-btn" data-medali="Emas">
+            🥇 Emas ({totalEmas})
+          </button>
+          <button type="button" class="pill-btn" data-medali="Perak">
+            🥈 Perak ({totalPerak})
+          </button>
+          <button type="button" class="pill-btn" data-medali="Perunggu">
+            🥉 Perunggu ({totalPerunggu})
+          </button>
+        </div>
+
+        <select
+          id="kejuaraan-filter"
+          class="kejuaraan-select"
+          aria-label="Filter berdasarkan kejuaraan"
         >
-          Hubungi Pengurus via WhatsApp
-        </a>
-        <a href="/unit-latihan/" class="btn-lokasi">
-          Lihat Lokasi Unit Latihan
-        </a>
+          <option value="semua">Semua Kejuaraan ({daftarKejuaraan.length})</option>
+          {daftarKejuaraan.map((kej) => (
+            <option value={kej}>{kej}</option>
+          ))}
+        </select>
       </div>
-    </div>
-  </section>
+
+      <!-- Grid Kartu Atlet -->
+      <div class="juara-grid" id="juara-grid">
+        {daftarAtlet.map((atlet) => (
+          <article
+            class="juara-card"
+            data-prestasi={JSON.stringify(
+              atlet.prestasi.map((p) => ({
+                medali: p.medali,
+                kejuaraan: p.kejuaraan,
+              }))
+            )}
+          >
+            <a
+              href={`/prestasi/${atlet.slug}/`}
+              class="juara-foto-wrap"
+              aria-label={`Lihat profil dan daftar prestasi ${atlet.nama}`}
+            >
+              <img
+                src={atlet.foto}
+                alt={`Foto terbaru ${atlet.nama} - Atlet Keris Pusaka Institute`}
+                loading="lazy"
+                onerror="this.onerror=null; this.src='/images/logo-keris-pusaka.webp'; this.classList.add('fallback-logo');"
+              />
+              <span class="total-medali-badge">
+                🏆 {atlet.prestasi.length} Medali
+              </span>
+              <div class="mini-rekap-pill">
+                {atlet.emas > 0 && <span>🥇 {atlet.emas}</span>}
+                {atlet.perak > 0 && <span>🥈 {atlet.perak}</span>}
+                {atlet.perunggu > 0 && <span>🥉 {atlet.perunggu}</span>}
+              </div>
+            </a>
+
+            <div class="juara-body">
+              <span class="juara-asal">🏫 {atlet.asal}</span>
+              <h2>
+                <a href={`/prestasi/${atlet.slug}/`} class="atlet-link">
+                  {atlet.nama}
+                </a>
+              </h2>
+
+              {atlet.prestasiTerbaru && (
+                <p class="latest-highlight">
+                  <span class="highlight-label">Capaian Terbaru ({atlet.prestasiTerbaru.tahun}):</span>
+                  <strong>Medali {atlet.prestasiTerbaru.medali}</strong> — {atlet.prestasiTerbaru.kategori}
+                </p>
+              )}
+
+              <a href={`/prestasi/${atlet.slug}/`} class="btn-detail-atlet">
+                Lihat Riwayat Prestasi &amp; Galeri →
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+
+      <p id="empty-state" class="empty-state" style="display: none;">
+        Belum ada data atlet untuk kombinasi filter tersebut.
+      </p>
+
+      <!-- Ajakan Kerja Sama Ekskul & Pendaftaran Murid -->
+      <div class="cta-box">
+        <div class="cta-text">
+          <span class="cta-eyebrow">KERJA SAMA &amp; PEMBINAAN</span>
+          <h2>Ingin Membuka Ekskul Pencak Silat di Sekolah atau Mendaftarkan Putra-Putri Anda?</h2>
+          <p>
+            Keris Pusaka Institute siap bermitra dengan pihak sekolah maupun membina generasi muda
+            menjadi atlet berprestasi dan berkarakter luhur.
+          </p>
+        </div>
+        <div class="cta-actions">
+          <a
+            href="https://wa.me/6282364102009?text=Halo%20pengurus%20Keris%20Pusaka%20Institute,%20saya%20ingin%20bertanya%20seputar%20pendaftaran%20/%20kerja%20sama%20ekskul."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-wa"
+          >
+            💬 Hubungi Pengurus via WhatsApp
+          </a>
+          <a href="/unit-latihan/" class="btn-lokasi">
+            Lihat Lokasi Unit Latihan →
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
 
 <style>
+  .prestasi-page {
+    background: #f8fafc;
+    color: #0f172a;
+    padding-bottom: 85px;
+  }
+
+  /* HERO */
   .prestasi-hero {
-    padding: 75px 24px 60px;
+    padding: 40px 24px 56px;
     text-align: center;
     background: linear-gradient(180deg, #f0fdf4 0%, #f8fafc 100%);
     border-bottom: 1px solid #dcfce7;
+  }
+
+  .hero-inner {
+    max-width: 960px;
+    margin: 0 auto;
+  }
+
+  .breadcrumb {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-bottom: 24px;
+  }
+
+  .breadcrumb a {
+    color: #15803d;
+    text-decoration: none;
+    font-weight: 700;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
   }
 
   .eyebrow {
     color: #15803d;
     font-weight: 800;
     letter-spacing: 3px;
-    font-size: 13px;
+    font-size: 12.5px;
+    margin: 0;
   }
 
   .prestasi-hero h1 {
     color: #14532d;
-    font-size: clamp(30px, 5vw, 48px);
+    font-size: clamp(30px, 5vw, 46px);
     font-weight: 800;
-    margin: 16px 0;
+    margin: 12px 0 14px;
+    line-height: 1.2;
   }
 
-  .prestasi-hero > p:nth-of-type(2) {
+  .prestasi-hero h1 span {
+    color: #15803d;
+  }
+
+  .hero-desc {
     max-width: 680px;
-    margin: 0 auto 40px;
+    margin: 0 auto 36px;
     color: #475569;
+    font-size: 16px;
     line-height: 1.8;
   }
 
@@ -209,7 +300,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   .rekap-card {
     background: #ffffff;
     border-radius: 18px;
-    padding: 22px 16px;
+    padding: 20px 16px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -238,7 +329,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   }
 
   .rekap-icon {
-    font-size: 28px;
+    font-size: 26px;
     margin-bottom: 6px;
   }
 
@@ -268,10 +359,11 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     margin-top: 6px;
   }
 
+  /* SECTION UTAMA */
   .prestasi-section {
     max-width: 1140px;
     margin: 0 auto;
-    padding: 50px 24px 85px;
+    padding: 44px 24px 0;
   }
 
   .filter-bar {
@@ -292,12 +384,13 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   }
 
   .pill-btn {
-    padding: 10px 18px;
+    padding: 9px 17px;
     border-radius: 999px;
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #334155;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 13.5px;
     font-weight: 700;
     cursor: pointer;
     transition: all 0.2s ease;
@@ -309,9 +402,9 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   }
 
   .pill-btn.active {
-    background: #15803d;
-    border-color: #15803d;
-    color: #ffffff;
+    background: #14532d;
+    border-color: #14532d;
+    color: #fde68a;
   }
 
   .kejuaraan-select {
@@ -320,7 +413,8 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     border: 1px solid #cbd5e1;
     background: #ffffff;
     color: #1e293b;
-    font-size: 14px;
+    font-family: inherit;
+    font-size: 13.5px;
     font-weight: 600;
     min-width: 240px;
     cursor: pointer;
@@ -335,17 +429,20 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   .juara-card {
     background: #ffffff;
     border: 1px solid #e2e8f0;
-    border-radius: 18px;
+    border-top: 3px solid #15803d;
+    border-radius: 20px;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
   }
 
   .juara-card:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    box-shadow: 0 14px 30px rgba(20, 83, 45, 0.09);
     border-color: #86efac;
+    border-top-color: #f59e0b;
   }
 
   .juara-foto-wrap {
@@ -382,7 +479,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     background: #14532d;
     color: #fef3c7;
     border: 1px solid #f59e0b;
-    padding: 6px 12px;
+    padding: 5px 12px;
     border-radius: 999px;
     font-size: 12px;
     font-weight: 800;
@@ -394,7 +491,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     position: absolute;
     bottom: 10px;
     right: 10px;
-    background: rgba(255, 255, 255, 0.94);
+    background: rgba(255, 255, 255, 0.95);
     border: 1px solid #dcfce7;
     padding: 4px 10px;
     border-radius: 999px;
@@ -415,13 +512,13 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
 
   .juara-asal {
     display: inline-block;
-    font-size: 12.5px;
+    font-size: 12px;
     font-weight: 700;
     color: #15803d;
     background: #f0fdf4;
     border: 1px solid #bbf7d0;
     padding: 4px 10px;
-    border-radius: 6px;
+    border-radius: 999px;
     margin-bottom: 10px;
     align-self: flex-start;
   }
@@ -429,7 +526,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   .juara-body h2 {
     font-size: 20px;
     font-weight: 800;
-    margin: 0 0 18px;
+    margin: 0 0 10px;
     line-height: 1.35;
   }
 
@@ -443,6 +540,25 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     text-decoration: underline;
   }
 
+  .latest-highlight {
+    font-size: 13.5px;
+    color: #475569;
+    line-height: 1.6;
+    margin: 0 0 18px;
+  }
+
+  .highlight-label {
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #64748b;
+    margin-bottom: 2px;
+  }
+
+  .latest-highlight strong {
+    color: #14532d;
+  }
+
   .btn-detail-atlet {
     display: block;
     text-align: center;
@@ -451,11 +567,11 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     background: #f0fdf4;
     color: #15803d;
     border: 1px solid #bbf7d0;
-    border-radius: 10px;
+    border-radius: 11px;
     font-size: 13.5px;
-    font-weight: 700;
+    font-weight: 800;
     text-decoration: none;
-    transition: background 0.2s, color 0.2s;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .btn-detail-atlet:hover {
@@ -470,39 +586,45 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     font-size: 16px;
   }
 
+  /* CTA BOX HIJAU & EMAS */
   .cta-box {
-    margin-top: 64px;
+    margin-top: 60px;
     padding: 36px;
-    background: #f0fdf4;
-    border: 1.5px solid #bbf7d0;
+    background: linear-gradient(135deg, #14532d 0%, #166534 100%);
+    border: 2px solid #f59e0b;
     border-radius: 22px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
+    box-shadow: 0 14px 32px rgba(20, 83, 45, 0.14);
   }
 
   .cta-text {
-    max-width: 620px;
+    max-width: 640px;
   }
 
   .cta-eyebrow {
-    color: #15803d;
+    display: inline-block;
+    color: #fde68a;
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 2px;
+    margin-bottom: 8px;
   }
 
   .cta-text h2 {
-    color: #14532d;
-    font-size: 24px;
-    margin: 10px 0 12px;
+    color: #ffffff;
+    font-size: clamp(20px, 3vw, 25px);
+    font-weight: 800;
+    margin: 0 0 12px;
     line-height: 1.35;
   }
 
   .cta-text p {
-    color: #475569;
+    color: #dcfce7;
+    font-size: 15px;
     line-height: 1.75;
     margin: 0;
   }
@@ -510,37 +632,38 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
   .cta-actions {
     display: flex;
     flex-direction: column;
-    gap: 12px;
-    min-width: 240px;
+    gap: 11px;
+    min-width: 245px;
   }
 
   .btn-wa,
   .btn-lokasi {
     text-align: center;
     padding: 13px 20px;
-    border-radius: 10px;
-    font-weight: 700;
+    border-radius: 11px;
+    font-weight: 800;
     font-size: 14px;
     text-decoration: none;
+    transition: all 0.2s ease;
   }
 
   .btn-wa {
-    background: #15803d;
-    color: #ffffff;
+    background: #f59e0b;
+    color: #052e16;
   }
 
   .btn-wa:hover {
-    background: #166534;
+    background: #fbbf24;
   }
 
   .btn-lokasi {
-    background: #ffffff;
-    color: #15803d;
-    border: 1px solid #86efac;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
   }
 
   .btn-lokasi:hover {
-    background: #dcfce7;
+    background: rgba(255, 255, 255, 0.22);
   }
 
   @media (max-width: 900px) {
@@ -555,7 +678,11 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
 
   @media (max-width: 600px) {
     .prestasi-hero {
-      padding: 55px 20px 45px;
+      padding: 32px 16px 40px;
+    }
+
+    .prestasi-section {
+      padding: 32px 16px 0;
     }
 
     .juara-grid {
@@ -567,7 +694,7 @@ const daftarKejuaraan = [...new Set(semuaPrestasi.map((item) => item.kejuaraan))
     }
 
     .cta-box {
-      padding: 24px;
+      padding: 26px 20px;
     }
 
     .cta-actions {
