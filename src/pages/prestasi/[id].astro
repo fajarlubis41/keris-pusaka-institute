@@ -4,16 +4,34 @@ import Layout from "../../layouts/Layout.astro";
 
 export async function getStaticPaths() {
   const semuaAtlet = await getCollection("atlet");
-  return semuaAtlet.map((atlet) => {
+  const urutAtlet = [...semuaAtlet].sort(
+    (a, b) => (a.data.urutan ?? 99) - (b.data.urutan ?? 99)
+  );
+
+  return urutAtlet.map((atlet) => {
     const slug = (atlet as any).slug ?? atlet.id.replace(/\.md$/, "");
+    const atletLainnya = urutAtlet
+      .filter((item) => {
+        const itemSlug = (item as any).slug ?? item.id.replace(/\.md$/, "");
+        return itemSlug !== slug;
+      })
+      .slice(0, 3)
+      .map((item) => ({
+        slug: (item as any).slug ?? item.id.replace(/\.md$/, ""),
+        nama: item.data.nama,
+        asal: item.data.asal,
+        foto: item.data.foto,
+        totalMedali: item.data.prestasi.length,
+      }));
+
     return {
       params: { id: slug },
-      props: { atlet, slug },
+      props: { atlet, slug, atletLainnya },
     };
   });
 }
 
-const { atlet, slug } = Astro.props;
+const { atlet, slug, atletLainnya } = Astro.props;
 const { nama, asal, foto, prestasi } = atlet.data;
 const { Content } =
   typeof render === "function"
@@ -27,6 +45,7 @@ const daftarPrestasiUrut = [...prestasi].sort(
 const emas = prestasi.filter((p) => p.medali === "Emas").length;
 const perak = prestasi.filter((p) => p.medali === "Perak").length;
 const perunggu = prestasi.filter((p) => p.medali === "Perunggu").length;
+const daftarKategori = [...new Set(prestasi.map((p) => p.kategori))];
 
 const pageUrl = `https://kerispusakainstitute.com/prestasi/${slug}/`;
 
@@ -60,6 +79,10 @@ const structuredData = [
     "@type": "Person",
     "name": nama,
     "image": `https://kerispusakainstitute.com${foto}`,
+    "affiliation": {
+      "@type": "SportsOrganization",
+      "name": "Keris Pusaka Institute"
+    },
     "memberOf": {
       "@type": "SportsOrganization",
       "name": "Keris Pusaka Institute"
@@ -73,7 +96,7 @@ const structuredData = [
 
 <Layout
   title={`${nama} - Profil & Prestasi Atlet | Keris Pusaka Institute`}
-  description={`Profil, rekap perolehan medali, dan dokumentasi kejuaraan atlet pencak silat ${nama} (${asal}) dari Keris Pusaka Institute.`}
+  description={`Profil, kisah pembinaan, rekap perolehan medali, dan dokumentasi kejuaraan atlet pencak silat ${nama} (${asal}) dari Keris Pusaka Institute.`}
   image={foto}
 >
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
@@ -99,12 +122,19 @@ const structuredData = [
         </div>
 
         <div class="profil-info">
-          <span class="asal-badge">🏫 Unit / Asal: {asal}</span>
+          <div class="badge-row">
+            <span class="asal-badge">🏫 Unit / Asal: {asal}</span>
+            {daftarKategori.length > 0 && (
+              <span class="kategori-badge">🥋 {daftarKategori.join(" • ")}</span>
+            )}
+          </div>
+
           <h1>{nama}</h1>
 
-          <div class="profil-bio">
-            <Content />
-          </div>
+          <p class="profil-subtitle">
+            Atlet binaan <strong>Keris Pusaka Institute</strong> dengan torehan
+            <strong>{prestasi.length} medali resmi</strong> di berbagai kejuaraan pencak silat.
+          </p>
 
           <div class="medal-summary">
             <div class="medal-box emas">
@@ -126,6 +156,16 @@ const structuredData = [
           </div>
         </div>
       </section>
+
+      <!-- Artikel Kisah Perjalanan & Pembinaan Atlet -->
+      <article class="artikel-profil-card">
+        <div class="artikel-eyebrow">PROFIL &amp; REKAM JEJAK PEMBINAAN</div>
+        <div class="artikel-content">
+          <Content />
+        </div>
+      </article>
+
+      <!-- SLOT ADSENSE #1 (IN-ARTICLE / DISPLAY AD) -->
 
       <!-- Daftar Riwayat Kejuaraan & Galeri Foto Tiap Kejuaraan -->
       <section class="riwayat-section">
@@ -181,6 +221,45 @@ const structuredData = [
           })}
         </div>
       </section>
+
+      <!-- ================= KOLOM KOMENTAR (COMMENTBOX.IO) ================= -->
+      <section id="komentar" class="komentar-section">
+        <div class="komentar-header">
+          <span class="komentar-eyebrow">APRESIASI &amp; DUKUNGAN</span>
+          <h2>Ucapan Selamat &amp; Komentar untuk {nama}</h2>
+        </div>
+
+        <div class="commentbox"></div>
+      </section>
+
+      <!-- SLOT ADSENSE #2 (MULTIPLEX / DISPLAY AD) -->
+
+      <!-- Rekomendasi Atlet Berprestasi Lainnya -->
+      {atletLainnya.length > 0 && (
+        <section class="lainnya-section">
+          <div class="lainnya-header">
+            <h2>Atlet Berprestasi Lainnya</h2>
+            <a href="/prestasi/">Lihat Semua →</a>
+          </div>
+          <div class="lainnya-grid">
+            {atletLainnya.map((lain) => (
+              <a href={`/prestasi/${lain.slug}/`} class="lainnya-card">
+                <img
+                  src={lain.foto}
+                  alt={`Foto ${lain.nama}`}
+                  loading="lazy"
+                  onerror="this.onerror=null; this.src='/images/logo-keris-pusaka.webp';"
+                />
+                <div class="lainnya-info">
+                  <span class="lainnya-asal">{lain.asal}</span>
+                  <h3>{lain.nama}</h3>
+                  <span class="lainnya-medali">🏆 {lain.totalMedali} Medali</span>
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       <!-- Tombol Navigasi Bawah -->
       <div class="profil-actions">
@@ -247,15 +326,15 @@ const structuredData = [
     border-radius: 22px;
     padding: 32px;
     display: grid;
-    grid-template-columns: 300px 1fr;
+    grid-template-columns: 280px 1fr;
     gap: 32px;
     align-items: center;
     box-shadow: 0 10px 30px rgba(20, 83, 45, 0.06);
-    margin-bottom: 48px;
+    margin-bottom: 28px;
   }
 
   .profil-foto-box {
-    height: 280px;
+    height: 270px;
     border-radius: 16px;
     overflow: hidden;
     background: #f0fdf4;
@@ -280,35 +359,47 @@ const structuredData = [
     padding: 24px;
   }
 
-  .asal-badge {
+  .badge-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .asal-badge,
+  .kategori-badge {
     display: inline-block;
-    background: #f0fdf4;
-    color: #15803d;
-    border: 1px solid #bbf7d0;
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 700;
     padding: 5px 12px;
     border-radius: 999px;
-    margin-bottom: 12px;
+  }
+
+  .asal-badge {
+    background: #f0fdf4;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+  }
+
+  .kategori-badge {
+    background: #fefce8;
+    color: #854d0e;
+    border: 1px solid #fde047;
   }
 
   .profil-info h1 {
     color: #14532d;
     font-size: clamp(26px, 4vw, 38px);
     font-weight: 800;
-    margin: 0 0 12px;
+    margin: 0 0 10px;
     line-height: 1.2;
   }
 
-  .profil-bio {
+  .profil-subtitle {
     color: #475569;
-    line-height: 1.75;
-    font-size: 15.5px;
-    margin-bottom: 22px;
-  }
-
-  .profil-bio :global(p) {
-    margin: 0;
+    font-size: 15px;
+    line-height: 1.65;
+    margin: 0 0 22px;
   }
 
   .medal-summary {
@@ -353,6 +444,56 @@ const structuredData = [
   .medal-box.total {
     background: #f0fdf4;
     border-color: #15803d;
+  }
+
+  .artikel-profil-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 20px;
+    padding: 32px 36px;
+    margin-bottom: 44px;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+  }
+
+  .artikel-eyebrow {
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #15803d;
+    margin-bottom: 14px;
+  }
+
+  .artikel-content {
+    color: #334155;
+    font-size: 16px;
+    line-height: 1.85;
+  }
+
+  .artikel-content :global(h2) {
+    color: #14532d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 26px 0 12px;
+    line-height: 1.35;
+  }
+
+  .artikel-content :global(h3) {
+    color: #1e293b;
+    font-size: 18px;
+    font-weight: 700;
+    margin: 22px 0 10px;
+  }
+
+  .artikel-content :global(p) {
+    margin: 0 0 16px;
+  }
+
+  .artikel-content :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .riwayat-section {
+    margin-bottom: 48px;
   }
 
   .riwayat-section h2 {
@@ -501,8 +642,121 @@ const structuredData = [
     margin: 0;
   }
 
+  /* ================= KOLOM KOMENTAR COMMENTBOX ================= */
+  .komentar-section {
+    background: #ffffff;
+    border: 1px solid #dcfce7;
+    border-radius: 22px;
+    padding: 32px 36px;
+    margin-bottom: 48px;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.05);
+  }
+
+  .komentar-header {
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+
+  .komentar-eyebrow {
+    display: block;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: #15803d;
+    margin-bottom: 6px;
+  }
+
+  .komentar-header h2 {
+    color: #14532d;
+    font-size: 22px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  /* Atlet Lainnya */
+  .lainnya-section {
+    padding-top: 36px;
+    border-top: 1px solid #e2e8f0;
+  }
+
+  .lainnya-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+
+  .lainnya-header h2 {
+    color: #14532d;
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0;
+  }
+
+  .lainnya-header a {
+    color: #15803d;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .lainnya-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+  }
+
+  .lainnya-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    padding: 14px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .lainnya-card:hover {
+    border-color: #86efac;
+    transform: translateY(-2px);
+  }
+
+  .lainnya-card img {
+    width: 64px;
+    height: 64px;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: top center;
+    background: #f0fdf4;
+    flex-shrink: 0;
+  }
+
+  .lainnya-asal {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    color: #15803d;
+  }
+
+  .lainnya-info h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: #14532d;
+    margin: 2px 0 4px;
+    line-height: 1.3;
+  }
+
+  .lainnya-medali {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+  }
+
   .profil-actions {
-    margin-top: 44px;
+    margin-top: 40px;
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
@@ -600,7 +854,13 @@ const structuredData = [
       padding: 24px;
     }
 
-    .riwayat-grid {
+    .artikel-profil-card,
+    .komentar-section {
+      padding: 24px;
+    }
+
+    .riwayat-grid,
+    .lainnya-grid {
       grid-template-columns: repeat(2, 1fr);
     }
   }
@@ -610,7 +870,8 @@ const structuredData = [
       grid-template-columns: repeat(2, 1fr);
     }
 
-    .riwayat-grid {
+    .riwayat-grid,
+    .lainnya-grid {
       grid-template-columns: 1fr;
     }
   }
@@ -640,4 +901,16 @@ const structuredData = [
   modal?.addEventListener("click", (e) => {
     if (e.target === modal) modal.close();
   });
+</script>
+
+<!-- Script CommentBox.io (Ganti Project ID sesuai dengan yang di halaman artikel) -->
+<script is:inline src="https://unpkg.com/commentbox.io/dist/commentBox.min.js"></script>
+<script is:inline>
+  function initCommentBox() {
+    if (typeof commentBox === "function") {
+      commentBox("5713170857459712-proj");
+    }
+  }
+  initCommentBox();
+  document.addEventListener("astro:page-load", initCommentBox);
 </script>

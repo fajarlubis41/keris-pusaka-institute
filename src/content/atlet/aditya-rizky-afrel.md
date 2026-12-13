@@ -26,4 +26,16 @@ prestasi:
     foto: "/images/prestasi/atlet-18.webp"
 ---
 
-Atlet binaan unit latihan umum Keris Pusaka Institute yang konsisten meraih prestasi di nomor tanding maupun seni ganda putra sejak tingkat daerah hingga tingkat kota.
+Aditya Rizky Afrel merupakan atlet binaan unit latihan umum Keris Pusaka Institute yang memiliki rekam jejak prestasi panjang lintas kategori sejak tahun 2023. Dikenal sebagai pesilat yang tangguh di gelanggang laga sekaligus terampil dalam nomor seni, Aditya mampu berprestasi di kelas **Tanding E Putra** maupun nomor **Seni Ganda Putra**.
+
+Dalam pertarungan kelas E Putra, Aditya mengandalkan kombinasi kecepatan serangan kaki, ketepatan membaca celah lawan, serta teknik bantingan yang efektif sesuai peraturan pertandingan IPSI. Sementara saat turun di nomor seni ganda, ia mampu memadukan kekompakan ritme, akurasi serangan-tangkisan berpasangan, dan penggunaan senjata tradisional secara meyakinkan.
+
+## Konsistensi Prestasi Lintas Tahun (2023–2026)
+
+Perjalanan podium Aditya dimulai saat meraih medali **Perunggu** pada kelas **Tanding E Putra (Remaja)** di ajang **Deli Serdang Open Tournament 2023**. Pengalaman bertanding tersebut menjadi pijakan penting dalam mematangkan strategi laga dan ketahanan fisiknya di atas matras.
+
+Pada **Pekan Olahraga Kota (PORKOT) Medan Tahun 2024**, Aditya menunjukkan fleksibilitas kemampuannya dengan turun di nomor **Ganda Putra (Dewasa)** dan berhasil mempersembahkan medali **Emas**. Puncak ketajamannya di nomor laga kembali terlihat pada musim **2026**, ketika ia memborong dua medali **Emas** berturut-turut di kelas **Tanding E Putra (Remaja)** pada kejuaraan **Sumut Open Tournament 2026** dan **Piala Dinas Pendidikan Kabupaten Deli Serdang Sumatera Utara 2026**.
+
+## Fokus Pembinaan & Target Mendatang
+
+Dengan koleksi tiga medali emas dan satu perunggu dari dua disiplin berbeda, Aditya Rizky Afrel menjadi contoh atlet serbabisa di lingkungan Keris Pusaka Institute. Tim pelatih saat ini memfokuskan program latihannya pada penguatan fisik tiga babak penuh serta variasi strategi serangan balik guna menghadapi kejuaraan tingkat provinsi berikutnya.
