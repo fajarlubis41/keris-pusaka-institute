@@ -192,6 +192,24 @@ const structuredData = [
 </Layout>
 
 <style>
+  /* Gambar tunggal di dalam isi artikel Markdown */
+  .artikel-body :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 26px auto 10px;
+    border-radius: 14px;
+    border: 1px solid #dcfce7;
+  }
+
+  /* Merapikan keterangan/caption miring tepat di bawah gambar */
+  .artikel-body :global(p:has(> img) + p > em) {
+    display: block;
+    text-align: center;
+    font-size: 13.5px;
+    color: #64748b;
+    margin-top: -4px;
+  }
   .artikel-detail {
     background: #f8fafc;
     padding-bottom: 85px;
