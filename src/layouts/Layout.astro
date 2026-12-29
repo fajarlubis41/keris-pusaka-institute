@@ -58,6 +58,17 @@ const ogImageUrl = new URL(image, siteUrl).href;
     <link rel="canonical" href={Astro.url.href} />
     <link rel="icon" type="image/webp" href="/images/logo-keris-pusaka.webp" />
     <title>{title}</title>
+    {import.meta.env.PROD && (
+  <>
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-L8NGQ96LW9"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-L8NGQ96LW9');
+    </script>
+  </>
+)}
   </head>
   <body>
     <Header />
